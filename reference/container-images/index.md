@@ -2,7 +2,7 @@
 
 Look up the published ASI:Chain container images. Use the versioned tags to identify an artifact and the digests to pin it.
 
-The node of ASI:Chain TestNet is `node-rust:0.4.46-testnet.20261127-7d3455afe56d`. Pin its digest to join the network, because an observer built from another revision can reject the blocks of TestNet.
+The node of ASI:Chain TestNet is `node-rust:0.4.46-testnet.20261127-7d3455afe56d`. Pin its digest to join the network, because an observer built from an older revision can reject the blocks of TestNet.
 
 The namespace is `public.ecr.aws/l2u2v4a8/asi-chain/`, and all listed artifacts are `linux/amd64`.
 
@@ -14,7 +14,7 @@ Repository paths are relative to the namespace above. Each source link points to
 
 | Component | Repository | Source |
 |---|---|---|
-| Node | `node-rust` | [7d3455afe56d](https://github.com/asi-alliance/asi-chain-rust-node/tree/7d3455afe56d) |
+| Node | `node-rust` | [7d3455afe56d](https://github.com/asi-alliance/asi-chain-rust-node/tree/7d3455afe56dfbd9fcbcd3b272379b6f40134043) |
 | Indexer | `indexer` | [69150e125e62](https://github.com/asi-alliance/asi-chain-indexer/tree/69150e125e62360e66f9e7ff2bcf616c07db3854) |
 | Explorer frontend | `explorer` | [0dcafbf3b28c](https://github.com/asi-alliance/asi-chain-explorer/tree/0dcafbf3b28c898c907996c33cb679b65edf54c1) |
 | Wallet frontend | `wallet` | [b2e3a45f70d1](https://github.com/asi-alliance/asi-chain-wallet/tree/b2e3a45f70d17c05979de38290d7a4fb7e8c42dd) |

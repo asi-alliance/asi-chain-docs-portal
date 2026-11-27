@@ -11,8 +11,6 @@ Find the ASI:Chain TestNet addresses and the network settings that the wallet, t
 | Faucet | [faucet.testnet.asichain.io](https://faucet.testnet.asichain.io) |
 | Documentation | [docs.asichain.io](https://docs.asichain.io) |
 
-All four answer on HTTPS.
-
 ## Node and Indexer APIs
 
 | Service | Address |
@@ -23,8 +21,9 @@ All four answer on HTTPS.
 | Indexer GraphQL subscriptions | `wss://explorer.testnet.asichain.io/v1/graphql` |
 | Indexer HTTP | `https://explorer.testnet.asichain.io/api/` |
 | Faucet API | `https://faucet.testnet.asichain.io/api` |
+| Bridge API | `https://bridge.testnet.asichain.io/bridge-api/api/v2` |
 
-`GET /api/status` on either node address returns the network settings below. The validator address answers with `isValidator` set to `true`, and the observer address with `isReadOnly` set to `true`. The [Bridge API](/reference/bridge-api/) has its own address.
+`GET /api/status` on either node address returns the network settings below. The validator address answers with `isValidator` set to `true`, and the observer address with `isReadOnly` set to `true`. The [Bridge API](/reference/bridge-api/) page describes its paths.
 
 ## Network Settings
 
