@@ -10,9 +10,17 @@ An active validator is a bonded validator that has joined consensus. A new bond 
 
 The admin HTTP port `40405` and the `/metrics` path are for the operator only. Do not open them to the public. See [Default Container Ports](/nodes/image/#default-container-ports).
 
+## ASIb
+
+ASIb is the ERC-20 token on Base Sepolia that stands for ASI on the bridge. It has 18 decimals, like ASI. When ASI moves to Base Sepolia, the bridge pays out ASIb from its vault there, and when ASIb moves back, the bridge pays out ASI from the vault on ASI:Chain. See [Bridge](/bridge/#networks-and-assets).
+
 ## Atomic Units
 
 Atomic units are the smallest part of the token. 1 ASI is 10^18 atomic units, and node commands take amounts in this unit. See [Token Amounts](/reference/token-amounts/).
+
+## Base Sepolia
+
+Base Sepolia is the test network of Base, an Ethereum layer 2 network. Its chain ID is `84532`, and it is the other side of the bridge. See [Bridge](/bridge/#networks-and-assets).
 
 ## Bond
 
@@ -25,6 +33,14 @@ A bonded validator has put a stake into the bond set of the shard.
 ## Bootstrap URI
 
 A bootstrap node is the node that a new node contacts first to find the other peers. The bootstrap URI is its address in the form `rnode://<node-id>@<host>?protocol=40400&discovery=40404`. See [Network Settings](/nodes/image/#network-settings).
+
+## Bridge
+
+The bridge moves ASI between ASI:Chain TestNet and Base Sepolia. It locks the amount in a vault on the source network, and after the oracles confirm the lock, it pays out the same amount from the vault on the destination network. See [Bridge](/bridge/).
+
+## Bridge Vault
+
+A bridge vault is the contract that holds the funds locked by the bridge. Each network has one. A lock puts the amount into the vault of the source network, and a payout takes it from the vault of the destination network. This is the custody of the bridge, and it is not the same as the vault address of an account. See [How a Transfer Works](/bridge/#how-a-transfer-works).
 
 ## Deploy
 
@@ -79,6 +95,10 @@ The indexer copies blocks from a node into PostgreSQL. Hasura serves that databa
 
 A joining node is a new node that connects to a running shard through its bootstrap node. It first catches up with the chain and is not a validator until it is bonded. See [Shard and Node Roles](/nodes/roles/).
 
+## Message GUID
+
+The message GUID is the identifier of one bridge transfer. You use it to read the status of the transfer from the Bridge API. See [Read the Status of a Transfer](/reference/bridge-api/#read-the-status-of-a-transfer).
+
 ## Native Token
 
 The native token is the coin of the shard. Its name, symbol and number of decimals are set at genesis. For ASI, the node needs these flags:
@@ -100,6 +120,10 @@ The node ID identifies a node to its peers. The node derives it from its TLS key
 ## Observer
 
 An observer, or read-only node, follows the chain and answers read requests, but never creates blocks. It has no validator key. See [Run an Observer](/nodes/observer/).
+
+## Oracle
+
+An oracle is a bridge service that watches a lock on the source network and signs a confirmation of it. The bridge pays out on the destination network after two of its three oracles have confirmed. See [How a Transfer Works](/bridge/#how-a-transfer-works).
 
 ## P2P
 
