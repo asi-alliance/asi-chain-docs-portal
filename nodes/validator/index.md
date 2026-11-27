@@ -1,6 +1,6 @@
 # Run a Validator
 
-Run a [validator node](/nodes/roles/) on ASI:Chain DevNet, then [bond](/reference/glossary/#bond) it and wait until it joins consensus.
+Run a [validator node](/nodes/roles/) on ASI:Chain TestNet, then [bond](/reference/glossary/#bond) it and wait until it joins consensus.
 
 ::: info Terminal
 The commands are written for bash.
@@ -18,8 +18,8 @@ You need Docker, OpenSSL 3 and jq, plus:
 
 - A public IP address or DNS name of this machine.
 - TCP ports `40400` and `40404` open to the internet.
-- ASI for the stake and the fees.
-- The values of [Set the Variables](#set-the-variables) from the network operator.
+- ASI for the stake, which is at least 1000 ASI, and for the fees.
+- The gRPC address of a bonded validator for `BONDED_VALIDATOR_GRPC`. The client gRPC port is closed to the internet, so the network operator gives the address when it admits your validator.
 - A machine that meets the [system requirements](#system-requirements).
 
 ## System Requirements
@@ -36,33 +36,33 @@ The chain data grows with the traffic of the network, so keep it on a volume tha
 
 ## Run the Validator
 
-Run all steps in one bash terminal. In a new terminal, run the block of Set the Variables and the second block of Create the Validator Key again. The terminal screenshots come from a [private shard](/nodes/private-shard/), so the network names, amounts and block numbers in them differ from DevNet.
+Run all steps in one bash terminal. In a new terminal, run the block of Set the Variables and the second block of Create the Validator Key again. The terminal screenshots come from a [private shard](/nodes/private-shard/), so the network names, amounts and block numbers in them differ from TestNet.
 
 <Steps>
 
 ### Set the Variables
 
-Replace the values in angle brackets. The network operator gives all of them except `PUBLIC_HOST`.
+The values of the network are already filled in. Replace `PUBLIC_HOST`, `STAKE_ATOMIC_UNITS` and `BONDED_VALIDATOR_GRPC`.
 
 - `PUBLIC_HOST` is the public IP address or DNS name of this machine.
 - `NETWORK_ID`, `SHARD_NAME` and `BOOTSTRAP_URI` identify the network and its entry node.
 - `BONDED_VALIDATOR_GRPC` and `BONDED_VALIDATOR_HTTP` point to a [bonded validator](/reference/glossary/#bonded-validator) that receives the bond.
 - `OBSERVER_HTTP` points to an [observer](/reference/glossary/#observer) that answers status and balance queries.
 - `PHLO_PRICE` is the minimum [phlo](/reference/glossary/#phlo) price that an observer reports as `minPhloPrice` in `/api/status`.
-- `STAKE_ATOMIC_UNITS` is the stake in [atomic units](/reference/token-amounts/).
+- `STAKE_ATOMIC_UNITS` is the stake in [atomic units](/reference/token-amounts/). The minimum bond is 1000 ASI, which is `1000000000000000000000`.
 
 ```bash
-NODE_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/node-rust@sha256:a0e619e48a88418d0d5caf12123a97d9c6a096dbfc45db60616f0276f700fb5f'
+NODE_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/node-rust:0.4.46-testnet.20261127-7d3455afe56d@sha256:84a808d5a0c6d32b51e6ad0b06b600166fd31618cb93e9e2a722fe7b8a9b5a8a'
 CLIENT_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/client@sha256:9efdbf3937bc26d2fa0d461b953df5320fc733d138d8e7f2c916ebcae0bcc45c'
-NETWORK_ID='<network ID>'
-SHARD_NAME='<shard name>'
+NETWORK_ID='ASItestnet'
+SHARD_NAME='root'
 PUBLIC_HOST='<public IP or DNS name of this machine>'
-BOOTSTRAP_URI='rnode://<node ID>@<bootstrap host>?protocol=40400&discovery=40404'
+BOOTSTRAP_URI='rnode://4cadd9886def799dae30129419dd9fbd15da5dad@bootstrap.p2p.testnet.asichain.io?protocol=40400&discovery=40404'
 BONDED_VALIDATOR_GRPC='<gRPC URL of a bonded validator>'
-BONDED_VALIDATOR_HTTP='<HTTP URL of a bonded validator>'
-OBSERVER_HTTP='<HTTP URL of an observer>'
-PHLO_PRICE='<minimum phlo price>'
-STAKE_ATOMIC_UNITS='<stake in atomic units>'
+BONDED_VALIDATOR_HTTP='https://rpc.testnet.asichain.io/validator'
+OBSERVER_HTTP='https://rpc.testnet.asichain.io'
+PHLO_PRICE='100000000000'
+STAKE_ATOMIC_UNITS='<stake in atomic units, at least 1000000000000000000000>'
 KEY_DIR="$HOME/validator-keys"
 
 client() {
@@ -224,6 +224,19 @@ client validator-status --public-key "$VALIDATOR_PUBLIC_KEY" --http "$OBSERVER_H
 ```
 
 ![Terminal output of validator-status after the epoch boundary with the lines BONDED, ACTIVE: participating in consensus and PROPOSING.](/images/nodes/validator-status-active.webp){.console width=680 height=295}
+
+### Manage the Node
+
+The first command shows the log, and the second restarts the node.
+
+```bash
+docker logs --tail 100 validator
+docker restart validator
+```
+
+1. To move to a new image, set `NODE_IMAGE` to the new tag and digest from the [image catalog](/reference/container-images/) and run `docker pull --platform linux/amd64 "$NODE_IMAGE"`.
+2. Remove the container with `docker rm -f validator`.
+3. Type the password again and run the `docker run -d` command of [Start the Node](#start-the-node). Keep the volume `validator-data`. It holds the key and the node identity.
 
 </Steps>
 
