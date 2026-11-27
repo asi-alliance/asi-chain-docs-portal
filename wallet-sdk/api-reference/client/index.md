@@ -65,17 +65,21 @@ import {
     RequirePassword,
 } from "@asichain/asi-wallet-sdk";
 
-export function createClient(validatorUrl: string, indexerUrl: string): Promise<Client> {
+export function createClient(
+    validatorUrl: string,
+    readOnlyUrl: string,
+    indexerUrl: string,
+): Promise<Client> {
     return Client.create({
         networksConfig: {
-            DevNet: {
+            TestNet: {
                 ValidatorURL: validatorUrl,
-                ReadOnlyURL: validatorUrl,
+                ReadOnlyURL: readOnlyUrl,
                 IndexerURL: indexerUrl,
                 nodeApiProfile: NodeApiProfile.RUST,
             },
         },
-        defaultNetwork: "DevNet",
+        defaultNetwork: "TestNet",
         security: {
             autoLockMs: 5 * 60 * 1000,
             requirePassword: RequirePassword.ONCE_PER_SESSION,

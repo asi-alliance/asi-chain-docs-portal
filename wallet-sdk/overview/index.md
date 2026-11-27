@@ -33,16 +33,16 @@ The package ships ES module and CommonJS builds with type declarations.
 
 `nodeApiProfile` has no default. A missing or unknown value makes `Client.create` throw, because a guessed profile would send Scala-shaped requests to a Rust node.
 
-For DevNet use `NodeApiProfile.RUST`. Ask the network operator for the node and indexer addresses.
+TestNet runs Rust nodes, so use `NodeApiProfile.RUST`. Deploys go to the validator at `https://rpc.testnet.asichain.io/validator`, reads go to the observer at `https://rpc.testnet.asichain.io`, and the indexer is `https://explorer.testnet.asichain.io/v1/graphql`. All addresses are listed on [Network Endpoints](/reference/endpoints/).
 
 ```ts
 import { NodeApiProfile, type TNetworksConfig } from "@asichain/asi-wallet-sdk";
 
 export const networksConfig: TNetworksConfig = {
-    DevNet: {
-        ValidatorURL: "<validator-url>",
-        ReadOnlyURL: "<validator-url>",
-        IndexerURL: "<indexer-url>",
+    TestNet: {
+        ValidatorURL: "https://rpc.testnet.asichain.io/validator",
+        ReadOnlyURL: "https://rpc.testnet.asichain.io",
+        IndexerURL: "https://explorer.testnet.asichain.io/v1/graphql",
         nodeApiProfile: NodeApiProfile.RUST,
     },
 };
@@ -50,7 +50,7 @@ export const networksConfig: TNetworksConfig = {
 console.log(Object.keys(networksConfig));
 ```
 
-`Client.create` rejects an invalid URL, so replace the placeholders above before you create a client.
+`Client.create` rejects an invalid URL, so check each address before you create a client.
 
 ## Try the SDK
 
@@ -241,5 +241,5 @@ The SDK has four layers. `Client` sits on top, and your application talks to it.
 <DocCard title="Wallet SDK API Reference" href="/wallet-sdk/api-reference/">A page for every SDK module</DocCard>
 <DocCard title="Client" href="/wallet-sdk/api-reference/client/">Wallets, networks, balances, transfers and events</DocCard>
 <DocCard title="Error Types" href="/wallet-sdk/api-reference/error-types/">Machine-readable codes of SDK errors</DocCard>
-<DocCard title="Useful Links" href="/reference/links/">Repositories and DevNet service addresses</DocCard>
+<DocCard title="Useful Links" href="/reference/links/">Repositories and TestNet service addresses</DocCard>
 </CardGrid>
