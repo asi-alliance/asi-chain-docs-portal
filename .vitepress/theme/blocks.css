@@ -184,7 +184,7 @@
 }
 
 /* The section directory is the sidebar laid out as panels, like the panels of the explorer: an icon, the
-   section title that opens its landing, one line about the section and its pages. The DevNet apps follow
+   section title that opens its landing, one line about the section and its pages. The TestNet apps follow
    as a row of linked panels. The column count follows the width of the directory, not of the window,
    because the 404 page puts it in a narrower column than the home page. Selectors carry two classes so
    .vp-doc h2, p, a and ul on the 404 page do not win. */
