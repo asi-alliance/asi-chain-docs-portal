@@ -54,7 +54,7 @@ No. The faucet API sets no time limit between requests. Each request sends 100 A
 
 The faucet refuses an address when its balance is 20,000 ASI or more. The page then shows this message:
 
-`Your balance must be below <limit> ASI to claim tokens.`
+`Your balance must be below 20,000 ASI to claim tokens.`
 
 ### The Tokens Have Not Arrived. What Should I Do?
 

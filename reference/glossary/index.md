@@ -4,7 +4,7 @@ Short definitions of the terms on the node pages, with links to the pages that e
 
 ## Active Validator
 
-An active validator is a bonded validator that has joined consensus. A new bond becomes active at an epoch boundary. See [Wait for Activation](/nodes/validator/#wait-for-activation).
+An active validator is a bonded validator that has joined consensus. At each epoch boundary the network selects the active validators among the bonded ones, and ASI:Chain TestNet keeps at most three active. See [Wait for Activation](/nodes/validator/#wait-for-activation).
 
 ## Admin Port
 

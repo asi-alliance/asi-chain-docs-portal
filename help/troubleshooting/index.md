@@ -23,7 +23,7 @@ Each request sends 100 ASI.
 The faucet refuses an address when its balance is 20,000 ASI or more. The page then shows this message:
 
 ```text
-Your balance must be below <limit> ASI to claim tokens.
+Your balance must be below 20,000 ASI to claim tokens.
 ```
 
 See [Faucet](/faucet/usage/) for how the page checks a request and what each status means. Do not send a second request until you have checked the first.
