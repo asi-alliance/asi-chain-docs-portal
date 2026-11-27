@@ -1,12 +1,12 @@
 # Frequently Asked Questions
 
-Answers to common questions about DevNet tokens, wallets, the faucet, the explorer, nodes and the Wallet CLI.
+Answers to common questions about TestNet tokens, wallets, the faucet, the explorer, nodes and the Wallet CLI.
 
 ## Getting Started
 
-### What Are DevNet Tokens?
+### What Are TestNet Tokens?
 
-DevNet ASI is a test token for trying out transfers, contracts and nodes. It has no real value and cannot be exchanged for real currency.
+TestNet ASI is a test token for trying out transfers, contracts and nodes. It has no real value and cannot be exchanged for real currency.
 
 ### Where Do I Begin?
 
@@ -34,6 +34,10 @@ In the storage of your browser (IndexedDB), together with your custom networks. 
 
 Yes. The wallet has a network settings page where you add a custom network with its node and indexer URLs. See [Custom Network Connection](/wallet/custom-network/).
 
+### What Does a Transfer Cost?
+
+An ordinary transfer costs about 0.035 ASI (348,944 phlo at the minimum price). The most a deploy can cost at the minimum price is 2 ASI. See [Fees](/reference/token-amounts/#fees).
+
 ### How Often Does the Wallet Update Balances?
 
 The wallet refreshes account data every 30 seconds.
@@ -42,19 +46,19 @@ The wallet refreshes account data every 30 seconds.
 
 ### How Do I Get Test Tokens?
 
-Create a wallet account, copy its address and paste it into the faucet at [faucet.dev.asichain.io](https://faucet.dev.asichain.io). The steps are in [Get DevNet ASI](/quick-start/get-asi/).
+Create a wallet account, copy its address and paste it into the faucet at [faucet.testnet.asichain.io](https://faucet.testnet.asichain.io). The steps are in [Get TestNet ASI](/quick-start/get-asi/).
 
 ### Is There a Waiting Period Between Requests?
 
-No. The faucet API sets no time limit between requests. Each request sends the amount that the faucet operator configured.
+No. The faucet API sets no time limit between requests. Each request sends 100 ASI.
 
-The faucet refuses an address when its balance is equal to or above the eligibility limit. The page then shows this message:
+The faucet refuses an address when its balance is 20,000 ASI or more. The page then shows this message:
 
 `Your balance must be below <limit> ASI to claim tokens.`
 
 ### The Tokens Have Not Arrived. What Should I Do?
 
-The faucet page checks the transfer status every 30 seconds and, with the default settings, stops after 15 minutes. If nothing arrived by then, look the transfer up in the [explorer](/explorer/usage/) by its deploy ID before you ask again. A second request sends a second amount as long as your balance is below the eligibility limit.
+The faucet page checks the transfer status every 30 seconds and, with the default settings, stops after 15 minutes. If nothing arrived by then, look the transfer up in the [explorer](/explorer/usage/) by its deploy ID before you ask again. A second request sends another 100 ASI as long as your balance is below 20,000 ASI.
 
 ## Explorer
 
@@ -82,7 +86,7 @@ A validator and an observer need at least 4 CPU cores, 16 GB of memory and a 500
 
 ### Where Do I Find a Node Address?
 
-Ask the network operator for the node URLs and the bootstrap identity. Host port mappings can differ from the container defaults.
+The TestNet addresses and the bootstrap address are on [Network Endpoints](/reference/endpoints/). Host port mappings can differ from the container defaults.
 
 ### Which Ports Must Be Reachable?
 

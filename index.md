@@ -1,6 +1,6 @@
 ---
 title: Home
-description: Documentation for the ASI:Chain DevNet (wallet, explorer, faucet, node setup and developer tools)
+description: Documentation for the ASI:Chain TestNet (wallet, explorer, faucet, node setup and developer tools)
 layout: page
 sidebar: false
 pageClass: asi-home
@@ -10,7 +10,7 @@ pageClass: asi-home
 
 # ASI:Chain Documentation
 
-Use the wallet, get test tokens, run a node and build apps on the ASI:Chain DevNet.
+Use the wallet, get test tokens, run a node and build apps on the ASI:Chain TestNet.
 
 <SectionDirectory />
 

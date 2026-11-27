@@ -22,6 +22,23 @@ For ASI, start every node with these flags:
 
 The token values are fixed at genesis. A node that joins a network needs the values of that network, and a node restarted with other values stops. Records keep the decimals of the network they come from, so do not rescale them.
 
+## Fees
+
+A deploy pays for its work in phlo. The fee is the phlo used multiplied by the phlo price, and the price is in atomic units of ASI per phlo. ASI:Chain TestNet sets these values:
+
+| Setting | Value |
+|---|---|
+| Minimum phlo price | `100000000000` (10^11), which is 0.0000001 ASI per phlo |
+| Phlo limit per deploy | 20,000,000 |
+| Most a deploy can cost at the minimum price | 2 ASI |
+| Ordinary transfer | 348,944 phlo, about 0.035 ASI |
+
+`GET /api/status` reports the first two as `minPhloPrice` and `maxPhloLimit`. A deploy with a lower price than `minPhloPrice` is rejected.
+
+## Faucet Amount
+
+The TestNet faucet sends 100 ASI (`100000000000000000000` atomic units) per request. It refuses an address whose balance is 20,000 ASI or more. See [Faucet](/faucet/usage/).
+
 ## Convert ASI and Atomic Units
 
 One ASI is 10^18 atomic units. Convert with integer arithmetic. Reject input with more than 18 fraction digits instead of rounding it.

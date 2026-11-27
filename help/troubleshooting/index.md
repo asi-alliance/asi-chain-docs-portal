@@ -6,11 +6,11 @@ Find your symptom below and work through its checks. For a node, check the image
 
 ### Refresh and Look Up
 
-The wallet is at [wallet.dev.asichain.io](https://wallet.dev.asichain.io). It asks for the wallet password to unlock and again to sign a transaction.
+The wallet is at [wallet.testnet.asichain.io](https://wallet.testnet.asichain.io). It asks for the wallet password to unlock and again to sign a transaction.
 
 - Open the Accounts page and use the refresh button. The wallet also polls account data every 30 seconds.
-- If you expect tokens from a faucet or a transfer, look up the transaction in [explorer.dev.asichain.io](https://explorer.dev.asichain.io) before you assume that it failed.
-- If the wallet cannot reach the network, open Network Settings. The built-in DevNet entry cannot be edited, and your own network is added with the Custom Network form described on [Custom Network Connection](/wallet/custom-network/).
+- If you expect tokens from a faucet or a transfer, look up the transaction in [explorer.testnet.asichain.io](https://explorer.testnet.asichain.io) before you assume that it failed.
+- If the wallet cannot reach the network, open Network Settings. The built-in TestNet entry cannot be edited, and your own network is added with the Custom Network form described on [Custom Network Connection](/wallet/custom-network/).
 
 See [ASI Wallet](/wallet/usage/) for the screens.
 
@@ -18,9 +18,9 @@ See [ASI Wallet](/wallet/usage/) for the screens.
 
 ### Faucet Limits
 
-Each request sends the amount that the faucet operator configured.
+Each request sends 100 ASI.
 
-The faucet refuses an address when its balance is equal to or above the eligibility limit. The page then shows this message:
+The faucet refuses an address when its balance is 20,000 ASI or more. The page then shows this message:
 
 ```text
 Your balance must be below <limit> ASI to claim tokens.
