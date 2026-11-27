@@ -2,9 +2,11 @@
 
 Look up the published ASI:Chain container images. Use the versioned tags to identify an artifact and the digests to pin it.
 
+The node of ASI:Chain TestNet is `node-rust:0.4.46-testnet.20261127-7d3455afe56d`. Pin its digest to join the network, because an observer built from another revision can reject the blocks of TestNet.
+
 The namespace is `public.ecr.aws/l2u2v4a8/asi-chain/`, and all listed artifacts are `linux/amd64`.
 
-The floating `dev` tags of `node-rust` and `indexer` move with every build, so do not use them. Pin the digest.
+The floating `dev` tags move with every build, so do not use them. Pin the digest.
 
 ## Published Artifacts
 
@@ -12,7 +14,7 @@ Repository paths are relative to the namespace above. Each source link points to
 
 | Component | Repository | Source |
 |---|---|---|
-| Node | `node-rust` | [1caf7b8cfdf7](https://github.com/asi-alliance/asi-chain-rust-node/tree/1caf7b8cfdf7e8d447b348af1c90ae3615f19010) |
+| Node | `node-rust` | [7d3455afe56d](https://github.com/asi-alliance/asi-chain-rust-node/tree/7d3455afe56d) |
 | Indexer | `indexer` | [69150e125e62](https://github.com/asi-alliance/asi-chain-indexer/tree/69150e125e62360e66f9e7ff2bcf616c07db3854) |
 | Explorer frontend | `explorer` | [0dcafbf3b28c](https://github.com/asi-alliance/asi-chain-explorer/tree/0dcafbf3b28c898c907996c33cb679b65edf54c1) |
 | Wallet frontend | `wallet` | [b2e3a45f70d1](https://github.com/asi-alliance/asi-chain-wallet/tree/b2e3a45f70d17c05979de38290d7a4fb7e8c42dd) |
@@ -24,7 +26,7 @@ Repository paths are relative to the namespace above. Each source link points to
 Each line below gives the repository, the versioned tag and the manifest digest of one artifact, in the order of the table. The end of each tag matches the commit in the Source column.
 
 ```text
-node-rust:0.4.46-dev.20261125-1caf7b8cfdf7@sha256:a0e619e48a88418d0d5caf12123a97d9c6a096dbfc45db60616f0276f700fb5f
+node-rust:0.4.46-testnet.20261127-7d3455afe56d@sha256:84a808d5a0c6d32b51e6ad0b06b600166fd31618cb93e9e2a722fe7b8a9b5a8a
 indexer:1.0.0-dev.20261113-69150e125e62@sha256:ceb270182ac547eb2fc39776ed399ba36ef993fc3c5d3f4e55cd585dbaf2db35
 explorer:0.1.0-dev.20261112-0dcafbf3b28c@sha256:9b0f3a41e81c1814d330cac4d15bfa5d21972d39a2a622c3da6b1bca02869de0
 wallet:0.2.0-dev.20261102-b2e3a45f70d1@sha256:b4222f3676cb24a2c7c20fdd805aa46e5744ad2c867ff25f67e1c96554f3afa7

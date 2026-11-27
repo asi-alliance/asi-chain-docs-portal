@@ -1,9 +1,9 @@
-# Get DevNet ASI
+# Get TestNet ASI
 
-DevNet ASI is a test token for trying out transfers and contract deployments on the ASI:Chain DevNet. Four steps take you from a new wallet to a balance.
+TestNet ASI is a test token for trying out transfers and contract deployments on the ASI:Chain TestNet. Four steps take you from a new wallet to a balance.
 
-::: warning DevNet Tokens Have No Value
-DevNet ASI exists for testing only and cannot be exchanged for real currency.
+::: warning TestNet Tokens Have No Value
+TestNet ASI exists for testing only and cannot be exchanged for real currency.
 :::
 
 ## Get Your Tokens
@@ -12,11 +12,11 @@ DevNet ASI exists for testing only and cannot be exchanged for real currency.
 
 ### Get an Address
 
-Open [wallet.dev.asichain.io](https://wallet.dev.asichain.io), create a wallet or import one, and copy the ASI address of your account. The address starts with `1111`. The [ASI Wallet](/wallet/usage/) page describes each screen.
+Open [wallet.testnet.asichain.io](https://wallet.testnet.asichain.io), create a wallet or import one, and copy the ASI address of your account. The address starts with `1111`. The [ASI Wallet](/wallet/usage/) page describes each screen.
 
 ### Request Tokens
 
-Open [faucet.dev.asichain.io](https://faucet.dev.asichain.io), paste the address into the **Address** field and press **FAUCET**. The faucet sends the amount set in its configuration and refuses an address whose balance is equal to or above its eligibility limit.
+Open [faucet.testnet.asichain.io](https://faucet.testnet.asichain.io), paste the address into the **Address** field and press **FAUCET**. The faucet sends 100 ASI and refuses an address whose balance is 20,000 ASI or more.
 
 ### Wait for the Finalized Status
 
@@ -32,5 +32,5 @@ The faucet shows the new balance under **Address Balance**, and the wallet shows
 
 <CardGrid columns="2">
 <DocCard title="ASI Wallet" href="/wallet/usage/">Send tokens and deploy a contract</DocCard>
-<DocCard title="ASI Block Explorer" href="/explorer/usage/">Look up your transactions at explorer.dev.asichain.io</DocCard>
+<DocCard title="ASI Block Explorer" href="/explorer/usage/">Look up your transactions at explorer.testnet.asichain.io</DocCard>
 </CardGrid>

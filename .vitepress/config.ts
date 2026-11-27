@@ -21,7 +21,7 @@ const sidebar = [
     collapsed: false,
     items: [
       { text: 'What Is ASI:Chain', link: '/overview/' },
-      { text: 'Get DevNet ASI', link: '/quick-start/get-asi/' },
+      { text: 'Get TestNet ASI', link: '/quick-start/get-asi/' },
     ]
   },
   {
@@ -177,15 +177,15 @@ export default defineConfig({
     },
     
     // Both menus are drawn by components/LinkMenu.vue, which shows each link with an icon from
-    // components/icons.ts, its name and the host or repository it opens. The home page reads the DevNet
+    // components/icons.ts, its name and the host or repository it opens. The home page reads the TestNet
     // apps from here as well, so an app added to this menu also gets a panel there.
     nav: [
-      { text: 'DevNet Apps', items: [
+      { text: 'TestNet Apps', items: [
           { component: 'LinkMenu', props: { groups: [
             { items: [
-              { text: 'Wallet', link: 'https://wallet.dev.asichain.io', icon: 'wallet' },
-              { text: 'Explorer', link: 'https://explorer.dev.asichain.io', icon: 'search' },
-              { text: 'Faucet', link: 'https://faucet.dev.asichain.io', icon: 'droplet' },
+              { text: 'Wallet', link: 'https://wallet.testnet.asichain.io', icon: 'wallet' },
+              { text: 'Explorer', link: 'https://explorer.testnet.asichain.io', icon: 'search' },
+              { text: 'Faucet', link: 'https://faucet.testnet.asichain.io', icon: 'droplet' },
             ] },
           ] } },
         ]
@@ -217,7 +217,7 @@ export default defineConfig({
     sidebar,
 
     footer: {
-      message: 'ASI:Chain DevNet - Development Network',
+      message: 'ASI:Chain TestNet',
       copyright: 'Test tokens have no real value. For testing purposes only.'
     },
 

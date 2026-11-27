@@ -1,6 +1,6 @@
 # Get Started
 
-Pick the path that matches what you want to do. The wallet, faucet and explorer work with ASI:Chain DevNet, and DevNet tokens have no real value. If you are new here, read [What Is ASI:Chain](/overview/) first.
+Pick the path that matches what you want to do. The wallet, faucet and explorer work with ASI:Chain TestNet, and TestNet tokens have no real value. If you are new here, read [What Is ASI:Chain](/overview/) first.
 
 ## Use the Network
 
@@ -14,7 +14,7 @@ Open the [wallet](/wallet/usage/) and create an account. The wallet gives you an
 
 ### Request Test Tokens
 
-Request test tokens for that address at the [faucet](/faucet/usage/). [Get DevNet ASI](/quick-start/get-asi/) walks through it step by step.
+Request test tokens for that address at the [faucet](/faucet/usage/). [Get TestNet ASI](/quick-start/get-asi/) walks through it step by step.
 
 ### Follow Your Transfers
 
@@ -30,7 +30,7 @@ You want to take part in a network as an observer or a validator.
 - Look up the image versions and their source revisions in the [container images](/reference/container-images/) catalog.
 - See [troubleshooting](/help/troubleshooting/) if a node does not connect or stays out of sync.
 
-DevNet services are listed on [Network Endpoints](/reference/endpoints/). Ask the shard operator for the bootstrap identity before you connect a node.
+The TestNet services and the bootstrap address are listed on [Network Endpoints](/reference/endpoints/).
 
 ## Build on ASI:Chain
 
@@ -44,7 +44,7 @@ You want to write an application, a script or a contract.
 
 <CardGrid columns="2">
 <DocCard title="What Is ASI:Chain" href="/overview/">Components, networks and the token</DocCard>
-<DocCard title="Get DevNet ASI" href="/quick-start/get-asi/">Get an address and request tokens from the faucet</DocCard>
-<DocCard title="Network Endpoints" href="/reference/endpoints/">DevNet services</DocCard>
+<DocCard title="Get TestNet ASI" href="/quick-start/get-asi/">Get an address and request tokens from the faucet</DocCard>
+<DocCard title="Network Endpoints" href="/reference/endpoints/">TestNet services</DocCard>
 <DocCard title="Frequently Asked Questions" href="/help/faq/">Answers to common questions about accounts, tokens and nodes</DocCard>
 </CardGrid>

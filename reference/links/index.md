@@ -7,9 +7,9 @@ Open the ASI:Chain applications, the npm package and the source repositories.
 | Application | URL |
 |---|---|
 | Documentation | [docs.asichain.io](https://docs.asichain.io) |
-| Wallet | [wallet.dev.asichain.io](https://wallet.dev.asichain.io) |
-| Explorer | [explorer.dev.asichain.io](https://explorer.dev.asichain.io) |
-| Faucet | [faucet.dev.asichain.io](https://faucet.dev.asichain.io) |
+| Wallet | [wallet.testnet.asichain.io](https://wallet.testnet.asichain.io) |
+| Explorer | [explorer.testnet.asichain.io](https://explorer.testnet.asichain.io) |
+| Faucet | [faucet.testnet.asichain.io](https://faucet.testnet.asichain.io) |
 
 The network settings of the wallet and the SDK are on [Network Endpoints](/reference/endpoints/).
 

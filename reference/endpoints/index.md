@@ -1,35 +1,64 @@
 # Network Endpoints
 
-Find the DevNet applications and the network settings that the wallet and the Wallet SDK take.
+Find the ASI:Chain TestNet addresses and the network settings that the wallet, the Wallet SDK and a node take.
 
 ## Applications
 
 | Application | URL |
 |---|---|
-| Wallet | [wallet.dev.asichain.io](https://wallet.dev.asichain.io) |
-| Explorer | [explorer.dev.asichain.io](https://explorer.dev.asichain.io) |
-| Faucet | [faucet.dev.asichain.io](https://faucet.dev.asichain.io) |
+| Wallet | [wallet.testnet.asichain.io](https://wallet.testnet.asichain.io) |
+| Explorer | [explorer.testnet.asichain.io](https://explorer.testnet.asichain.io) |
+| Faucet | [faucet.testnet.asichain.io](https://faucet.testnet.asichain.io) |
 | Documentation | [docs.asichain.io](https://docs.asichain.io) |
 
-All four answer on HTTPS. Plain HTTP is redirected to HTTPS.
+All four answer on HTTPS.
+
+## Node and Indexer APIs
+
+| Service | Address |
+|---|---|
+| HTTP API for reading (observer) | `https://rpc.testnet.asichain.io` |
+| HTTP API for deploys (validator) | `https://rpc.testnet.asichain.io/validator` |
+| Indexer GraphQL | `https://explorer.testnet.asichain.io/v1/graphql` |
+| Indexer GraphQL subscriptions | `wss://explorer.testnet.asichain.io/v1/graphql` |
+| Indexer HTTP | `https://explorer.testnet.asichain.io/api/` |
+| Faucet API | `https://faucet.testnet.asichain.io/api` |
+
+`GET /api/status` on either node address returns the network settings below. The validator address answers with `isValidator` set to `true`, and the observer address with `isReadOnly` set to `true`. The [Bridge API](/reference/bridge-api/) has its own address.
+
+## Network Settings
+
+| Setting | Value |
+|---|---|
+| Network ID | `ASItestnet` |
+| Shard | `root` |
+| Token | ASI, 18 decimal places |
+| Minimum phlo price | `100000000000` |
+| Phlo limit per deploy | 20,000,000 |
+| Deploy lifespan | 300 blocks |
+| Epoch length | 10 blocks |
+| Bootstrap | `rnode://4cadd9886def799dae30129419dd9fbd15da5dad@bootstrap.p2p.testnet.asichain.io?protocol=40400&discovery=40404` |
+| Node image | `public.ecr.aws/l2u2v4a8/asi-chain/node-rust:0.4.46-testnet.20261127-7d3455afe56d` |
+
+The fees are explained on [Token Amounts](/reference/token-amounts/#fees), and the image digest is on [Container Images](/reference/container-images/).
 
 ## Wallet and SDK Roles
 
 The wallet and the [Wallet SDK](/wallet-sdk/overview/) take three addresses per network and a node profile.
 
-| Setting | Role |
-|---|---|
-| `ValidatorURL` | Receives deploys and status requests |
-| `ReadOnlyURL` | Answers balance queries and deploy lookups |
-| `IndexerURL` | GraphQL endpoint with transaction history |
-| `nodeApiProfile` | Request format of the node, `rust` on DevNet |
+| Setting | Role | TestNet value |
+|---|---|---|
+| `ValidatorURL` | Receives deploys and status requests | `https://rpc.testnet.asichain.io/validator` |
+| `ReadOnlyURL` | Answers balance queries and deploy lookups | `https://rpc.testnet.asichain.io` |
+| `IndexerURL` | GraphQL endpoint with transaction history | `https://explorer.testnet.asichain.io/v1/graphql` |
+| `nodeApiProfile` | Request format of the node | `rust` |
 
 Deploys go to `POST /api/deploy` on `ValidatorURL`. The wallet does not fall back from `ReadOnlyURL` to `ValidatorURL`, so both must be set even when they hold the same address. For a network of your own, see [Custom Network Connection](/wallet/custom-network/).
 
 ## Next Steps
 
 <CardGrid columns="2">
-  <DocCard title="Get DevNet ASI" href="/quick-start/get-asi/">Request tokens through the faucet</DocCard>
+  <DocCard title="Get TestNet ASI" href="/quick-start/get-asi/">Request tokens through the faucet</DocCard>
   <DocCard title="Custom Network Connection" href="/wallet/custom-network/">Set the three addresses for a network of your own</DocCard>
   <DocCard title="Wallet SDK" href="/wallet-sdk/overview/">Connect to a network from TypeScript</DocCard>
   <DocCard title="Container Images" href="/reference/container-images/">Published images, tags and digests</DocCard>
