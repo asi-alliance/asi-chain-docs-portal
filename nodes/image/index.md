@@ -8,7 +8,7 @@ The instructions on this site use the TestNet build of [github.com/asi-alliance/
 
 Pin the digest next to the tag. Tags in the registry can be removed, and a floating tag moves with every build, so do not use it alone.
 
-The build has the tag `0.4.46-testnet.20261127-7d3455afe56d` and this manifest digest:
+The build has the tag `0.4.46-testnet.20261127-7d3455afe56d` and this manifest digest, and the commands below pull it by the digest:
 
 ```text
 sha256:84a808d5a0c6d32b51e6ad0b06b600166fd31618cb93e9e2a722fe7b8a9b5a8a
@@ -17,7 +17,7 @@ sha256:84a808d5a0c6d32b51e6ad0b06b600166fd31618cb93e9e2a722fe7b8a9b5a8a
 It is published under `public.ecr.aws/l2u2v4a8/asi-chain/node-rust`. The [catalog](/reference/container-images/) lists the images of the other components. A tag does not upgrade a running shard.
 
 ```bash
-NODE_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/node-rust:0.4.46-testnet.20261127-7d3455afe56d@sha256:84a808d5a0c6d32b51e6ad0b06b600166fd31618cb93e9e2a722fe7b8a9b5a8a'
+NODE_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/node-rust@sha256:84a808d5a0c6d32b51e6ad0b06b600166fd31618cb93e9e2a722fe7b8a9b5a8a'
 docker pull --platform linux/amd64 "$NODE_IMAGE"
 docker image inspect "$NODE_IMAGE" --format '{{json .Config.Labels}}'
 docker run --rm --platform linux/amd64 --network none "$NODE_IMAGE" --version

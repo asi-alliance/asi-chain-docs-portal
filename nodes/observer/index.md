@@ -47,7 +47,7 @@ The values of the network are already filled in, and the image comes from the [i
 - `NETWORK_ID`, `SHARD_NAME` and `BOOTSTRAP_URI` identify TestNet and its entry node.
 
 ```bash
-NODE_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/node-rust:0.4.46-testnet.20261127-7d3455afe56d@sha256:84a808d5a0c6d32b51e6ad0b06b600166fd31618cb93e9e2a722fe7b8a9b5a8a'
+NODE_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/node-rust@sha256:84a808d5a0c6d32b51e6ad0b06b600166fd31618cb93e9e2a722fe7b8a9b5a8a'
 NETWORK_ID='ASItestnet'
 SHARD_NAME='root'
 PUBLIC_HOST='<public IP or DNS name of this machine>'
@@ -96,7 +96,7 @@ docker logs --tail 100 observer
 docker restart observer
 ```
 
-1. To move to a new image, set `NODE_IMAGE` to the new tag and digest from the [image catalog](/reference/container-images/).
+1. To move to a new image, set `NODE_IMAGE` to the new digest from the [image catalog](/reference/container-images/).
 2. Remove the container with `docker rm -f observer`.
 3. Run the `docker run -d` command of [Start the Observer](#start-the-observer) again. Keep the volume `observer-data`. It holds the node identity.
 

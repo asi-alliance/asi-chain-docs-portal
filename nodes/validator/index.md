@@ -18,8 +18,8 @@ You need Docker, OpenSSL 3 and jq, plus:
 
 - A public IP address or DNS name of this machine.
 - TCP ports `40400` and `40404` open to the internet.
-- ASI for the stake, which is at least 1000 ASI, and for the fees.
-- The gRPC address of a bonded validator for `BONDED_VALIDATOR_GRPC`. The client gRPC port is closed to the internet, so the network operator gives the address when it admits your validator.
+- ASI for the stake and the fees.
+- The gRPC address of a bonded validator, which the network operator gives at admission.
 - A machine that meets the [system requirements](#system-requirements).
 
 ## System Requirements
@@ -52,7 +52,7 @@ The values of the network are already filled in. Replace `PUBLIC_HOST`, `STAKE_A
 - `STAKE_ATOMIC_UNITS` is the stake in [atomic units](/reference/token-amounts/). The minimum bond is 1000 ASI, which is `1000000000000000000000`.
 
 ```bash
-NODE_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/node-rust:0.4.46-testnet.20261127-7d3455afe56d@sha256:84a808d5a0c6d32b51e6ad0b06b600166fd31618cb93e9e2a722fe7b8a9b5a8a'
+NODE_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/node-rust@sha256:84a808d5a0c6d32b51e6ad0b06b600166fd31618cb93e9e2a722fe7b8a9b5a8a'
 CLIENT_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/client@sha256:9efdbf3937bc26d2fa0d461b953df5320fc733d138d8e7f2c916ebcae0bcc45c'
 NETWORK_ID='ASItestnet'
 SHARD_NAME='root'
@@ -234,7 +234,7 @@ docker logs --tail 100 validator
 docker restart validator
 ```
 
-1. To move to a new image, set `NODE_IMAGE` to the new tag and digest from the [image catalog](/reference/container-images/) and run `docker pull --platform linux/amd64 "$NODE_IMAGE"`.
+1. To move to a new image, set `NODE_IMAGE` to the new digest from the [image catalog](/reference/container-images/) and run `docker pull --platform linux/amd64 "$NODE_IMAGE"`.
 2. Remove the container with `docker rm -f validator`.
 3. Type the password again and run the `docker run -d` command of [Start the Node](#start-the-node). Keep the volume `validator-data`. It holds the key and the node identity.
 
