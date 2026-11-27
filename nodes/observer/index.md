@@ -41,7 +41,7 @@ Run all steps in one bash terminal. In a new terminal, run the block of Set the 
 
 ### Set the Variables
 
-The values of the network are already filled in, and the image comes from the [image catalog](/reference/container-images/). Replace only the value in angle brackets.
+The values of the network are already filled in. Replace only the value in angle brackets.
 
 - `PUBLIC_HOST` is the public IP address or DNS name at which other nodes reach this machine. On a home network, forward TCP `40400` and `40404` on the router to this machine.
 - `NETWORK_ID`, `SHARD_NAME` and `BOOTSTRAP_URI` identify TestNet and its entry node.
@@ -56,7 +56,7 @@ BOOTSTRAP_URI='rnode://4cadd9886def799dae30129419dd9fbd15da5dad@bootstrap.p2p.te
 
 ### Start the Observer
 
-This block creates the data volume, gives the node access to it and starts the node. The token flags repeat the token settings of the shard. If the other nodes of the shard reach this machine at a private address, add `--allow-private-addresses` to the `run` command. If the shard runs in Docker on this machine, use the read-only node of [Set Up a Private Shard](/nodes/private-shard/) instead.
+This block creates the data volume, gives the node access to it and starts the node. The token flags set the token of TestNet, and they must match the network. To run a read-only node of your own shard, use [Set Up a Private Shard](/nodes/private-shard/) instead.
 
 ```bash
 docker volume create observer-data
@@ -73,7 +73,7 @@ docker run -d --name observer --platform linux/amd64 \
 
 ### Check the Node
 
-Ask the node for its state and repeat until it is synchronized. `/api/ready` answers `{"ready":true} HTTP 200`, and `/api/status` of a synchronized observer shows:
+A new observer needs several minutes to become ready. Ask the node for its state and repeat until it is synchronized. `/api/ready` answers `{"ready":true} HTTP 200`, and `/api/status` of a synchronized observer shows:
 
 - `"isReadOnly": true` and `"isReady": true`
 - a `"peers"` value above 0 (if it stays at 0, see [No Peer Connection](/help/troubleshooting/#no-peer-connection))

@@ -12,7 +12,7 @@ The commands are written for bash.
 In WSL keep key files in the Linux home directory, not under `/mnt/c`, because the client refuses a key file that other users can read.
 :::
 
-Use the maintained [Rust source](https://github.com/asi-alliance/asi-chain-rust-node/tree/dev) and the published digest from the [node image](/nodes/image/#select-the-image) page.
+Use the published digest from the [node image](/nodes/image/#select-the-image) page.
 
 ## Required Decisions
 

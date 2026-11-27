@@ -1,6 +1,6 @@
 # Run a Validator
 
-Run a [validator node](/nodes/roles/) on ASI:Chain TestNet, then [bond](/reference/glossary/#bond) it and wait until it joins consensus.
+Run a [validator node](/nodes/roles/) on ASI:Chain TestNet, then [bond](/reference/glossary/#bond) it.
 
 ::: info Terminal
 The commands are written for bash.
@@ -42,7 +42,7 @@ Run all steps in one bash terminal. In a new terminal, run the block of Set the 
 
 ### Set the Variables
 
-The values of the network are already filled in. Replace `PUBLIC_HOST`, `STAKE_ATOMIC_UNITS` and `BONDED_VALIDATOR_GRPC`.
+The values of the network are already filled in. Replace the values in angle brackets, which the list below explains.
 
 - `PUBLIC_HOST` is the public IP address or DNS name of this machine.
 - `NETWORK_ID`, `SHARD_NAME` and `BOOTSTRAP_URI` identify the network and its entry node.
@@ -138,7 +138,7 @@ docker run --rm -u root --platform linux/amd64 --entrypoint install \
 
 ### Start the Node
 
-Type the key password at the prompt. `read` does not show it, and the node reads it from `F1R3NODE_VALIDATOR_PASSWORD`. The token flags repeat the token settings of the shard. To restart the node later, run `docker restart validator`.
+Type the key password at the prompt. `read` does not show it, and the node reads it from `F1R3NODE_VALIDATOR_PASSWORD`. The token flags set the token of TestNet. To restart the node later, run `docker restart validator`.
 
 ```bash
 read -rsp 'Key password: ' F1R3NODE_VALIDATOR_PASSWORD; echo
@@ -213,7 +213,7 @@ curl -s "$OBSERVER_HTTP/api/deploy/$DEPLOY_ID"
 
 ### Wait for Activation
 
-The bond takes effect at the next [epoch](/reference/glossary/#epoch) boundary. Repeat the command until its output has these lines:
+The bond takes effect at the next [epoch](/reference/glossary/#epoch) boundary. At each boundary the network picks at most three bonded keys as active, and a fourth bond does not enlarge the active set, so a validator that is bonded but not picked stays `NOT ACTIVE`. Repeat the command to follow the bond. Its output has these lines:
 
 - `BONDED: stake …` shows that the bond is in the chain.
 - `ACTIVE: participating in consensus` appears after the epoch boundary. Until then the line reads `NOT ACTIVE`. If it stays so after the boundary, see [Bond Does Not Activate](/help/troubleshooting/#bond-does-not-activate).

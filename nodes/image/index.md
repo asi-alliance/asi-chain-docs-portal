@@ -4,11 +4,11 @@ The image contains the maintained Rust implementation of CBC Casper, Rholang and
 
 ## Select the Image
 
-The instructions on this site use the TestNet build of [github.com/asi-alliance/asi-chain-rust-node](https://github.com/asi-alliance/asi-chain-rust-node/tree/dev). A node that joins TestNet must run this build, because the blocks of the network are checked by the same version.
+TestNet runs the build `node-rust:0.4.46-testnet.20261127-7d3455afe56d`, and the instructions on this site use it. The [container image catalog](/reference/container-images/) lists it with its source commit. A node that joins TestNet must run this build, because other versions can reject the blocks of the network.
 
-Pin the digest next to the tag. Tags in the registry can be removed, and a floating tag moves with every build, so do not use it alone.
+Pin the digest. Tags in the registry can be removed, and a floating tag moves with every build, so a tag alone is not enough.
 
-The build has the tag `0.4.46-testnet.20261127-7d3455afe56d` and this manifest digest, and the commands below pull it by the digest:
+The build has this manifest digest, and the commands below pull it by the digest:
 
 ```text
 sha256:84a808d5a0c6d32b51e6ad0b06b600166fd31618cb93e9e2a722fe7b8a9b5a8a
@@ -58,7 +58,7 @@ The upstream [shard overrides](https://github.com/asi-alliance/asi-chain-rust-no
 
 ## Network Settings
 
-- `--network-id` sets the network ID, `testnet` by default. Both ends must match. A node with another ID gets no peers, and its connections close with `Wrong network id`.
+- `--network-id` sets the network ID, `testnet` by default, while TestNet uses `ASItestnet`. Both ends must match. A node with another ID gets no peers, and its connections close with `Wrong network id`.
 - `--host` sets the public address that other nodes use to reach this one. By default the node guesses it from the public IP. If the address is wrong, the node connects out but receives nothing, and `peers` stays at 0.
 - `--bootstrap` names the bootstrap peer as `rnode://<node-id>@<host>?protocol=40400&discovery=40404` and has no default. The node ID is the `address` field of the peer's `GET /api/status`.
 - `--shard-name` sets the shard name, `root` by default.
