@@ -40,7 +40,7 @@ The bridge moves ASI between ASI:Chain TestNet and Base Sepolia. It locks the am
 
 ## Bridge Vault
 
-A bridge vault is the contract that holds the funds locked by the bridge. Each network has one. A lock puts the amount into the vault of the source network, and a payout takes it from the vault of the destination network. This is the custody of the bridge, and it is not the same as the vault address of an account. See [How a Transfer Works](/bridge/#how-a-transfer-works).
+A bridge vault is the contract that holds the funds locked by the bridge. Each network has one. A lock puts the amount into the vault of the source network, and a payout takes it from the vault of the destination network. The bridge itself holds these funds. The vault is not the same thing as the vault address of an account. See [How a Transfer Works](/bridge/#how-a-transfer-works).
 
 ## Deploy
 

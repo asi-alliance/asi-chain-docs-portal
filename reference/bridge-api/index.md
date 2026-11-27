@@ -82,7 +82,7 @@ Each entry of `chains` describes one network.
 | `localDecimals` | Decimals of the asset on that network |
 | `observerUrl`, `validatorUrl` | HTTP API of the ASI:Chain node for reads and for deploys |
 | `rpcUrl` | JSON-RPC endpoint of the EVM network |
-| `bridgeUri`, `endpointUri`, `vaultAddress` | Bridge, endpoint and vault contracts on ASI:Chain, as `rho:id` names |
+| `bridgeUri`, `endpointUri`, `vaultAddress` | Bridge, endpoint and vault contracts on ASI:Chain, as registry names |
 | `bridgeAddress`, `endpointAddress`, `vaultAddress` | Bridge, endpoint and vault contracts on the EVM network |
 | `tokenAddress` | The ASIb token contract on the EVM network |
 
@@ -132,16 +132,16 @@ curl -s https://bridge.testnet.asichain.io/bridge-api/api/v2/liquidity
 }
 ```
 
-The values change with every transfer, so yours differ, and the times and block numbers are replaced by `...` here.
+The values change with every transfer, so the ones you get will differ. The times and block numbers are replaced by `...` here.
 
 | Field | Meaning |
 |---|---|
-| `balance` | Everything the vault holds, including direct transfers to it |
+| `balance` | The full balance of the vault |
 | `totalLocked` | What the vault holds through the bridge. A payout can use only this amount |
 | `blockNumber`, `blockHash` | The finalized block that the values come from |
-| `available`, `stale`, `reason` | `stale: true` and `available: false` mean that the last read failed and the values are from an earlier read |
+| `available`, `stale`, `reason` | If the last read failed, `available` is `false`. When the values are from an earlier read, `stale` is `true`. After five minutes without a successful read the values are `null` |
 
-The API refreshes the values at most once in 60 seconds. Both amounts are in the atomic units of that network.
+The API refreshes the values at most once in 60 seconds. Both `balance` and `totalLocked` are in the atomic units of that network.
 
 ## Get a Quote
 
@@ -173,7 +173,7 @@ curl -s "https://bridge.testnet.asichain.io/bridge-api/api/v2/quote?source=asi&d
 | `sharedAmount` | The amount in the shared precision of the bridge |
 | `destinationAmount` | What the recipient receives |
 
-Here all four amounts are equal, because the bridge takes no fee out of the amount and both networks have 18 decimals.
+Here the four amounts other than `dust` are equal, because the bridge takes no fee out of the amount and both networks have 18 decimals.
 
 A request that the bridge refuses answers `400` with the code `INVALID_AMOUNT`. The `message` tells the reason.
 
@@ -215,7 +215,7 @@ curl -s https://bridge.testnet.asichain.io/bridge-api/api/v2/messages/0xc29e6f45
 }
 ```
 
-This is a transfer from ASI:Chain to Base Sepolia, so `source_chain_tx_id` is the ID of the lock deploy on ASI:Chain, and `relay_tx_hash` is the payout transaction on Base Sepolia. In a transfer from Base Sepolia to ASI:Chain, both fields swap their sides: `source_chain_tx_id` is a Base Sepolia transaction hash, and `relay_tx_hash` is the ID of the payout deploy on ASI:Chain.
+This is a transfer from ASI:Chain to Base Sepolia, so `source_chain_tx_id` is the ID of the lock deploy on ASI:Chain, and `relay_tx_hash` is the payout transaction on Base Sepolia. In a transfer from Base Sepolia to ASI:Chain, the two fields swap networks: `source_chain_tx_id` is a Base Sepolia transaction hash, and `relay_tx_hash` is the ID of the payout deploy on ASI:Chain.
 
 | Field | Meaning |
 |---|---|
@@ -227,10 +227,10 @@ This is a transfer from ASI:Chain to Base Sepolia, so `source_chain_tx_id` is th
 | `relayed`, `relayed_at` | Whether the payout is done, and when the API recorded it |
 | `relay_hash_status` | `confirmed` when the payout is final |
 | `endpoint_receive_tx_hash` | The transaction of the destination endpoint that received the message |
-| `proofCount` | The number of oracle confirmations, and `2` is enough |
+| `proofCount` | The number of oracle confirmations. The bridge accepts a transfer at `2` |
 | `status` | The stage of the transfer, `relayed` after the payout |
 
-A GUID that the API does not know answers `404`.
+A GUID that the API does not know answers `404`. A new transfer also answers `404` until the oracles have seen its lock. Before the payout, `relayed` is `false` and the response lists the oracle confirmations in `proofs`.
 
 ```bash
 curl -s https://bridge.testnet.asichain.io/bridge-api/api/v2/messages/0x0000000000000000000000000000000000000000000000000000000000000000

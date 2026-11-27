@@ -1,6 +1,6 @@
 # Run a Node
 
-Take part in a shard as a validator or an observer, or start a shard of your own. All roles run the same Rust node image. The guides join ASI:Chain TestNet or start a shard that you run yourself.
+Take part in a shard as a validator or an observer, or start a shard of your own. All roles run the same Rust node image. The guides show how to join ASI:Chain TestNet or start a shard that you run yourself.
 
 ::: info Terminal
 The commands are written for bash.

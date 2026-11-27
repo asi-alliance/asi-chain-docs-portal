@@ -33,7 +33,13 @@ The package ships ES module and CommonJS builds with type declarations.
 
 `nodeApiProfile` has no default. A missing or unknown value makes `Client.create` throw, because a guessed profile would send Scala-shaped requests to a Rust node.
 
-TestNet runs Rust nodes, so use `NodeApiProfile.RUST`. Deploys go to the validator at `https://rpc.testnet.asichain.io/validator`, reads go to the observer at `https://rpc.testnet.asichain.io`, and the indexer is `https://explorer.testnet.asichain.io/v1/graphql`. All addresses are listed on [Network Endpoints](/reference/endpoints/).
+TestNet runs Rust nodes, so use `NodeApiProfile.RUST`. Use these addresses:
+
+- deploys go to the validator at `https://rpc.testnet.asichain.io/validator`
+- reads go to the observer at `https://rpc.testnet.asichain.io`
+- history comes from the indexer at `https://explorer.testnet.asichain.io/v1/graphql`
+
+All addresses are listed on [Network Endpoints](/reference/endpoints/).
 
 ```ts
 import { NodeApiProfile, type TNetworksConfig } from "@asichain/asi-wallet-sdk";
