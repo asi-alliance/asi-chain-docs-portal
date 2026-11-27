@@ -90,12 +90,14 @@ EXPECTED_TOKEN_SYMBOL=ASI
 SHARD_ID=root
 ```
 
+`VALIDATOR_GRPC_URL` must hold a valid URL, but `balance` does not connect to it. Until you have a gRPC address, use `http://validator.example:40401`.
+
 ```text
 Wallet balance: 100000000000000000000 dust
 Native balance: 100 ASI
 ```
 
-`send` needs the gRPC port of a validator, and TestNet keeps that port closed to the internet, so `send` ends with `cannot reach <URL>: transport error` from outside the network. Run `send` against a node that you can reach, such as a [private shard](#private-shard). The public GraphQL endpoint of the [indexer](/reference/endpoints/) answers the WebSocket connection of `history` and `export` with `HTTP error: 403 Forbidden`, so use them with an endpoint that accepts it.
+`send` needs the gRPC port of a validator, and TestNet keeps that port closed to the internet, so `send` ends with `cannot reach <URL>: transport error` from outside the network. Run `send` against a node that you can reach, such as a [private shard](#private-shard). On TestNet, `history` and `export` do not connect to the [indexer](/reference/endpoints/).
 
 ### Private Shard
 
