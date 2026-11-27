@@ -55,7 +55,7 @@ Copy your address from **Accounts** or **Receive**, then request tokens from the
 
 ## Wallet
 
-The **Wallet** page is the dashboard. It shows the selected account, its balance to four decimal places and its ASI address, with **Send** and **Receive** buttons below. The header shows the same account with a shortened address and its balance. Under it, the network selector names the network, **ASI Chain Testnet**, and the status next to it reads **Connected** while the wallet reaches the node.
+The **Wallet** page is the dashboard. It shows the selected account, its balance to four decimal places and its ASI address, with **Send** and **Receive** buttons below. The header shows the same account with a shortened address and its balance. Under the account, the network selector shows the network, **ASI Chain Testnet**, and the status next to it reads **Connected** while the wallet reaches the node.
 
 ![The Wallet page with the selected account, its balance and address, and the Send and Receive buttons.](/images/wallet/dashboard.light.webp){.light-only width=900 height=592}
 ![The Wallet page with the selected account, its balance and address, and the Send and Receive buttons.](/images/wallet/dashboard.dark.webp){.dark-only width=900 height=592}
@@ -97,7 +97,7 @@ Click **Send**.
 
 Before anything is sent, the wallet shows **Confirm Transaction** with the sending account and address, the recipient, the amount, the commission amount and the total cost. A transfer cannot be reversed.
 
-After **Confirm & Send** the wallet signs the transfer without asking for the password again, as long as 15 minutes have not passed since you unlocked it. After that the wallet asks for the password before it signs. It then shows **Transaction pending** with the deploy ID until the transfer is finalized, and **Transaction completed** once it is. **Transaction not completed** gives the reason when the transfer fails. **Confirmation unavailable** means that the wallet cannot read the status, and the transfer may still complete, so check **Transactions** later.
+After **Confirm & Send** the wallet signs the transfer without asking for the password again, as long as 15 minutes have not passed since you unlocked it. Once 15 minutes have passed, the wallet asks for the password before it signs. After signing, the wallet shows **Transaction pending** with the deploy ID until the transfer is finalized, and **Transaction completed** once it is. **Transaction not completed** gives the reason when the transfer fails. **Confirmation unavailable** means that the wallet cannot read the status, and the transfer may still complete, so check **Transactions** later.
 
 ![The Confirm Transaction dialog with the sender, recipient, amount, commission and total cost.](/images/wallet/send-confirmation.light.webp){.light-only width=548 height=743}
 ![The Confirm Transaction dialog with the sender, recipient, amount, commission and total cost.](/images/wallet/send-confirmation.dark.webp){.dark-only width=548 height=743}
@@ -142,7 +142,7 @@ The column headers open filters: a time range (the last hour up to the last 180 
 
 ### Lite Mode
 
-Lite mode is a single code field with the **Phlo Limit** (20000000 by default) and the **Phlo Price**. The price is read-only and holds the minimum price that the validator accepts, 100000000000 on TestNet, which the line under the field repeats as **Validator minimum**.
+Lite mode is a single code field with the **Phlo Limit** (20000000 by default) and the **Phlo Price**. The price is read-only and shows the minimum price that the validator accepts, 100000000000 on TestNet. The line under the field repeats it as **Validator minimum**.
 
 - **Load Example** fills the field with a sample contract.
 - **Explore** runs the code read-only, without a deploy.
@@ -165,7 +165,7 @@ new stdout(`rho:io:stdout`), deployerId(`rho:rchain:deployerId`) in {
 
 For a deploy it shows the account, the length of the code, the phlo limit and price, the **Maximum Fee** in ASI and the code itself. The maximum fee is the phlo limit times the phlo price, 2 ASI with the defaults, and the deploy is charged only for the phlo it uses. The dialog also warns that the deployment will consume gas (its word for phlo) and cannot be reversed. **Deploy Contract** signs and sends the deploy and, like a transfer, asks for the wallet password only when more than 15 minutes have passed since you unlocked the wallet.
 
-The page then shows **Deploy sent! Waiting for confirmation...** with the **Status**, first `Deploying` and then `IncludedInBlock`, and a **Copy hash** button for the deploy ID. When the deploy is final, it reads **Deploy submitted successfully!**
+The page then shows **Deploy sent! Waiting for confirmation...** with the **Status**, first `Deploying` and then `IncludedInBlock`, and a **Copy hash** button for the deploy ID. When the deploy is final, the page reads **Deploy submitted successfully!**
 
 ![The Confirm Deployment dialog with the account, code length, phlo limit and price, and maximum fee.](/images/wallet/deploy-confirmation.light.webp){.light-only width=648 height=823}
 ![The Confirm Deployment dialog with the account, code length, phlo limit and price, and maximum fee.](/images/wallet/deploy-confirmation.dark.webp){.dark-only width=648 height=823}

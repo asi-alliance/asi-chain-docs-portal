@@ -6,7 +6,7 @@ Find your symptom below and work through its checks. For a node, check the image
 
 ### Refresh and Look Up
 
-The wallet is at [wallet.testnet.asichain.io](https://wallet.testnet.asichain.io). It asks for the wallet password to unlock and again to sign a transaction.
+The wallet is at [wallet.testnet.asichain.io](https://wallet.testnet.asichain.io). It asks for the wallet password to unlock, and again to sign a transaction when more than 15 minutes have passed since you unlocked it.
 
 - Open the Accounts page and use the refresh button. The wallet also polls account data every 30 seconds.
 - If you expect tokens from a faucet or a transfer, look up the transaction in [explorer.testnet.asichain.io](https://explorer.testnet.asichain.io) before you assume that it failed.

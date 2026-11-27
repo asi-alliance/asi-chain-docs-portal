@@ -26,7 +26,7 @@ Under the balance, **Transfer history** lists the newest indexed transfers to an
 
 ## Blocks
 
-The **Blocks** page is the start page. The four cards at its top show the latest block number, the number of active validators, the average block time and the network status. Next to them, **Live Activity** lists new blocks, deployments and transfers as they arrive.
+The **Blocks** page is the start page. The four cards at its top show the newest block number, the number of active validators, the average block time and the network status. Next to them, **Live Activity** lists new blocks, deployments and transfers as they arrive.
 
 Under the cards, the **Finalized Blocks** table lists the newest blocks with their height, abbreviated hash, abbreviated validator key, age and status. The search field above the table filters it by height or hash. The **Finalized only** checkbox, which is on by default, hides blocks that are not finalized yet. Without it, the **Status** column also shows **Unfinalized** blocks, and the legend under the checkbox explains the two states. **Clear filter** resets the table, and **← Previous** and **Next →** below it move through the pages.
 
@@ -36,7 +36,16 @@ The blocks form a DAG, so one height can hold several blocks. The table then sho
 
 ## Block Heights
 
-Click a height to see all blocks at it. The page names the height and the number of sibling blocks, and lists each block with its hash, proposer, the number of parent and child blocks, its age, its number of deploys and a **FINALIZED** or **UNFINALIZED** badge. The buttons **All**, **Finalized** and **Unfinalized** filter the list. The links at the top move to the previous height, the latest height and the next height.
+Click a height to see all blocks at it. The page names the height and the number of sibling blocks, and lists each block with these columns:
+
+- hash
+- proposer
+- number of parent and child blocks
+- age
+- number of deploys
+- **FINALIZED** or **UNFINALIZED** badge
+
+The buttons **All**, **Finalized** and **Unfinalized** filter the list. The links at the top move to the previous height, the highest height and the next height.
 
 ## Block Details
 
@@ -87,9 +96,9 @@ The **Validators** page is titled **Active Validators**. A line under the title 
 
 - abbreviated public key
 - stake in ASI and share of the total stake
-- number of blocks it proposed among the last 1,000
+- number of blocks it proposed among the last 1,000 blocks
 - block where it first appeared and last block where it appeared
-- block of its latest stake snapshot
+- block of its **Latest Stake Snapshot**
 - status
 
 Stakes are shown in full, without rounding.
@@ -104,7 +113,7 @@ The **View History** button opens the **Validator History** page.
 
 ### Validator History
 
-**Validator History** shows the validator set at any block. Type a block number into the **Block** field, which names the range it accepts. If several blocks share the height, a **Block hash** list lets you pick one of them. The page then shows the height, the block time, the proposer and the number of active validators, and a table with each validator's stake and share, where the block proposer is marked. Total, average, minimum and maximum stake for that block are listed under the table.
+**Validator History** shows the validator set at any block. Type a block number into the **Block** field, which shows the range it accepts. If several blocks share the height, a **Block hash** list lets you pick one of them. The page then shows the height, the block time, the proposer and the number of active validators, and a table with each validator's stake and share, where the block proposer is marked. Total, average, minimum and maximum stake for that block are listed under the table.
 
 ![The Validator History page for one block with its block hash list, proposer, validator count and stake table.](/images/explorer/validators-history.webp){width=976 height=900}
 
@@ -112,7 +121,7 @@ The **View History** button opens the **Validator History** page.
 
 The **Statistics** page is titled **Network Dashboard**. The buttons in the top right set the time range to 1h, 6h, 1d or 7d, and 1d is selected by default.
 
-The cards show the latest block, the average block time, transactions per second, the active validators out of all validators and the consensus state. Below them, the **Performance Metrics** chart plots block time and transactions per second over the chosen range, and the **Network Activity** chart plots deployments and transfers.
+The cards show the newest block, the average block time, transactions per second, the active validators out of all validators and the consensus state. Below them, the **Performance Metrics** chart plots block time and transactions per second over the chosen range, and the **Network Activity** chart plots deployments and transfers.
 
 The indexer is the service that reads blocks from the node and stores them in the database that the explorer queries. Three cards show how far it has progressed:
 
