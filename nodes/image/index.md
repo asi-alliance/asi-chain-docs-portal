@@ -1,23 +1,23 @@
 # Node Image
 
-The image contains the maintained Rust implementation of CBC Casper, Rholang and RSpace++. Run it in your own [private shard](/nodes/private-shard/) or in a network whose shard operator runs the Rust node.
+The image contains the maintained Rust implementation of CBC Casper, Rholang and RSpace++. Run it in your own [private shard](/nodes/private-shard/) or join ASI:Chain TestNet as a [validator](/nodes/validator/) or an [observer](/nodes/observer/).
 
 ## Select the Image
 
-The instructions on this site use the build of the `dev` branch of [github.com/asi-alliance/asi-chain-rust-node](https://github.com/asi-alliance/asi-chain-rust-node/tree/dev).
+The instructions on this site use the TestNet build of [github.com/asi-alliance/asi-chain-rust-node](https://github.com/asi-alliance/asi-chain-rust-node/tree/dev). A node that joins TestNet must run this build, because the blocks of the network are checked by the same version.
 
-Pin the digest, not the tag. Tags in the registry can be removed, and the floating `dev` tag moves with every build, so do not use it.
+Pin the digest next to the tag. Tags in the registry can be removed, and a floating tag moves with every build, so do not use it alone.
 
-The build has the tag `0.4.46-dev.20261125-1caf7b8cfdf7` and this manifest digest:
+The build has the tag `0.4.46-testnet.20261127-7d3455afe56d` and this manifest digest, and the commands below pull it by the digest:
 
 ```text
-sha256:a0e619e48a88418d0d5caf12123a97d9c6a096dbfc45db60616f0276f700fb5f
+sha256:84a808d5a0c6d32b51e6ad0b06b600166fd31618cb93e9e2a722fe7b8a9b5a8a
 ```
 
 It is published under `public.ecr.aws/l2u2v4a8/asi-chain/node-rust`. The [catalog](/reference/container-images/) lists the images of the other components. A tag does not upgrade a running shard.
 
 ```bash
-NODE_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/node-rust@sha256:a0e619e48a88418d0d5caf12123a97d9c6a096dbfc45db60616f0276f700fb5f'
+NODE_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/node-rust@sha256:84a808d5a0c6d32b51e6ad0b06b600166fd31618cb93e9e2a722fe7b8a9b5a8a'
 docker pull --platform linux/amd64 "$NODE_IMAGE"
 docker image inspect "$NODE_IMAGE" --format '{{json .Config.Labels}}'
 docker run --rm --platform linux/amd64 --network none "$NODE_IMAGE" --version

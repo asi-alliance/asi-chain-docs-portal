@@ -1,6 +1,6 @@
 # Run an Observer
 
-Run an [observer](/reference/glossary/#observer) on ASI:Chain DevNet. The observer follows the chain and answers read requests, but never creates blocks.
+Run an [observer](/reference/glossary/#observer) on ASI:Chain TestNet. The observer follows the chain and answers read requests, but never creates blocks.
 
 ::: info Terminal
 The commands are written for bash.
@@ -19,7 +19,6 @@ You need:
 - Docker and jq.
 - A public IP address or DNS name of this machine.
 - TCP ports `40400` and `40404` open to the internet.
-- The values of [Set the Variables](#set-the-variables) from the network operator.
 - A machine that meets the [system requirements](#system-requirements).
 
 ## System Requirements
@@ -36,23 +35,23 @@ The chain data grows with the traffic of the network, so keep it on a volume tha
 
 ## Run the Observer
 
-Run all steps in one bash terminal. In a new terminal, run the block of Set the Variables again. The terminal screenshot comes from a read-only node of a [private shard](/nodes/private-shard/), so the network names and block numbers in it differ from DevNet.
+Run all steps in one bash terminal. In a new terminal, run the block of Set the Variables again. The terminal screenshot comes from a read-only node of a [private shard](/nodes/private-shard/), so the network names and block numbers in it differ from TestNet.
 
 <Steps>
 
 ### Set the Variables
 
-The image comes from the [image catalog](/reference/container-images/). Replace the values in angle brackets. The network operator gives all of them except `PUBLIC_HOST`.
+The values of the network are already filled in, and the image comes from the [image catalog](/reference/container-images/). Replace only the value in angle brackets.
 
 - `PUBLIC_HOST` is the public IP address or DNS name at which other nodes reach this machine. On a home network, forward TCP `40400` and `40404` on the router to this machine.
-- `NETWORK_ID`, `SHARD_NAME` and `BOOTSTRAP_URI` identify the network and its entry node.
+- `NETWORK_ID`, `SHARD_NAME` and `BOOTSTRAP_URI` identify TestNet and its entry node.
 
 ```bash
-NODE_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/node-rust@sha256:a0e619e48a88418d0d5caf12123a97d9c6a096dbfc45db60616f0276f700fb5f'
-NETWORK_ID='<network ID>'
-SHARD_NAME='<shard name>'
+NODE_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/node-rust@sha256:84a808d5a0c6d32b51e6ad0b06b600166fd31618cb93e9e2a722fe7b8a9b5a8a'
+NETWORK_ID='ASItestnet'
+SHARD_NAME='root'
 PUBLIC_HOST='<public IP or DNS name of this machine>'
-BOOTSTRAP_URI='rnode://<node ID>@<bootstrap host>?protocol=40400&discovery=40404'
+BOOTSTRAP_URI='rnode://4cadd9886def799dae30129419dd9fbd15da5dad@bootstrap.p2p.testnet.asichain.io?protocol=40400&discovery=40404'
 ```
 
 ### Start the Observer
@@ -97,7 +96,7 @@ docker logs --tail 100 observer
 docker restart observer
 ```
 
-1. To move to a new image, set `NODE_IMAGE` to the new digest from the network operator.
+1. To move to a new image, set `NODE_IMAGE` to the new digest from the [image catalog](/reference/container-images/).
 2. Remove the container with `docker rm -f observer`.
 3. Run the `docker run -d` command of [Start the Observer](#start-the-observer) again. Keep the volume `observer-data`. It holds the node identity.
 

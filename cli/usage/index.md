@@ -77,6 +77,26 @@ It does not limit a `history` session after the connection is up, because `histo
 
 If the endpoint reports an error, sends an invalid response or closes early, `export` exits with an error and writes no file. Without `GRAPHQL_URL` both commands stop with `GRAPHQL_URL is required for history/export`.
 
+### TestNet
+
+On ASI:Chain TestNet, `create` and `balance` work from any machine. Get ASI for the wallet address from the [faucet](/faucet/usage/) first. `balance` reads the public observer API and prints the balance in atomic units and in ASI:
+
+```env [.env]
+VALIDATOR_GRPC_URL=http://<gRPC address of a validator>
+VALIDATOR_HTTP_URL=https://rpc.testnet.asichain.io/validator
+OBSERVER_HTTP_URL=https://rpc.testnet.asichain.io
+OUTPUT_DIR=./credentials
+EXPECTED_TOKEN_SYMBOL=ASI
+SHARD_ID=root
+```
+
+```text
+Wallet balance: 100000000000000000000 dust
+Native balance: 100 ASI
+```
+
+`send` needs the gRPC port of a validator, and TestNet keeps that port closed to the internet, so `send` ends with `cannot reach <URL>: transport error` from outside the network. Run `send` against a node that you can reach, such as a [private shard](#private-shard). The public GraphQL endpoint of the [indexer](/reference/endpoints/) answers the WebSocket connection of `history` and `export` with `HTTP error: 403 Forbidden`, so use them with an endpoint that accepts it.
+
 ### Private Shard
 
 To try `balance` and `send` on the shard from [Set Up a Private Shard](/nodes/private-shard/), start its validator and its read-only node. Then add `--network shard-net` to the `docker run` command from [Run the Image](#run-the-image) and use the container names in `.env`:
@@ -214,7 +234,7 @@ A deploy that fails after the queue accepted it ends with one of these errors:
 ## Next Steps
 
 <CardGrid columns="2">
-  <DocCard title="Network Endpoints" href="/reference/endpoints/">DevNet applications and network settings</DocCard>
+  <DocCard title="Network Endpoints" href="/reference/endpoints/">TestNet applications and network settings</DocCard>
   <DocCard title="Container Images" href="/reference/container-images/">Published images, tags and digests</DocCard>
   <DocCard title="Set Up a Private Shard" href="/nodes/private-shard/">Start a shard to try balance and send</DocCard>
   <DocCard title="Troubleshooting" href="/help/troubleshooting/">Find a symptom and work through its checks</DocCard>
