@@ -33,6 +33,7 @@ const sidebar = [
       { text: 'Custom Network Connection', link: '/wallet/custom-network/' },
       { text: 'Faucet', link: '/faucet/usage/' },
       { text: 'ASI Block Explorer', link: '/explorer/usage/' },
+      { text: 'Bridge', link: '/bridge/' },
     ]
   },
   {
@@ -147,6 +148,7 @@ const sidebar = [
     collapsed: false,
     items: [
       { text: 'Network Endpoints', link: '/reference/endpoints/' },
+      { text: 'Bridge API', link: '/reference/bridge-api/' },
       { text: 'Container Images', link: '/reference/container-images/' },
       { text: 'Token Amounts', link: '/reference/token-amounts/' },
       { text: 'Useful Links', link: '/reference/links/' },
