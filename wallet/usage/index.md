@@ -2,7 +2,7 @@
 
 ASI Wallet is a browser wallet for ASI:Chain. It has no backend of its own: it keeps your keys in the browser, signs transactions locally and talks directly to the network nodes and the indexer. A Rholang editor for deploying contracts is built in.
 
-The DevNet wallet is at [wallet.dev.asichain.io](https://wallet.dev.asichain.io). It connects to DevNet out of the box, so there is nothing to configure. Connecting the wallet to your own node is described in [Custom Network Connection](/wallet/custom-network/).
+The TestNet wallet is at [wallet.testnet.asichain.io](https://wallet.testnet.asichain.io). It connects to ASI:Chain TestNet out of the box, so there is nothing to configure. Connecting the wallet to your own node is described in [Custom Network Connection](/wallet/custom-network/).
 
 ::: warning Back Up Your Recovery Phrase
 The wallet shows the recovery phrase once, when the wallet is created. Anyone who has it can control your accounts, and if you lose both the phrase and the browser data you lose access for good. Write the phrase down, keep it offline, and never put it in a screenshot or a text file.
@@ -51,16 +51,16 @@ The wallet asks for the password every time you open it in a browser that alread
 
 ## Get Test Tokens
 
-Copy your address from **Accounts** or **Receive**, then request tokens from the ASI:Chain Faucet at [faucet.dev.asichain.io](https://faucet.dev.asichain.io). [Get DevNet ASI](/quick-start/get-asi/) walks through it, and the [Faucet](/faucet/usage/) page explains the statuses and errors. The balance shows up in the wallet after the transfer is finalized.
+Copy your address from **Accounts** or **Receive**, then request tokens from the ASI:Chain Faucet at [faucet.testnet.asichain.io](https://faucet.testnet.asichain.io). [Get TestNet ASI](/quick-start/get-asi/) walks through it, and the [Faucet](/faucet/usage/) page explains the statuses and errors. The balance shows up in the wallet after the transfer is finalized.
 
 ## Wallet
 
-The **Wallet** page is the dashboard. It shows the selected account, its balance and its ASI address, with **Send** and **Receive** buttons below. The header shows the same account with a shortened address and its balance, and the **DevNet** indicator next to it shows whether the wallet is connected to the network.
+The **Wallet** page is the dashboard. It shows the selected account, its balance to four decimal places and its ASI address, with **Send** and **Receive** buttons below. The header shows the same account with a shortened address and its balance. Under it, the network selector names the network, **ASI Chain Testnet**, and the status next to it reads **Connected** while the wallet reaches the node.
 
 ![The Wallet page with the selected account, its balance and address, and the Send and Receive buttons.](/images/wallet/dashboard.light.webp){.light-only width=900 height=592}
 ![The Wallet page with the selected account, its balance and address, and the Send and Receive buttons.](/images/wallet/dashboard.dark.webp){.dark-only width=900 height=592}
 
-The menu has these pages: **Wallet**, **Send**, **Bridge**, **Receive**, **Accounts**, **Transactions**, **Deploy** and **Network Settings**.
+The menu has these pages: **Wallet**, **Send**, **Receive**, **Accounts**, **Transactions**, **Deploy** and **Network Settings**.
 
 The menu also has **Explorer** and **Faucet**, which open the block explorer and the faucet in a new tab.
 
@@ -80,7 +80,7 @@ Enter the **Recipient Address**. You can type it, paste it, paste an image of a 
 
 ### Enter the Amount
 
-Enter the **Amount**, or click **Max** to send the balance minus the estimated fee.
+Enter the **Amount**, or click **Max** to send the balance minus the commission.
 
 ASI uses 18 decimal places. See [Token Amounts](/reference/token-amounts/).
 
@@ -95,10 +95,12 @@ Click **Send**.
 ![The Send ASI page with the account selector, the balance and the Recipient Address field.](/images/wallet/send-page.light.webp){.light-only width=648 height=631}
 ![The Send ASI page with the account selector, the balance and the Recipient Address field.](/images/wallet/send-page.dark.webp){.dark-only width=648 height=631}
 
-Before anything is sent, the wallet shows **Confirm Transaction** with the sending account and address, the recipient, the amount, the estimated commission and the total cost. A transfer cannot be reversed. After **Confirm & Send** the unlocked wallet signs the transfer without asking for the password again. It then shows **Transaction pending** with the deploy ID until the transfer is finalized.
+Before anything is sent, the wallet shows **Confirm Transaction** with the sending account and address, the recipient, the amount, the commission amount and the total cost. A transfer cannot be reversed.
 
-![The Confirm Transaction dialog with the sender, recipient, amount, commission and total cost.](/images/wallet/send-confirmation.light.webp){.light-only width=548 height=721}
-![The Confirm Transaction dialog with the sender, recipient, amount, commission and total cost.](/images/wallet/send-confirmation.dark.webp){.dark-only width=548 height=721}
+After **Confirm & Send** the wallet signs the transfer without asking for the password again, as long as 15 minutes have not passed since you unlocked it. After that the wallet asks for the password before it signs. It then shows **Transaction pending** with the deploy ID until the transfer is finalized, and **Transaction completed** once it is. **Transaction not completed** gives the reason when the transfer fails. **Confirmation unavailable** means that the wallet cannot read the status, and the transfer may still complete, so check **Transactions** later.
+
+![The Confirm Transaction dialog with the sender, recipient, amount, commission and total cost.](/images/wallet/send-confirmation.light.webp){.light-only width=548 height=743}
+![The Confirm Transaction dialog with the sender, recipient, amount, commission and total cost.](/images/wallet/send-confirmation.dark.webp){.dark-only width=548 height=743}
 
 The transfer then appears in **Transactions**.
 
@@ -109,11 +111,11 @@ The transfer then appears in **Transactions**.
 - **Copy ASI Address** puts the address on the clipboard.
 - **Show QR Code** displays the address as a QR code, and **Download QR** saves it as an image.
 
-![The Receive Tokens page with the account and address format selectors, the ASI address with a copy icon and the Show QR Code control.](/images/wallet/receive.light.webp){.light-only width=648 height=791}
-![The Receive Tokens page with the account and address format selectors, the ASI address with a copy icon and the Show QR Code control.](/images/wallet/receive.dark.webp){.dark-only width=648 height=791}
+![The Receive Tokens page with the account and address format selectors, the ASI address with a copy icon and the Show QR Code control.](/images/wallet/receive.light.webp){.light-only width=648 height=813}
+![The Receive Tokens page with the account and address format selectors, the ASI address with a copy icon and the Show QR Code control.](/images/wallet/receive.dark.webp){.dark-only width=648 height=813}
 
 ::: tip Check the Network
-Send only ASI tokens to this address, and check that the wallet is on the right network (the page names it, for example DevNet) before you share the address.
+Send only ASI tokens to this address, and check that the wallet is on the right network (the page names it, for example ASI Chain Testnet) before you share the address.
 :::
 
 ## Transactions
@@ -129,8 +131,8 @@ Each row shows:
 - the amount
 - a **Details** value
 
-![The Transactions page with the account selector, the column filters and one Send and one Receive row.](/images/wallet/history.light.webp){.light-only width=1026 height=349}
-![The Transactions page with the account selector, the column filters and one Send and one Receive row.](/images/wallet/history.dark.webp){.dark-only width=1026 height=349}
+![The Transactions page with the account selector, the Type filter set to Deploy and one Deploy row.](/images/wallet/history.light.webp){.light-only width=1026 height=300}
+![The Transactions page with the account selector, the Type filter set to Deploy and one Deploy row.](/images/wallet/history.dark.webp){.dark-only width=1026 height=300}
 
 The column headers open filters: a time range (the last hour up to the last 180 days, or custom dates), the type, the status, the sender, the recipient and an amount range. **Clear Filter** removes them all.
 
@@ -140,7 +142,7 @@ The column headers open filters: a time range (the last hour up to the last 180 
 
 ### Lite Mode
 
-Lite mode is a single code field with the **Phlo Limit** (20000000 by default) and the **Phlo Price** (1, fixed by the network and read-only).
+Lite mode is a single code field with the **Phlo Limit** (20000000 by default) and the **Phlo Price**. The price is read-only and holds the minimum price that the validator accepts, 100000000000 on TestNet, which the line under the field repeats as **Validator minimum**.
 
 - **Load Example** fills the field with a sample contract.
 - **Explore** runs the code read-only, without a deploy.
@@ -156,15 +158,17 @@ new stdout(`rho:io:stdout`), deployerId(`rho:rchain:deployerId`) in {
 }
 ```
 
-![The Deploy Rholang Contract page in Lite mode with the Phlo Limit and Phlo Price fields, the Load Example button and the Rholang code field.](/images/wallet/deploy-page.light.webp){.light-only width=900 height=906}
-![The Deploy Rholang Contract page in Lite mode with the Phlo Limit and Phlo Price fields, the Load Example button and the Rholang code field.](/images/wallet/deploy-page.dark.webp){.dark-only width=900 height=906}
+![The Deploy Rholang Contract page in Lite mode with the Phlo Limit and Phlo Price fields, the Load Example button and the Rholang code field.](/images/wallet/deploy-page.light.webp){.light-only width=900 height=928}
+![The Deploy Rholang Contract page in Lite mode with the Phlo Limit and Phlo Price fields, the Load Example button and the Rholang code field.](/images/wallet/deploy-page.dark.webp){.dark-only width=900 height=928}
 
 **Deploy** and **Explore** first open a confirmation dialog.
 
-For a deploy it shows the account, the length of the code, the phlo limit and price, the estimated cost and the code itself. It also warns that the deployment will consume gas (the dialog's word for phlo) and cannot be reversed. **Deploy Contract** then asks for the wallet password.
+For a deploy it shows the account, the length of the code, the phlo limit and price, the **Maximum Fee** in ASI and the code itself. The maximum fee is the phlo limit times the phlo price, 2 ASI with the defaults, and the deploy is charged only for the phlo it uses. The dialog also warns that the deployment will consume gas (its word for phlo) and cannot be reversed. **Deploy Contract** signs and sends the deploy and, like a transfer, asks for the wallet password only when more than 15 minutes have passed since you unlocked the wallet.
 
-![The Confirm Deployment dialog with the account, code length, phlo limit and price, and estimated cost.](/images/wallet/deploy-confirmation.light.webp){.light-only width=648 height=823}
-![The Confirm Deployment dialog with the account, code length, phlo limit and price, and estimated cost.](/images/wallet/deploy-confirmation.dark.webp){.dark-only width=648 height=823}
+The page then shows **Deploy sent! Waiting for confirmation...** with the **Status**, first `Deploying` and then `IncludedInBlock`, and a **Copy hash** button for the deploy ID. When the deploy is final, it reads **Deploy submitted successfully!**
+
+![The Confirm Deployment dialog with the account, code length, phlo limit and price, and maximum fee.](/images/wallet/deploy-confirmation.light.webp){.light-only width=648 height=823}
+![The Confirm Deployment dialog with the account, code length, phlo limit and price, and maximum fee.](/images/wallet/deploy-confirmation.dark.webp){.dark-only width=648 height=823}
 
 ### Pro Mode
 
@@ -175,7 +179,7 @@ Pro mode replaces the single field with an editor.
 - The **Console** under the editor prints the result of **Explore** and **Deploy**.
 - **Import Workspace** and **Export Workspace** load and save the whole file tree.
 
-The phlo fields and the **Load Example**, **Deploy**, **Explore** and **Clear** buttons work as in Lite mode.
+The **Phlo Limit** and the **Load Example**, **Deploy**, **Explore** and **Clear** buttons work as in Lite mode. Unlike in Lite mode, you can edit the **Phlo Price**. It must be a whole number not below the validator minimum, otherwise the field reports `Enter a whole Phlo Price of at least <minimum>.`
 
 ## Accounts
 
@@ -196,33 +200,24 @@ The **Delete Wallet** icon in the header removes the wallet and all its accounts
 
 ## Network Settings
 
-DevNet is built into the wallet, so it does not appear on this page and cannot be edited. **Network Settings** is for networks of your own. The form **Custom Network Configuration** takes:
+TestNet is built into the wallet, so it does not appear on this page and cannot be edited. **Network Settings** is for networks of your own. The form **Custom Network Configuration** takes:
 
 - a **Network Name**
 - a **Node API Profile**, the node type the network runs
+- the **Native token decimals**, the number of decimal places of the network's token (0 to 18, and 18 by default)
 - the **Validator URL**, **Read-only URL** and **Indexer URL**
 
 All three addresses are required, and **Save Custom Network** reports every field that is empty or invalid. Saved networks are listed under **Existing Custom Networks**.
 
-![The Network Settings page with the Custom Network Configuration form.](/images/wallet/settings-network.light.webp){.light-only width=648 height=1011}
-![The Network Settings page with the Custom Network Configuration form.](/images/wallet/settings-network.dark.webp){.dark-only width=648 height=1011}
+![The Network Settings page with the Custom Network Configuration form.](/images/wallet/settings-network.light.webp){.light-only width=648 height=1179}
+![The Network Settings page with the Custom Network Configuration form.](/images/wallet/settings-network.dark.webp){.dark-only width=648 height=1179}
 
 [Custom Network Connection](/wallet/custom-network/) describes the form field by field, with examples for a local node.
-
-## Bridge
-
-**Bridge** is the form for transfers from ASI:Chain to another network.
-
-- **Source** is always **ASI Chain**.
-- **Destination** lists **Sepolia**, **Base Sepolia**, **FetchHub Dorado** and **Cardano Preprod**.
-- You pick the account and the **Amount**.
-- **Connect EVM Wallet**, **Connect Cardano Wallet** or **Connect Fetch Wallet** connects a wallet of the destination network and fills in the recipient address.
-- **Lock on ASI Chain** starts the transfer.
 
 ## Next Steps
 
 <CardGrid columns="2">
-<DocCard title="Get DevNet ASI" href="/quick-start/get-asi/">Request test tokens for your address</DocCard>
+<DocCard title="Get TestNet ASI" href="/quick-start/get-asi/">Request test tokens for your address</DocCard>
 <DocCard title="Custom Network Connection" href="/wallet/custom-network/">Connect the wallet to your own node</DocCard>
 <DocCard title="ASI Block Explorer" href="/explorer/usage/">Look up blocks and transactions</DocCard>
 <DocCard title="Wallet Source" href="https://github.com/asi-alliance/asi-chain-wallet">github.com/asi-alliance/asi-chain-wallet</DocCard>

@@ -1,6 +1,6 @@
 # Custom Network Connection
 
-The ASI Wallet at [wallet.dev.asichain.io](https://wallet.dev.asichain.io) comes with one built-in network, DevNet. To use the wallet with your own node, such as a local observer or a private shard, add a custom network on the Network Settings page. The DevNet addresses are listed on the [Network Endpoints](/reference/endpoints/) page.
+The ASI Wallet at [wallet.testnet.asichain.io](https://wallet.testnet.asichain.io) comes with one built-in network, ASI Chain Testnet. To use the wallet with your own node, such as a local observer or a private shard, add a custom network on the Network Settings page. The TestNet addresses are listed on the [Network Endpoints](/reference/endpoints/) page.
 
 ## Open the Form
 
@@ -20,15 +20,16 @@ The **Custom Network Configuration** card holds the form. The **Existing Custom 
 
 </Steps>
 
-DevNet is built into the wallet. It is not listed on this page and cannot be edited or deleted here. You select it in the network selector in the header, next to the connection status.
+ASI Chain Testnet is built into the wallet. It is not listed on this page and cannot be edited or deleted here. You select it in the network selector in the header, next to the connection status.
 
-![The Custom Network Configuration form filled in with the Local Node values and the Direct Links block under the fields.](/images/wallet/custom-network-form.light.webp){.light-only width=648 height=1011}
-![The Custom Network Configuration form filled in with the Local Node values and the Direct Links block under the fields.](/images/wallet/custom-network-form.dark.webp){.dark-only width=648 height=1011}
+![The Custom Network Configuration form filled in with the Local Node values and the Direct Links block under the fields.](/images/wallet/custom-network-form.light.webp){.light-only width=648 height=1239}
+![The Custom Network Configuration form filled in with the Local Node values and the Direct Links block under the fields.](/images/wallet/custom-network-form.dark.webp){.dark-only width=648 height=1239}
 
 ## Form Fields
 
-- **Network Name** is the label shown in the network selector. It cannot be empty and must differ, ignoring case, from the name of every other network, including DevNet.
-- **Node API Profile** tells the wallet which node implementation answers on the URLs below. The list offers `Scala node` and `Rust node`, and the default is `Scala node`. For DevNet, choose `Rust node`.
+- **Network Name** is the label shown in the network selector. It cannot be empty and must differ, ignoring case, from the name of every other network, including ASI Chain Testnet.
+- **Node API Profile** tells the wallet which node implementation answers on the URLs below. The list offers `Scala node` and `Rust node`, and the default is `Scala node`. For TestNet, choose `Rust node`.
+- **Native token decimals** is the number of decimal places of the network's token, from 0 to 18, and 18 by default. ASI:Chain TestNet uses 18, and a private shard uses the value of its `--native-token-decimals` flag (see [Set Up a Private Shard](/nodes/private-shard/)). The field reports `Native token decimals must be an integer from 0 to 18.` for anything else.
 - **Validator URL** is where the wallet sends deploys and transfers.
 - **Read-only URL** is where the wallet sends read queries, such as balances, deploy status and blocks. There is no fallback to the validator URL, so enter the same address again if one node serves both.
 - **Indexer URL** is the GraphQL endpoint the wallet reads transaction history from. The field cannot be left empty, and without a working indexer the Transactions page has no history to show.
@@ -58,6 +59,7 @@ For a node on your own machine, the values depend on the ports the node publishe
 | --- | --- |
 | Network Name | `Local Node` |
 | Node API Profile | `Rust node` or `Scala node`, as your node is built |
+| Native token decimals | `18`, or the value your node was started with |
 | Validator URL | `http://localhost:40403` |
 | Read-only URL | `http://localhost:40403` |
 | Indexer URL | `http://localhost:8080/v1/graphql` |
@@ -125,7 +127,7 @@ When the header shows `Disconnected`, open the browser console on the wallet pag
 
 A wallet served from `http://localhost:3000` talks to nodes on `localhost` without the mixed content and local network prompts.
 
-The wallet reads its built-in networks from the `NETWORKS` variable at build time, and the build fails without it. Follow the Local Development steps in the wallet repository, [github.com/asi-alliance/asi-chain-wallet](https://github.com/asi-alliance/asi-chain-wallet#local-development), and fill `NETWORKS` and the bridge variables in `.env` before `npm start`.
+The wallet reads its built-in networks from the `NETWORKS` variable at build time, and the build fails without it. Follow the Local Development steps in the wallet repository, [github.com/asi-alliance/asi-chain-wallet](https://github.com/asi-alliance/asi-chain-wallet#local-development), and fill `NETWORKS` in `.env` before `npm start`.
 
 The published Docker image always serves the networks it was built with, so your own configuration needs your own image.
 
@@ -134,6 +136,6 @@ The published Docker image always serves the networks it was built with, so your
 <CardGrid columns="2">
 <DocCard title="Run an Observer" href="/nodes/observer/">Start a node that the wallet can connect to</DocCard>
 <DocCard title="Run a Validator" href="/nodes/validator/">Prepare a Rust validator node</DocCard>
-<DocCard title="Block Explorer" href="https://explorer.dev.asichain.io">Check the DevNet state on explorer.dev.asichain.io</DocCard>
+<DocCard title="Block Explorer" href="https://explorer.testnet.asichain.io">Check the TestNet state on explorer.testnet.asichain.io</DocCard>
 <DocCard title="Frequently Asked Questions" href="/help/faq/">Answers to common questions about accounts, tokens and nodes</DocCard>
 </CardGrid>
