@@ -22,8 +22,8 @@ The Wallet SDK is published on npm as [@asichain/asi-wallet-sdk](https://www.npm
 | Component | Repository |
 |---|---|
 | Rust node | [github.com/asi-alliance/asi-chain-rust-node](https://github.com/asi-alliance/asi-chain-rust-node) |
-| Rust node upstream | [github.com/F1R3FLY-io/f1r3node-rust](https://github.com/F1R3FLY-io/f1r3node-rust) |
-| ASI node client | [github.com/asi-alliance/asi-chain-client](https://github.com/asi-alliance/asi-chain-client) |
+| Upstream project of the Rust node | [github.com/F1R3FLY-io/f1r3node-rust](https://github.com/F1R3FLY-io/f1r3node-rust) |
+| ASI node client (command-line tool for node operators) | [github.com/asi-alliance/asi-chain-client](https://github.com/asi-alliance/asi-chain-client) |
 | Wallet CLI | [github.com/asi-alliance/asi-chain-wallet-cli](https://github.com/asi-alliance/asi-chain-wallet-cli) |
 | Indexer | [github.com/asi-alliance/asi-chain-indexer](https://github.com/asi-alliance/asi-chain-indexer) |
 | Explorer | [github.com/asi-alliance/asi-chain-explorer](https://github.com/asi-alliance/asi-chain-explorer) |
@@ -36,7 +36,7 @@ The pages of this portal describe the `dev` branch of each repository. The defau
 
 ## Report a Problem
 
-Open an issue in the affected repository from the Source Code table. Describe how to reproduce the problem, and leave out keys and `.env` values.
+Open an issue on the Issues tab of the affected repository from the Source Code table. Describe how to reproduce the problem, and leave out keys and `.env` values.
 
 ## Next Steps
 

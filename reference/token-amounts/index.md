@@ -1,30 +1,10 @@
 # Token Amounts
 
-ASI has 18 decimal places, so 1 ASI is 1,000,000,000,000,000,000 atomic units. This page shows how to convert ASI to atomic units and how to keep amounts exact in code.
-
-## Check the Network Configuration
-
-A Rust node reports its token in `GET /api/status`, in these fields:
-
-- `nativeTokenName`
-- `nativeTokenSymbol`
-- `nativeTokenDecimals`
-
-The symbol alone does not identify a network. Check `networkId` and `shardId` in the same response as well.
-
-For ASI, start every node with these flags:
-
-- `--native-token-name ASI`
-- `--native-token-symbol ASI`
-- `--native-token-decimals 18`
-
-`GET /api/status` then reports `ASI` and `18`. See [Set Up a Private Shard](/nodes/private-shard/).
-
-The token values are fixed at genesis. A node that joins a network needs the values of that network, and a node restarted with other values stops. Records keep the decimals of the network they come from, so do not rescale them.
+ASI has 18 decimal places, so 1 ASI is 1,000,000,000,000,000,000 atomic units. The wallet takes amounts in ASI, while the [Wallet CLI](/cli/usage/) takes atomic units. This page shows how to convert ASI to atomic units and how to keep amounts exact in code.
 
 ## Fees
 
-A deploy pays for its work in phlo. The fee is the phlo used multiplied by the phlo price, and the price is in atomic units of ASI per phlo. ASI:Chain TestNet sets these values:
+A deploy pays for its work in phlo ([definition](/reference/glossary/#phlo)). The fee is the phlo used multiplied by the phlo price, and the price is in atomic units of ASI per phlo. ASI:Chain TestNet sets these values:
 
 | Setting | Value |
 |---|---|
@@ -78,6 +58,26 @@ console.log(BigInt(Number(raw))); // 1000000000000000000n, the last digit is los
 ```
 
 `JSON.stringify` throws a `TypeError` on a `bigint`, so convert it to a string first. Format each history record with the decimals it was recorded with. Show a balance that cannot be loaded as unknown, never as zero.
+
+## Check the Network Configuration
+
+A [Rust node](/nodes/image/) reports its token in `GET /api/status`, for example `curl -s https://rpc.testnet.asichain.io/api/status`, in these fields:
+
+- `nativeTokenName`
+- `nativeTokenSymbol`
+- `nativeTokenDecimals`
+
+The symbol alone does not identify a network. Check `networkId` and `shardId` in the same response as well.
+
+For ASI, start every node with these flags:
+
+- `--native-token-name ASI`
+- `--native-token-symbol ASI`
+- `--native-token-decimals 18`
+
+`GET /api/status` then reports `ASI` and `18`. See [Set Up a Private Shard](/nodes/private-shard/).
+
+The token values are fixed at genesis. A node that joins a network needs the values of that network, and a node restarted with other values stops. Transaction history entries keep the decimals of the network they were recorded on, so do not rescale them.
 
 ## Next Steps
 

@@ -15,8 +15,8 @@ Find the ASI:Chain TestNet addresses and the network settings that the wallet, t
 
 | Service | Address |
 |---|---|
-| HTTP API for reading (observer) | `https://rpc.testnet.asichain.io` |
-| HTTP API for deploys (validator) | `https://rpc.testnet.asichain.io/validator` |
+| HTTP API for reading ([observer](/reference/glossary/#observer)) | `https://rpc.testnet.asichain.io` |
+| HTTP API for deploys ([validator](/reference/glossary/#validator)) | `https://rpc.testnet.asichain.io/validator` |
 | Indexer GraphQL | `https://explorer.testnet.asichain.io/v1/graphql` |
 | Indexer GraphQL subscriptions | `wss://explorer.testnet.asichain.io/v1/graphql` |
 | Indexer HTTP | `https://explorer.testnet.asichain.io/api/` |
@@ -25,6 +25,11 @@ Find the ASI:Chain TestNet addresses and the network settings that the wallet, t
 
 `GET /api/status` on either node address returns the network settings below. The validator address answers with `isValidator` set to `true`, and the observer address with `isReadOnly` set to `true`. The [Bridge API](/reference/bridge-api/) page describes its paths.
 
+```bash
+curl -s https://rpc.testnet.asichain.io/api/status
+curl -s https://rpc.testnet.asichain.io/validator/api/status
+```
+
 ## Network Settings
 
 | Setting | Value |
@@ -32,18 +37,18 @@ Find the ASI:Chain TestNet addresses and the network settings that the wallet, t
 | Network ID | `ASItestnet` |
 | Shard | `root` |
 | Token | ASI, 18 decimal places |
-| Minimum phlo price | `100000000000` |
+| Minimum phlo price | `100000000000` atomic units of ASI per [phlo](/reference/glossary/#phlo) |
 | Phlo limit per deploy | 20,000,000 |
 | Deploy lifespan | 300 blocks |
 | Epoch length | 10 blocks |
 | Bootstrap | `rnode://4cadd9886def799dae30129419dd9fbd15da5dad@bootstrap.p2p.testnet.asichain.io?protocol=40400&discovery=40404` |
-| Node image | `public.ecr.aws/l2u2v4a8/asi-chain/node-rust:0.4.46-testnet.20261127-7d3455afe56d` |
+| Node image | See [Container Images](/reference/container-images/) |
 
-The fees are explained on [Token Amounts](/reference/token-amounts/#fees), and the image digest is on [Container Images](/reference/container-images/).
+The fees are explained on [Token Amounts](/reference/token-amounts/#fees), and the image tag and digest are on [Container Images](/reference/container-images/).
 
 ## Wallet and SDK Roles
 
-The wallet and the [Wallet SDK](/wallet-sdk/overview/) take three addresses per network and a node profile.
+The wallet already has these values for TestNet. You need this section only when you connect the Wallet SDK or your own network. The wallet and the [Wallet SDK](/wallet-sdk/overview/) take three addresses per network and a node profile.
 
 | Setting | Role | TestNet value |
 |---|---|---|

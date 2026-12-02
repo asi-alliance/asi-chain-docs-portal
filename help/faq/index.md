@@ -14,7 +14,7 @@ Start at [Get Started](/quick-start/). It has one path for using the network, on
 
 ### What Does an ASI Address Look Like?
 
-It starts with `1111`. The faucet form accepts addresses of 50 to 54 characters. ASI has 18 decimal places, so one ASI is `1000000000000000000` atomic units. See [Token Amounts](/reference/token-amounts/).
+It starts with `1111`. The faucet form accepts addresses of 50 to 54 characters.
 
 ## Wallet and Keys
 
@@ -50,7 +50,7 @@ Create a wallet account, copy its address and paste it into the faucet at [fauce
 
 ### Is There a Waiting Period Between Requests?
 
-No. The faucet API sets no time limit between requests. Each request sends 100 ASI.
+No. The faucet has no waiting period between requests. Each request sends 100 ASI.
 
 The faucet refuses an address when its balance is 20,000 ASI or more. The page then shows this message:
 
@@ -58,7 +58,7 @@ The faucet refuses an address when its balance is 20,000 ASI or more. The page t
 
 ### The Tokens Have Not Arrived. What Should I Do?
 
-The faucet page checks the transfer status every 30 seconds and, with the default settings, stops after 15 minutes. If nothing arrived by then, look the transfer up in the [explorer](/explorer/usage/) by its deploy ID before you ask again. A second request sends another 100 ASI as long as your balance is below 20,000 ASI.
+The faucet page checks the transfer status every 30 seconds and stops after 15 minutes with the message `Polling stopped after 15 minutes.`. If nothing arrived by then, look the transfer up in the [explorer](/explorer/usage/) by the deploy ID that the faucet page shows before you ask again. A second request sends another 100 ASI as long as your balance is below 20,000 ASI.
 
 ## Explorer
 
@@ -68,13 +68,13 @@ Blocks, transactions, validators and network statistics. See [ASI Block Explorer
 
 ### Does the Explorer Run the Indexer?
 
-No. The explorer is a web frontend that queries a Hasura GraphQL API. A separate indexer reads the node over gRPC and HTTP and stores what it finds in PostgreSQL.
+No. The explorer reads data that a separate indexer prepares. See [Technical Architecture](/architecture/).
 
 ## Nodes
 
-### Which Node Implementation Is Maintained?
+### Which Node Software Do I Run?
 
-The Rust node, [github.com/asi-alliance/asi-chain-rust-node](https://github.com/asi-alliance/asi-chain-rust-node). The images record this repository in their `org.opencontainers.image.source` label.
+The Rust node, [github.com/asi-alliance/asi-chain-rust-node](https://github.com/asi-alliance/asi-chain-rust-node).
 
 ### What Hardware Does a Node Need?
 
@@ -98,19 +98,25 @@ Yes. A node started without a validator key runs in read-only mode. It does not 
 
 `Deploy was rejected because node is running in read-only mode.`
 
-Exploratory deploys, which balance queries use, run only on a read-only node or on a node started in developer mode.
+[Exploratory deploys](/reference/glossary/#exploratory-deploy), which balance queries use, run only on a read-only node.
 
 ## Tools
 
 ### What Amount Does the Wallet CLI Expect?
 
-An integer in atomic units. With ASI's 18 decimal places, `1000000000000000000` is one ASI. See [Token Amounts](/reference/token-amounts/). Keep the exact integer, and if a transfer ends with an unknown result, check its deploy ID before sending again.
+An integer in atomic units. With ASI's 18 decimal places, `1000000000000000000` is one ASI. See [Token Amounts](/reference/token-amounts/). Keep the exact integer, and if a transfer ends with an unknown result, check its deploy ID before sending again. See [Wallet CLI](/cli/usage/).
+
+## Bridge
+
+### How Do I Move ASI to Base Sepolia or Ethereum Sepolia?
+
+The bridge moves ASI between ASI:Chain TestNet and these two networks. See [Bridge](/bridge/).
 
 ## More Help
 
 ### Where Can I Ask a Question or Report a Problem?
 
-For node problems, start with [Troubleshooting](/help/troubleshooting/). For anything else, open an issue in the repository of the component:
+For wallet, faucet and node problems, start with [Troubleshooting](/help/troubleshooting/). For anything else, open an issue in the repository of the component:
 
 - [github.com/asi-alliance/asi-chain-wallet](https://github.com/asi-alliance/asi-chain-wallet) for the wallet
 - [github.com/asi-alliance/asi-chain-explorer](https://github.com/asi-alliance/asi-chain-explorer) for the explorer
@@ -122,5 +128,6 @@ For node problems, start with [Troubleshooting](/help/troubleshooting/). For any
 
 <CardGrid columns="2">
   <DocCard title="Get Started" href="/quick-start/">Paths for using the network, running a node and building on it</DocCard>
+  <DocCard title="Wallet CLI" href="/cli/usage/">Send tokens and read balances from the command line</DocCard>
   <DocCard title="Troubleshooting" href="/help/troubleshooting/">Checks for common node and wallet problems</DocCard>
 </CardGrid>

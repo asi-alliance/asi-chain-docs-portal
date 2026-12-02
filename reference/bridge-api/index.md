@@ -1,6 +1,6 @@
 # Bridge API
 
-The Bridge API is a read-only HTTP API of the [bridge](/reference/glossary/#bridge). It publishes the networks and contract addresses that the bridge uses, the transfer limit, the vault balances, a quote for an amount and the status of a transfer. All requests are `GET`.
+The Bridge API is a read-only HTTP API of the [bridge](/bridge/). It publishes the networks and contract addresses that the bridge uses, the transfer limit, the vault balances, a quote for an amount and the status of a transfer. All requests are `GET`.
 
 ## Base URL
 
@@ -13,7 +13,7 @@ Every response is JSON in one envelope. A successful response has `"success": tr
 | Path | Returns |
 |---|---|
 | `/config` | Networks, contract addresses, routes and transfer limits |
-| `/liquidity` | The funds in the vault of each network |
+| `/liquidity` | The funds in the [vault](/reference/glossary/#bridge-vault) of each network |
 | `/quote` | The amounts of a transfer before you send it |
 | `/messages/<guid>` | The status of one transfer |
 
@@ -96,7 +96,7 @@ Each entry of `chains` describes one network.
 | `rpcUrl` | JSON-RPC endpoint of the EVM network |
 | `bridgeUri`, `endpointUri`, `vaultAddress` | Bridge, endpoint and vault contracts on ASI:Chain, as registry names |
 | `bridgeAddress`, `endpointAddress`, `vaultAddress` | Bridge, endpoint and vault contracts on the EVM network |
-| `tokenAddress` | The ASIb token contract on the EVM network. It is the same address on `baseSepolia` and `sepolia` |
+| `tokenAddress` | The [ASIb](/reference/glossary/#asib) token contract on the EVM network. It is the same address on `baseSepolia` and `sepolia` |
 
 Other fields of a chain, such as `endpointId`, `sourceAppId` and `destinationAppId`, are identifiers that the bridge uses between its contracts, and a client does not need them to send a transfer.
 
@@ -106,7 +106,7 @@ Other fields of a chain, such as `endpointId`, `sourceAppId` and `destinationApp
 |---|---|
 | `status` | `active` when the bridge accepts transfers |
 | `available` | `true` when the API could check the application, with the reason in `reason` if not |
-| `maxSharedAmount` | The largest amount of one transfer to this network, in atomic units. In the response above it is 1000 ASI for `asi-asi` and `asi-sepolia` and 1 ASI for `asi-basesepolia` |
+| `maxSharedAmount` | The largest amount of one transfer to this network, in atomic units. The limit differs by network, so read it from your own `/config` response. In the response above it is 1000 ASI for `asi-asi` and `asi-sepolia` and 1 ASI for `asi-basesepolia` |
 | `checkedAt`, `expiresAt` | The time of the check and the time when it expires |
 
 ## Read the Vault Balances
@@ -250,7 +250,7 @@ This is a transfer from ASI:Chain to Base Sepolia, so `source_chain_tx_id` is th
 | `proofCount` | The number of oracle confirmations. The bridge accepts a transfer at `2` |
 | `status` | The stage of the transfer, `relayed` after the payout |
 
-A GUID that the API does not know answers `404`. A new transfer also answers `404` until the oracles have seen its lock. Before the payout, `relayed` is `false` and the response lists the oracle confirmations in `proofs`.
+A GUID that the API does not know answers `404`. A new transfer also answers `404` until the [oracles](/reference/glossary/#oracle) have seen its lock, so ask again after a while. Before the payout, `relayed` is `false` and the response lists the oracle confirmations in `proofs`.
 
 ```bash
 curl -s https://bridge.testnet.asichain.io/bridge-api/api/v2/messages/0x0000000000000000000000000000000000000000000000000000000000000000

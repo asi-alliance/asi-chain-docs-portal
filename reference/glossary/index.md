@@ -28,7 +28,7 @@ To bond is to lock an amount of tokens, the stake, so that a validator can join 
 
 ## Bonded Validator
 
-A bonded validator has put a stake into the bond set of the shard.
+A bonded validator has locked a stake in the bond set of the shard, but it may not yet take part in consensus. See [Active Validator](#active-validator).
 
 ## Bootstrap URI
 
@@ -45,6 +45,10 @@ A bridge vault is the contract that holds the funds locked by the bridge. Each n
 ## Deploy
 
 A deploy is a signed program that you send to the chain. It runs in a block and may change the state.
+
+## Deploy ID
+
+The deploy ID is the signature of a deploy, in hex. The node returns it when it accepts the deploy, and the wallet and the faucet show it. You can look the transfer up by it in the explorer, and you keep it to check the result before you send again.
 
 ## Epoch
 
@@ -115,7 +119,7 @@ See [Token Amounts](/reference/token-amounts/).
 
 ## Network ID
 
-The network ID is a label of the network, set by the `--network-id` option, with `testnet` by default. A node refuses to join a network whose ID differs from its own.
+The network ID is a label of the network, set by the `--network-id` option, with `testnet` by default. ASI:Chain TestNet uses `ASItestnet`, so set it for TestNet. A node refuses to join a network whose ID differs from its own.
 
 ## Node ID
 
@@ -179,4 +183,4 @@ A validator is a node that creates blocks and takes part in consensus. It needs 
 
 ## Vault Address
 
-A vault holds the token balance of a key. The vault address is derived from the public key, begins with `1111` and is the address that you fund.
+The vault address is your ASI address, the one that you give the faucet or a sender. The node calls the account that holds a balance a vault, and a vault holds the token balance of a key. The address is derived from the public key, begins with `1111` and is the address that you fund.
