@@ -97,7 +97,7 @@ Wallet balance: 100000000000000000000 dust
 Native balance: 100 ASI
 ```
 
-`send` needs the gRPC port of a validator, and TestNet keeps that port closed to the internet, so `send` ends with `cannot reach <URL>: transport error` from outside the network. Run `send` against a node that you can reach, such as a [private shard](#private-shard). On TestNet, `history` and `export` do not connect to the [indexer](/reference/endpoints/). To see the transfer history of an address, open it in the explorer, as [Wallet Address](/explorer/usage/#wallet-address) describes.
+`send` needs the gRPC port of a validator, and TestNet keeps that port closed to the internet, so `send` ends with `cannot reach <URL>: transport error` from outside the network. Run `send` against a node that you can reach, such as a [private shard](#private-shard). On TestNet, `history` and `export` do not connect to the [indexer](/reference/endpoints/). To see the transfer history of an address, open the address in the [explorer](/explorer/usage/#wallet-address).
 
 ### Private Shard
 

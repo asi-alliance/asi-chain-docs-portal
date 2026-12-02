@@ -35,7 +35,8 @@ These limits apply to every transfer.
 
 - The size of one transfer is capped. The cap is the `maxSharedAmount` field of the `/config` response, and it applies to the amount in both directions. An amount above it is refused with the error `Destination amount limit exceeded`.
 - The smallest amount is one atomic unit, 10^-18 ASI. The bridge takes no fee out of the amount, so the recipient receives exactly what you locked.
-- The payout needs funds in the vault of the destination network. The `/liquidity` response shows how much each vault holds. A quote from the Bridge API does not check this, so another transfer can use up the funds before yours is paid out.
+
+A payout needs funds in the vault of the destination network. The `/liquidity` response shows how much each vault holds. A quote from the Bridge API does not check this, so another transfer can use up the funds before yours is paid out.
 
 You also pay the network fee of the source side. On ASI:Chain it is the [phlo](/reference/glossary/#phlo) cost of the lock [deploy](/reference/glossary/#deploy), and on Base Sepolia it is gas in the ETH of that network. See [Token Amounts](/reference/token-amounts/) for the fee rules of ASI:Chain.
 
