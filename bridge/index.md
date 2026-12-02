@@ -4,7 +4,7 @@ The [bridge](/reference/glossary/#bridge) moves ASI between ASI:Chain TestNet an
 
 ## What the Bridge Does
 
-ASI:Chain, Base Sepolia and Ethereum Sepolia are separate networks, and a token on one of them does not exist on the others. The bridge connects ASI:Chain with each of the two other networks through a [vault](/reference/glossary/#bridge-vault) on each side. When you send ASI to an Ethereum network, the bridge keeps your ASI in its vault on ASI:Chain, and you receive the same amount of [ASIb](/reference/glossary/#asib) from its vault on that network. The path back works the same way in the other direction.
+ASI:Chain, Base Sepolia and Ethereum Sepolia are separate networks, and a token on one of them does not exist on the others. The bridge connects ASI:Chain with each of the two other networks and keeps a [vault](/reference/glossary/#bridge-vault) on all three. When you send ASI to an Ethereum network, the bridge keeps your ASI in its vault on ASI:Chain, and you receive the same amount of [ASIb](/reference/glossary/#asib) from its vault on that network. The path back works the same way in the other direction.
 
 The bridge does not create or destroy tokens. The total of ASI and ASIb in circulation stays the same, and only their place changes.
 
@@ -34,7 +34,7 @@ The payout is not instant, because the oracles confirm only a lock that is final
 
 These limits apply to every transfer.
 
-- The size of one transfer is capped. The cap is the `maxSharedAmount` field of the bridge application of the destination network in the `/config` response, so each destination has its own cap. The values in `/config` are 1000 ASI for transfers to ASI:Chain and to Ethereum Sepolia and 1 ASI for transfers to Base Sepolia. An amount above the cap is refused with the error `Destination amount limit exceeded`.
+- The size of one transfer is capped, and the cap depends on the destination network. It is the `maxSharedAmount` field of that network's entry in `applications` in the `/config` response. The values in `/config` are 1000 ASI for transfers to ASI:Chain and to Ethereum Sepolia and 1 ASI for transfers to Base Sepolia. An amount above the cap is refused with the error `Destination amount limit exceeded`.
 - The smallest amount is one atomic unit, 10^-18 ASI. The bridge takes no fee out of the amount, so the recipient receives exactly what you locked.
 
 A payout needs funds in the vault of the destination network. The `/liquidity` response shows how much each vault holds. A quote from the Bridge API does not check this, so another transfer can use up the funds before yours is paid out.

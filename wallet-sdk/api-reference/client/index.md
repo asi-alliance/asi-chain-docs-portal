@@ -295,7 +295,7 @@ interface IDeployWatchCallbacks {
 
 Use it when you submit the deploy yourself, and pair it with `addTransactionReservation`.
 
-Unlike `deploy`, its request carries `phloPrice` and `shardId`. The defaults are:
+As with `deploy`, its request carries `phloPrice` and `shardId`. The defaults are:
 
 - for `phloLimit`, `DEFAULT_PHLO_LIMIT`, or the maximum phlo limit of the node if that is lower
 - for `phloPrice`, the minimum phlo price that the node reports in its status, and `DEFAULT_PHLO_PRICE` only while the SDK has not read that status

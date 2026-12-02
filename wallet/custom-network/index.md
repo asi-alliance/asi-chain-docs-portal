@@ -28,8 +28,8 @@ ASI Chain Testnet is built into the wallet. It is not listed on this page and ca
 ## Form Fields
 
 - **Network Name** is the label shown in the network selector. It cannot be empty and must differ, ignoring case, from the name of every other network, including ASI Chain Testnet.
-- **Node API Profile** tells the wallet which node implementation answers on the URLs below. The list offers `Rust node`, marked `stable`, and `Scala node`, marked `legacy`, and the default is `Rust node`. A node of ASI:Chain TestNet is a Rust node, so keep the default for it.
-- **Native token decimals** is the number of decimal places of the network's token, from 0 to 18. The form starts with 8, the value for legacy networks, so for a node of ASI:Chain TestNet change it to 18. A private shard uses the value of its `--native-token-decimals` flag (see [Set Up a Private Shard](/nodes/private-shard/)). The field reports `Native token decimals must be an integer from 0 to 18.` for anything else.
+- **Node API Profile** tells the wallet which node implementation answers on the URLs below. The list offers `Rust node`, marked `stable`, and `Scala node`, marked `legacy`, and the default is `Rust node`. ASI:Chain TestNet runs on Rust nodes, so keep the default.
+- **Native token decimals** is the number of decimal places of the network's token, from 0 to 18. The form starts with 8. For an ASI:Chain TestNet node, change it to 18. A private shard uses the value of its `--native-token-decimals` flag (see [Set Up a Private Shard](/nodes/private-shard/)). The field reports `Native token decimals must be an integer from 0 to 18.` for anything else.
 - **Validator URL** is where the wallet sends deploys and transfers.
 - **Read-only URL** is where the wallet sends read queries, such as balances, deploy status and blocks. There is no fallback to the validator URL, so enter the same address again if one node serves both.
 - **Indexer URL** is the GraphQL endpoint the wallet reads transaction history from. The field cannot be left empty, and without a working indexer the Transactions page has no history to show.
