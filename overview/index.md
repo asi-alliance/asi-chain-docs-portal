@@ -1,6 +1,8 @@
 # What Is ASI:Chain
 
-ASI:Chain is a blockchain for smart contracts written in Rholang and for applications of the ASI ecosystem. You use it through a web wallet, a block explorer and a faucet, and you can run your own node.
+ASI:Chain is the AI-native layer-1 blockchain of the Artificial Superintelligence Alliance. It is built as a network for decentralized AI infrastructure: data indexing and exchange, compute brokering, AI agents and AGI. The product page is [superintelligence.io/products/asi-chain](https://superintelligence.io/products/asi-chain/).
+
+This portal covers ASI:Chain TestNet. You use it through a web wallet, a block explorer and a faucet, and you can run your own node.
 
 ## Components
 
