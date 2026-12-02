@@ -297,9 +297,18 @@ Use it when you submit the deploy yourself, and pair it with `addTransactionRese
 
 Unlike `deploy`, its request carries `phloPrice` and `shardId`. The defaults are:
 
-- `DEFAULT_PHLO_LIMIT` (500000)
-- `DEFAULT_PHLO_PRICE` (1)
+- for `phloLimit`, `DEFAULT_PHLO_LIMIT`, or the maximum phlo limit of the node if that is lower
+- for `phloPrice`, the minimum phlo price that the node reports in its status, and `DEFAULT_PHLO_PRICE` only while the SDK has not read that status
 - the shard `"root"`
+
+A `phloLimit` above the maximum of the node and a `phloPrice` below its minimum are rejected before anything is signed.
+
+```ts
+getMinPhloPrice(): Promise<bigint>
+getMaxPhloLimit(): Promise<bigint | null>
+```
+
+`getMinPhloPrice` and `getMaxPhloLimit` return the minimum phlo price and the maximum phlo limit that the node reports in its status. `getMaxPhloLimit` resolves to `null` when the node reports no maximum.
 
 The call reads the current block number from the network. A blank `term` or a non-positive phlo value is rejected before anything is signed.
 

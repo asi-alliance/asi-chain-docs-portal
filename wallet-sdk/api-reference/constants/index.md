@@ -43,8 +43,8 @@ The SDK uses this threshold only for a network with the `SCALA` node API profile
 
 | Constant | Type | Value | Description |
 |----------|------|-------|-------------|
-| `DEFAULT_PHLO_LIMIT` | `number` | `500000` | Phlo limit of a deploy when none is given. |
-| `DEFAULT_PHLO_PRICE` | `number` | `1` | Phlo price of a deploy when none is given. |
+| `DEFAULT_PHLO_LIMIT` | `number` | `500000` | Phlo limit of a deploy when none is given, unless the node reports a lower maximum phlo limit. |
+| `DEFAULT_PHLO_PRICE` | `number` | `1` | Phlo price that the SDK assumes before it has read the minimum phlo price from the node status. After that, a deploy without a price uses the minimum of the node. |
 
 ### Timeouts
 

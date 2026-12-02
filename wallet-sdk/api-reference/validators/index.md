@@ -158,7 +158,10 @@ validatePositiveAmount(amount: bigint): { isValid: boolean; error?: string }
 ### validateDeployPayload()
 
 ```ts
-validateDeployPayload({ term, phloLimit, phloPrice, shardId }: TDeployDetails): { isValid: boolean; error?: string }
+validateDeployPayload(
+  { term, phloLimit, phloPrice, shardId }: TDeployDetails,
+  phloPriceBounds?: { maxPhloPrice: bigint; minPhloPrice?: bigint; maxPhloLimit?: bigint | null }
+): { isValid: boolean; error?: string }
 ```
 
 `validateDeployPayload` requires:
@@ -166,6 +169,7 @@ validateDeployPayload({ term, phloLimit, phloPrice, shardId }: TDeployDetails): 
 - a non-empty `term`
 - positive safe integers for `phloLimit` and `phloPrice` when they are set
 - a non-empty `shardId` when it is set
+- a `phloPrice` not below `minPhloPrice` and not above `maxPhloPrice`, and a `phloLimit` not above `maxPhloLimit`, when these bounds are given
 
 ### validateReservationPayload()
 
