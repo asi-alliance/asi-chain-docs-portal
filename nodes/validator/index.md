@@ -18,8 +18,8 @@ You need Docker, OpenSSL 3 and jq, plus:
 
 - A public IP address or DNS name of this machine.
 - TCP ports `40400` and `40404` open to the internet.
-- At least 1001 ASI: the minimum stake of 1000 ASI and the fees. The [faucet](/faucet/usage/) sends 100 ASI per request while an address holds less than 20,000 ASI, so repeat the request until the balance is enough.
-- The gRPC address of a bonded validator that receives the bond. The ASI:Chain team gives it to the validators it admits to TestNet.
+- ASI for the stake and the fees, as Fund the Validator explains.
+- The gRPC address of a bonded validator, which the ASI:Chain team gives to admitted validators.
 - A machine that meets the [system requirements](#system-requirements).
 
 ## System Requirements
@@ -48,7 +48,7 @@ The values of the network are already filled in. Replace the values in angle bra
 - `NETWORK_ID`, `SHARD_NAME` and `BOOTSTRAP_URI` identify the network and its entry node.
 - `BONDED_VALIDATOR_GRPC` and `BONDED_VALIDATOR_HTTP` point to a [bonded validator](/reference/glossary/#bonded-validator) that receives the bond.
 - `OBSERVER_HTTP` points to an [observer](/reference/glossary/#observer) that answers status and balance queries.
-- `CLIENT_IMAGE` is the ASI command-line client in a Docker image. The `client` function in the block runs it and gives it read access to `KEY_DIR`, the directory of your keys.
+- `CLIENT_IMAGE` is the ASI command-line client, which `client` runs with read access to `KEY_DIR`.
 - `PHLO_PRICE` is the minimum [phlo](/reference/glossary/#phlo) price that an observer reports as `minPhloPrice` in `/api/status`.
 - `STAKE_ATOMIC_UNITS` is the stake in [atomic units](/reference/token-amounts/). The minimum bond is 1000 ASI, which is `1000000000000000000000`.
 
@@ -162,13 +162,11 @@ Anyone with access to Docker on this machine can read the password with `docker 
 
 ### Check Synchronization
 
-Ask the node for its state and repeat until it is synchronized. `/api/ready` answers `{"ready":true} HTTP 200`, and `/api/status` of a synchronized node shows:
+Ask the node for its state and repeat until it is synchronized, which can take several minutes. If `peers` stays at 0, see [No Peer Connection](/help/troubleshooting/#no-peer-connection). `/api/ready` answers `{"ready":true} HTTP 200`, and `/api/status` of a synchronized node shows:
 
 - `"isReady": true`
 - a `"peers"` value above 0
 - a `"lastFinalizedBlockNumber"` that grows from one run to the next
-
-It can take several minutes. If `peers` stays at 0, see [No Peer Connection](/help/troubleshooting/#no-peer-connection).
 
 ```bash
 curl -s -w ' HTTP %{http_code}\n' http://127.0.0.1:40403/api/ready
@@ -180,7 +178,7 @@ curl -s http://127.0.0.1:40403/api/status \
 
 ### Fund the Validator
 
-Request ASI from the [faucet](/faucet/usage/) for the address that Create the Validator Key printed. `echo "$VALIDATOR_ADDRESS"` prints it again. Repeat the request until the balance covers `STAKE_ATOMIC_UNITS` and the fee of the bond, which is at most 10,000,000 phlo times `PHLO_PRICE`, that is 1 ASI.
+The minimum stake is 1000 ASI, so the address needs at least 1001 ASI with the fees. The [faucet](/faucet/usage/) sends 100 ASI per request while an address holds less than 20,000 ASI. Request ASI for the address that Create the Validator Key printed. `echo "$VALIDATOR_ADDRESS"` prints it again. Repeat the request until the balance covers `STAKE_ATOMIC_UNITS` and the fee of the bond, which is at most 10,000,000 phlo times `PHLO_PRICE`, that is 1 ASI.
 
 ```bash
 client wallet-balance --address "$VALIDATOR_ADDRESS" --http "$OBSERVER_HTTP"

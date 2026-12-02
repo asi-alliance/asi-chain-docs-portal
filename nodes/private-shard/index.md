@@ -12,9 +12,15 @@ The commands are written for bash.
 In WSL keep key files in the Linux home directory, not under `/mnt/c`, because the client refuses a key file that other users can read.
 :::
 
-Use the published digest from the [node image](/nodes/image/#select-the-image) page.
+## Before You Start
+
+You need Docker, OpenSSL 3 and jq on one machine, and the shard runs on that machine only. Run all steps in one bash terminal. In a new terminal, run the variable blocks again, because the later steps use `KEY_DIR` and `NODE_IMAGE`.
 
 ## Required Decisions
+
+A test shard on one machine needs only the network ID, the shard name and the native token, and the steps below set them. The table lists what to decide for a shard that other people use.
+
+::: details Decisions for a shared shard
 
 | Input | Define Before Initialization |
 |---|---|
@@ -32,12 +38,15 @@ Set `--native-token-name ASI --native-token-symbol ASI --native-token-decimals 1
 
 The number of nodes in a sample topology is not a minimum and does not guarantee fault tolerance. Check the bonded set and stake assumptions of your own shard. Review block times and safety thresholds before you copy them from examples.
 
+:::
+
 ## Start the Shard
 
 <Steps>
 
 ### Create the Genesis Key
 
+- The ASI client is a command-line tool in a Docker image, which the `client` function below runs.
 - The genesis validator needs a key pair and the genesis wallet needs a [vault address](/reference/glossary/#vault-address). Both come from the ASI client, and one key serves both roles, which is enough for a test shard.
 - `generate-key-pair --save` writes `private_key.hex` and `public_key.hex` into `$KEY_DIR`.
 - The [public key](/reference/glossary/#public-key) has 130 hex characters and starts with `04`.
@@ -71,7 +80,7 @@ client generate-vault-address --private-key-file /keys/private_key.hex
 
 Create the two genesis files in a directory named `genesis`. The genesis wallet later funds the second validator, so its balance is large.
 
-- `bonds.txt` has one line per [bonded validator](/reference/glossary/#bonded-validator), `<public-key> <stake>`. The stake here is 1000000.
+- `bonds.txt` has one line per [bonded validator](/reference/glossary/#bonded-validator), `<public-key> <stake>`. The stake here is 1000000 atomic units, and the 1000 ASI minimum of TestNet does not apply to this shard.
 - `wallets.txt` has one line per funded vault, `<vault-address>,<balance>`. The balance is in [atomic units](/reference/token-amounts/), and 10^24 is 1,000,000 ASI.
 
 ```bash
@@ -111,11 +120,11 @@ docker run -d --name my-shard --network shard-net --platform linux/amd64 \
 - `chown` gives the node, which runs as `daemon`, access to the new volume.
 - `--host` names the node inside `shard-net`. The name resolves to a private address, so the node needs `--allow-private-addresses`.
 - `--epoch-length 20 --quarantine-length 20` shorten [epochs](/reference/glossary/#epoch) from the default 10,000 blocks, so a validator added later becomes active within minutes. Only this node reads them.
-- `--validator-private-key` shows the key to anyone who can run `docker inspect`, so use it only for a throwaway shard. The box after the steps keeps the key off the command line.
+- `--validator-private-key` shows the key to anyone who can run `docker inspect`, so use it only for a throwaway shard. For another shard, see the box at the end of this page.
 
 ### Check the Shard
 
-Half a minute after the container starts, the node reports the values you chose. `address` is the bootstrap address of the shard, and the next steps read it from here.
+Half a minute after the container starts, the node reports the values you chose. If `curl` has no answer yet, repeat it after a few seconds, and `docker logs my-shard` shows what the node does. `address` is the bootstrap address of the shard, and the next steps read it from here.
 
 ```bash
 curl -s http://localhost:40403/api/status \
@@ -126,7 +135,7 @@ curl -s http://localhost:40403/api/status \
 
 ### Start a Read-Only Node
 
-Balance queries run as exploratory deploys, and a validator refuses them with `HTTP 400 (readonly_node_required)`. Wallets, the SDK and the Wallet CLI read balances from a read-only node, so start one next to the validator. It is the [observer](/nodes/observer/) of this shard and connects through the `address` of the validator.
+A validator does not answer balance queries, which wallets, the SDK and the Wallet CLI send. So start a read-only node next to it. It is the [observer](/nodes/observer/) of this shard and connects through the `address` of the validator.
 
 ```bash
 BOOTSTRAP="$(curl -s http://localhost:40403/api/status | jq -r .address)"
@@ -155,7 +164,7 @@ curl -s http://localhost:40453/api/status \
 
 ### Add a Validator
 
-A second validator joins the running shard and becomes active at an epoch boundary. The next steps are those of [Run a Validator](/nodes/validator/) with the values of this shard. Run them in one terminal, and in a new terminal run the block below again.
+A second validator joins the running shard and becomes active at an epoch boundary. The next steps are those of [Run a Validator](/nodes/validator/) with the values of this shard. In a new terminal, run the block below again.
 
 ```bash
 NODE_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/node-rust@sha256:84a808d5a0c6d32b51e6ad0b06b600166fd31618cb93e9e2a722fe7b8a9b5a8a'
@@ -267,7 +276,7 @@ curl -s http://127.0.0.1:40413/api/status \
 
 ### Fund the New Validator
 
-The new validator needs funds for the stake and for the cost of the bond transaction. Send them from the genesis wallet. `client` reads the key from `$KEY_DIR`, so the block points it at the genesis key for the transfer and then back at the key of the new validator.
+The new validator needs funds for the stake and for the cost of the bond transaction. Send them from the genesis wallet. `client` reads the key from `$KEY_DIR`, so the block points it at the genesis key for the transfer and then back at the key of the new validator. Copy the whole block.
 
 ```bash
 KEY_DIR="$HOME/shard-keys"
@@ -285,7 +294,7 @@ The balance shows `1000000000000`.
 
 ### Submit the Bond
 
-Send the bond to the first validator, `my-shard`. Status and result queries go to the read-only node. The command prints `Deploy ID`, `Block hash` and `Total time`, and ends with `Bonding complete`.
+Send the bond to the first validator, `my-shard`. The phlo price is 1 here, so use the `minPhloPrice` that `/api/status` of your read-only node reports. Status and result queries go to the read-only node. The command prints `Deploy ID`, `Block hash` and `Total time`, and ends with `Bonding complete`.
 
 ```bash
 client bond-validator --stake 1000000 \
@@ -328,7 +337,7 @@ For more validators, repeat Add a Validator with new container names, or see the
 ::: details Keep the Genesis Validator Key Off the Command Line
 Start a Single-Node Shard passes the hex key with `--validator-private-key`, and `docker inspect` shows it. To avoid that, create an encrypted key with `keygen` before the first start and let the node read it from the volume. The `keygen` command asks twice for a password, so run it in a terminal. It writes `f1r3fly.key`, `f1r3fly.pub.pem` and `f1r3fly.pub.hex` into the volume. The public key in `f1r3fly.pub.hex` is upper-case hex, and `bonds.txt` accepts it as it is.
 
-Run the block of [Start a Single-Node Shard](#start-a-single-node-shard) up to and including its `chown` command, then this block, and then the `docker run -d` command of that block. This block replaces the `bonds.txt` file of the previous step.
+Run the block of [Start a Single-Node Shard](#start-a-single-node-shard) up to and including its `chown` command, then this block, and then the `docker run -d` command of that block. This block replaces the `bonds.txt` file of Write the Genesis Files.
 
 ```bash
 docker run --rm -it --platform linux/amd64 \
@@ -349,10 +358,26 @@ Then add `-e F1R3NODE_VALIDATOR_PASSWORD` to `docker run`, and pass these option
 The password stays in the container environment, so `docker inspect` shows it to anyone with access to Docker on the host.
 :::
 
+## Use the Shard
+
+Point the [Wallet CLI](/cli/usage/) at the read-only node, `http://localhost:40453`.
+
+## Stop and Clean Up
+
+The containers, volumes and the network keep running or stay on disk until you remove them.
+
+```bash
+docker rm -f validator my-shard-obs my-shard
+docker volume rm validator-data shard-obs-data shard-data
+docker network rm shard-net
+```
+
+The key directories `$HOME/shard-keys` and `$HOME/validator-keys` and the `genesis` folder stay until you delete them.
+
 ## Next Steps
 
 <CardGrid columns="2">
-<DocCard title="Run an Observer" href="/nodes/observer/">Start a read-only node and manage it</DocCard>
+<DocCard title="Node Image" href="/nodes/image/">Image selection, ports and configuration flags</DocCard>
 <DocCard title="Run a Validator" href="/nodes/validator/">Create the key, start the node, fund it and submit the bond</DocCard>
 <DocCard title="Wallet CLI" href="/cli/usage/">Check balances against the shard's read-only node</DocCard>
 </CardGrid>

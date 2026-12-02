@@ -45,7 +45,8 @@ Run all steps in one bash terminal. In a new terminal, run the block of Set the 
 
 The values of the network are already filled in. Replace only the value in angle brackets.
 
-- `PUBLIC_HOST` is the public IP address or DNS name at which other nodes reach this machine. On a home network, forward TCP `40400` and `40404` on the router to this machine. To find your public IP address, run `curl -4 -s https://ifconfig.me`.
+- `PUBLIC_HOST` is the public IP address or DNS name at which other nodes reach this machine. On a home network, forward TCP `40400` and `40404` on the router to this machine.
+- To find your public IP address, run `curl -4 -s https://ifconfig.me`.
 - `NETWORK_ID`, `SHARD_NAME` and `BOOTSTRAP_URI` identify TestNet and its entry node.
 
 ```bash
@@ -75,7 +76,7 @@ docker run -d --name observer --platform linux/amd64 \
 
 ### Check the Node
 
-A new observer needs several minutes to become ready. If `curl` cannot connect, the container may still be starting, and `docker logs --tail 100 observer` shows what it does. Ask the node for its state and repeat until it is synchronized. `/api/ready` answers `{"ready":true} HTTP 200`, and `/api/status` of a synchronized observer shows:
+A new observer needs several minutes to become ready. If `curl` cannot connect, the container may be starting, and `docker logs --tail 100 observer` shows what it does. Ask the node for its state and repeat until it is synchronized. `/api/ready` answers `{"ready":true} HTTP 200`, and `/api/status` of a synchronized observer shows:
 
 - `"isReadOnly": true` and `"isReady": true`
 - a `"peers"` value above 0 (if it stays at 0, see [No Peer Connection](/help/troubleshooting/#no-peer-connection))
