@@ -21,6 +21,8 @@ You need:
 - TCP ports `40400` and `40404` open to the internet.
 - A machine that meets the [system requirements](#system-requirements).
 
+This page covers a node of TestNet. To run a read-only node of your own shard, use [Set Up a Private Shard](/nodes/private-shard/) instead.
+
 ## System Requirements
 
 One node needs this hardware.
@@ -35,7 +37,7 @@ The chain data grows with the traffic of the network, so keep it on a volume tha
 
 ## Run the Observer
 
-Run all steps in one bash terminal. In a new terminal, run the block of Set the Variables again. The terminal screenshot comes from a read-only node of a [private shard](/nodes/private-shard/), so the network names and block numbers in it differ from TestNet.
+Run all steps in one bash terminal. In a new terminal, run the block of Set the Variables again. The block numbers and the number of peers in the terminal screenshot differ on your node.
 
 <Steps>
 
@@ -43,7 +45,7 @@ Run all steps in one bash terminal. In a new terminal, run the block of Set the 
 
 The values of the network are already filled in. Replace only the value in angle brackets.
 
-- `PUBLIC_HOST` is the public IP address or DNS name at which other nodes reach this machine. On a home network, forward TCP `40400` and `40404` on the router to this machine.
+- `PUBLIC_HOST` is the public IP address or DNS name at which other nodes reach this machine. On a home network, forward TCP `40400` and `40404` on the router to this machine. To find your public IP address, run `curl -4 -s https://ifconfig.me`.
 - `NETWORK_ID`, `SHARD_NAME` and `BOOTSTRAP_URI` identify TestNet and its entry node.
 
 ```bash
@@ -56,7 +58,7 @@ BOOTSTRAP_URI='rnode://4cadd9886def799dae30129419dd9fbd15da5dad@bootstrap.p2p.te
 
 ### Start the Observer
 
-This block creates the data volume, gives the node access to it and starts the node. The token flags set the token of TestNet, and they must match the network. To run a read-only node of your own shard, use [Set Up a Private Shard](/nodes/private-shard/) instead.
+This block creates the data volume, gives the node access to it and starts the node. The token flags set the token of TestNet, and they must match the network.
 
 ```bash
 docker volume create observer-data
@@ -73,7 +75,7 @@ docker run -d --name observer --platform linux/amd64 \
 
 ### Check the Node
 
-A new observer needs several minutes to become ready. Ask the node for its state and repeat until it is synchronized. `/api/ready` answers `{"ready":true} HTTP 200`, and `/api/status` of a synchronized observer shows:
+A new observer needs several minutes to become ready. If `curl` cannot connect, the container may still be starting, and `docker logs --tail 100 observer` shows what it does. Ask the node for its state and repeat until it is synchronized. `/api/ready` answers `{"ready":true} HTTP 200`, and `/api/status` of a synchronized observer shows:
 
 - `"isReadOnly": true` and `"isReady": true`
 - a `"peers"` value above 0 (if it stays at 0, see [No Peer Connection](/help/troubleshooting/#no-peer-connection))
@@ -96,7 +98,7 @@ docker logs --tail 100 observer
 docker restart observer
 ```
 
-1. To move to a new image, set `NODE_IMAGE` to the new digest from the [image catalog](/reference/container-images/).
+1. To move to a new image, set `NODE_IMAGE` to the new digest from the [image catalog](/reference/container-images/) and run `docker pull --platform linux/amd64 "$NODE_IMAGE"`.
 2. Remove the container with `docker rm -f observer`.
 3. Run the `docker run -d` command of [Start the Observer](#start-the-observer) again. Keep the volume `observer-data`. It holds the node identity.
 
@@ -104,12 +106,17 @@ docker restart observer
 
 ## Who Reads the Observer
 
-The HTTP port `40403` listens only on this machine. Programs on other machines need a [gateway](/reference/glossary/#gateway) in front of it that passes only the paths they need. Applications read the node HTTP API or the Hasura GraphQL of the [indexer](/reference/glossary/#indexer), and the [explorer](/explorer/usage/) reads Hasura only. The observer rejects [deploys](/reference/glossary/#deploy) with `Deploy was rejected because node is running in read-only mode` and runs [exploratory deploys](/reference/glossary/#exploratory-deploy).
+- On this machine, the HTTP port `40403` answers, for example `curl http://127.0.0.1:40403/api/status`. It listens only on this machine.
+- Programs on other machines need a [gateway](/reference/glossary/#gateway) in front of the port that passes only the paths they need.
+- Applications read the node HTTP API or the Hasura GraphQL of the [indexer](/reference/glossary/#indexer), and the [explorer](/explorer/usage/) reads Hasura only.
+- A read-only node does not accept [deploys](/reference/glossary/#deploy), and it answers with `Deploy was rejected because node is running in read-only mode`. It runs [exploratory deploys](/reference/glossary/#exploratory-deploy).
 
 ## Next Steps
 
 <CardGrid columns="2">
 <DocCard title="Node Image" href="/nodes/image/">Image selection, ports and configuration flags</DocCard>
 <DocCard title="Run a Validator" href="/nodes/validator/">Create the key, start the node, fund it and submit the bond</DocCard>
+<DocCard title="Network Endpoints" href="/reference/endpoints/">Public addresses of TestNet</DocCard>
+<DocCard title="Explorer" href="/explorer/usage/">Read blocks and deploys in the browser</DocCard>
 <DocCard title="Troubleshooting" href="/help/troubleshooting/">What to check when peers stay at 0</DocCard>
 </CardGrid>

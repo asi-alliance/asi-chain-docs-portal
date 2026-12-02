@@ -18,8 +18,8 @@ You need Docker, OpenSSL 3 and jq, plus:
 
 - A public IP address or DNS name of this machine.
 - TCP ports `40400` and `40404` open to the internet.
-- ASI for the stake and the fees.
-- The gRPC address of a bonded validator that receives the bond.
+- At least 1001 ASI: the minimum stake of 1000 ASI and the fees. The [faucet](/faucet/usage/) sends 100 ASI per request while an address holds less than 20,000 ASI, so repeat the request until the balance is enough.
+- The gRPC address of a bonded validator that receives the bond. The ASI:Chain team gives it to the validators it admits to TestNet.
 - A machine that meets the [system requirements](#system-requirements).
 
 ## System Requirements
@@ -48,6 +48,7 @@ The values of the network are already filled in. Replace the values in angle bra
 - `NETWORK_ID`, `SHARD_NAME` and `BOOTSTRAP_URI` identify the network and its entry node.
 - `BONDED_VALIDATOR_GRPC` and `BONDED_VALIDATOR_HTTP` point to a [bonded validator](/reference/glossary/#bonded-validator) that receives the bond.
 - `OBSERVER_HTTP` points to an [observer](/reference/glossary/#observer) that answers status and balance queries.
+- `CLIENT_IMAGE` is the ASI command-line client in a Docker image. The `client` function in the block runs it and gives it read access to `KEY_DIR`, the directory of your keys.
 - `PHLO_PRICE` is the minimum [phlo](/reference/glossary/#phlo) price that an observer reports as `minPhloPrice` in `/api/status`.
 - `STAKE_ATOMIC_UNITS` is the stake in [atomic units](/reference/token-amounts/). The minimum bond is 1000 ASI, which is `1000000000000000000000`.
 
@@ -103,7 +104,7 @@ echo "$VALIDATOR_ADDRESS"
 
 ### Convert the Key
 
-Convert `private_key.hex` into the encrypted file `f1r3fly.key` that the node reads. `openssl pkcs8` asks for a new password twice, and you type the same password when the node starts.
+Convert `private_key.hex` into the encrypted file `f1r3fly.key` that the node reads. `openssl pkcs8` asks for a new password twice, and you type the same password when the node starts. `umask 077` stays in effect in this terminal, so the files you create later are private too.
 
 ```bash
 umask 077
@@ -138,7 +139,7 @@ docker run --rm -u root --platform linux/amd64 --entrypoint install \
 
 ### Start the Node
 
-Type the key password at the prompt. `read` does not show it, and the node reads it from `F1R3NODE_VALIDATOR_PASSWORD`. The token flags set the token of TestNet. To restart the node later, run `docker restart validator`.
+Type the password that you set in Convert the Key. `read` does not show it, and the node reads it from `F1R3NODE_VALIDATOR_PASSWORD`. The token flags set the token of TestNet. To restart the node later, run `docker restart validator`.
 
 ```bash
 read -rsp 'Key password: ' F1R3NODE_VALIDATOR_PASSWORD; echo
@@ -167,6 +168,8 @@ Ask the node for its state and repeat until it is synchronized. `/api/ready` ans
 - a `"peers"` value above 0
 - a `"lastFinalizedBlockNumber"` that grows from one run to the next
 
+It can take several minutes. If `peers` stays at 0, see [No Peer Connection](/help/troubleshooting/#no-peer-connection).
+
 ```bash
 curl -s -w ' HTTP %{http_code}\n' http://127.0.0.1:40403/api/ready
 curl -s http://127.0.0.1:40403/api/status \
@@ -177,7 +180,7 @@ curl -s http://127.0.0.1:40403/api/status \
 
 ### Fund the Validator
 
-Request ASI from the [faucet](/faucet/usage/) for the address that `echo "$VALIDATOR_ADDRESS"` prints. Repeat until the balance covers `STAKE_ATOMIC_UNITS` and the fee of the bond, which is at most 10,000,000 phlo times `PHLO_PRICE`.
+Request ASI from the [faucet](/faucet/usage/) for the address that Create the Validator Key printed. `echo "$VALIDATOR_ADDRESS"` prints it again. Repeat the request until the balance covers `STAKE_ATOMIC_UNITS` and the fee of the bond, which is at most 10,000,000 phlo times `PHLO_PRICE`, that is 1 ASI.
 
 ```bash
 client wallet-balance --address "$VALIDATOR_ADDRESS" --http "$OBSERVER_HTTP"
@@ -201,7 +204,7 @@ client bond-validator --stake "$STAKE_ATOMIC_UNITS" \
 
 ![Terminal output of bond-validator with the stake, the phlo limit, the deploy ID, the block hash, the total time and Bonding complete.](/images/nodes/validator-bond.webp){.console width=680 height=295}
 
-The command prints `Deploy ID`, `Block hash` and `Total time`, and ends with `Bonding complete`. If the command times out, check the [deploy](/reference/glossary/#deploy) before you bond again. Replace the value in single quotes with the deploy ID and check the deploy. The bond is in the chain when `deploy-status` shows `State: Finalized` and `Rejection count: 0`.
+The command prints `Deploy ID`, `Block hash` and `Total time`, and ends with `Bonding complete`. If the command times out, check the [deploy](/reference/glossary/#deploy) before you bond again. Replace the value in single quotes with the deploy ID and check the deploy. The second command prints the raw JSON of the deploy, which you can attach to a support request. The bond is in the chain when `deploy-status` shows `State: Finalized` and `Rejection count: 0`.
 
 ```bash
 DEPLOY_ID='<deploy ID>'
@@ -213,7 +216,7 @@ curl -s "$OBSERVER_HTTP/api/deploy/$DEPLOY_ID"
 
 ### Wait for Activation
 
-The bond takes effect at the next [epoch](/reference/glossary/#epoch) boundary. At each boundary the network picks at most three bonded keys as active. Repeat the command to follow the bond. Its output has these lines:
+The bond takes effect at the next [epoch](/reference/glossary/#epoch) boundary. Repeat the command to follow the bond. Its output has these lines:
 
 - `BONDED: stake …` shows that the bond is in the chain.
 - `ACTIVE: participating in consensus` appears after the epoch boundary. Until then the line reads `NOT ACTIVE`. If it stays so after the boundary, see [Bond Does Not Activate](/help/troubleshooting/#bond-does-not-activate).
@@ -245,6 +248,7 @@ docker restart validator
 <CardGrid columns="2">
 <DocCard title="Troubleshooting" href="/help/troubleshooting/">What to check when the node does not start, find peers or activate</DocCard>
 <DocCard title="Node Image" href="/nodes/image/">Image selection, ports and configuration flags</DocCard>
+<DocCard title="Explorer" href="/explorer/usage/">Find your validator address, blocks and deploys</DocCard>
 <DocCard title="Token Amounts" href="/reference/token-amounts/">Atomic units and decimals of the token</DocCard>
 </CardGrid>
 
