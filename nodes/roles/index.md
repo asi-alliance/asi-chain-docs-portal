@@ -17,7 +17,7 @@ The Python indexer calls node gRPC and HTTP directly, then writes to PostgreSQL.
 
 ## Connection Details
 
-TestNet applications and addresses are on [Network Endpoints](/reference/endpoints/). The guides [Run an Observer](/nodes/observer/) and [Run a Validator](/nodes/validator/) hold the bootstrap URI, shard and image of TestNet. A validator also needs admission from the network operator, who gives the gRPC address for the bond.
+TestNet applications and addresses are on [Network Endpoints](/reference/endpoints/). The guides [Run an Observer](/nodes/observer/) and [Run a Validator](/nodes/validator/) hold the bootstrap URI, shard and image of TestNet. A validator also needs the gRPC address of a bonded validator for the bond.
 
 ## Next Steps
 

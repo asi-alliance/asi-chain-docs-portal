@@ -134,7 +134,7 @@ Each row shows:
 ![The Transactions page with the account selector and rows of the types Send, Deploy and Receive.](/images/wallet/history.light.webp){.light-only width=1024 height=398}
 ![The Transactions page with the account selector and rows of the types Send, Deploy and Receive.](/images/wallet/history.dark.webp){.dark-only width=1024 height=398}
 
-The column headers open filters: a time range (the last hour up to the last 180 days, or custom dates), the type, the status, the sender, the recipient and an amount range. **Clear Filter** removes them all. The **Export** button below the table is disabled.
+The column headers open filters: a time range (the last hour up to the last 180 days, or custom dates), the type, the status, the sender, the recipient and an amount range. **Clear Filter** removes them all.
 
 ## Deploy
 

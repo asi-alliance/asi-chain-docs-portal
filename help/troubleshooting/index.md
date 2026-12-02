@@ -176,7 +176,7 @@ curl -s "$OBSERVER_HTTP/api/deploy/$DEPLOY_ID"
 - No block at all means that the deploy went to a node that cannot include it, for example your own node, a read-only node or any node that does not propose blocks. Send the bond to the gRPC and HTTP addresses of a bonded validator, as in [Submit the Bond](/nodes/validator/#submit-the-bond).
 - `already bonded` means that the key is in the bond set. Do not repeat the bond. Wait for the boundary.
 
-If the bond is recorded and the validator stays `NOT ACTIVE` after the boundary, the active set of the shard may be full. Ask the network operator.
+If the bond is recorded and the validator stays `NOT ACTIVE` after the boundary, see [Report a Problem](#report-a-problem).
 
 ## Report a Problem
 

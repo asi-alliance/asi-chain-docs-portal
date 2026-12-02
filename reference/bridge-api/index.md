@@ -17,7 +17,7 @@ Every response is JSON in one envelope. A successful response has `"success": tr
 | `/quote` | The amounts of a transfer before you send it |
 | `/messages/<guid>` | The status of one transfer |
 
-Any other path answers `404` with `{"success":false,"error":{"code":"NOT_FOUND"}}`. The API has no list of transfers by address, so you need the [message GUID](/reference/glossary/#message-guid) of a transfer to read it.
+Any other path answers `404` with `{"success":false,"error":{"code":"NOT_FOUND"}}`. To read a transfer you need its [message GUID](/reference/glossary/#message-guid).
 
 ## Amounts
 

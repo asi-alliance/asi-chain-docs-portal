@@ -19,7 +19,7 @@ You need Docker, OpenSSL 3 and jq, plus:
 - A public IP address or DNS name of this machine.
 - TCP ports `40400` and `40404` open to the internet.
 - ASI for the stake and the fees.
-- The gRPC address of a bonded validator, which the network operator gives at admission.
+- The gRPC address of a bonded validator that receives the bond.
 - A machine that meets the [system requirements](#system-requirements).
 
 ## System Requirements
@@ -213,7 +213,7 @@ curl -s "$OBSERVER_HTTP/api/deploy/$DEPLOY_ID"
 
 ### Wait for Activation
 
-The bond takes effect at the next [epoch](/reference/glossary/#epoch) boundary. At each boundary the network picks at most three bonded keys as active, and a fourth bond does not enlarge the active set, so a validator that is bonded but not picked stays `NOT ACTIVE`. Repeat the command to follow the bond. Its output has these lines:
+The bond takes effect at the next [epoch](/reference/glossary/#epoch) boundary. At each boundary the network picks at most three bonded keys as active. Repeat the command to follow the bond. Its output has these lines:
 
 - `BONDED: stake …` shows that the bond is in the chain.
 - `ACTIVE: participating in consensus` appears after the epoch boundary. Until then the line reads `NOT ACTIVE`. If it stays so after the boundary, see [Bond Does Not Activate](/help/troubleshooting/#bond-does-not-activate).

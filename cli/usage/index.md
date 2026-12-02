@@ -69,7 +69,7 @@ The HTTP ports are mapped separately from the gRPC port. HTTPS URLs use TLS, and
 
 `GRAPHQL_URL` is needed only by `history` and `export`. The CLI opens it as a GraphQL WebSocket, so it must start with `ws://` or `wss://`, and the endpoint has to accept the `graphql-ws` protocol.
 
-With an `https://` URL both commands end with `Failed to connect to WebSocket`. Ask the network operator for the endpoint, and do not use a URL that carries an admin secret.
+With an `https://` URL both commands end with `Failed to connect to WebSocket`. Do not use a URL that carries an admin secret.
 
 `GRAPHQL_TIMEOUT_SECONDS` must be a positive number of seconds. It limits the WebSocket connection and its acknowledgement for both commands, and for `export` also the whole query until it completes.
 
@@ -82,7 +82,7 @@ If the endpoint reports an error, sends an invalid response or closes early, `ex
 On ASI:Chain TestNet, `create` and `balance` work from any machine. Get ASI for the wallet address from the [faucet](/faucet/usage/) first. `balance` reads the public observer API and prints the balance in atomic units and in ASI:
 
 ```env [.env]
-VALIDATOR_GRPC_URL=http://<gRPC address of a validator>
+VALIDATOR_GRPC_URL=http://validator.example:40401
 VALIDATOR_HTTP_URL=https://rpc.testnet.asichain.io/validator
 OBSERVER_HTTP_URL=https://rpc.testnet.asichain.io
 OUTPUT_DIR=./credentials
@@ -90,14 +90,14 @@ EXPECTED_TOKEN_SYMBOL=ASI
 SHARD_ID=root
 ```
 
-`VALIDATOR_GRPC_URL` must hold a valid URL, but `balance` does not connect to it. Until you have a gRPC address, use `http://validator.example:40401`.
+`VALIDATOR_GRPC_URL` must hold a valid URL, but `balance` does not connect to it, so the placeholder `http://validator.example:40401` is enough.
 
 ```text
 Wallet balance: 100000000000000000000 dust
 Native balance: 100 ASI
 ```
 
-`send` needs the gRPC port of a validator, and TestNet keeps that port closed to the internet, so `send` ends with `cannot reach <URL>: transport error` from outside the network. Run `send` against a node that you can reach, such as a [private shard](#private-shard). On TestNet, `history` and `export` do not connect to the [indexer](/reference/endpoints/). To see the transfer history of an address, open the address in the [explorer](/explorer/usage/#wallet-address).
+To try `send`, use a [private shard](#private-shard). To see the transfer history of an address, open the address in the [explorer](/explorer/usage/#wallet-address).
 
 ### Private Shard
 

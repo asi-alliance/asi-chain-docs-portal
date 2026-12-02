@@ -10,7 +10,7 @@ The bridge does not create or destroy tokens. The total of ASI and ASIb in circu
 
 ## Networks and Assets
 
-The bridge has four routes, in both directions between ASI:Chain and Base Sepolia and in both directions between ASI:Chain and Ethereum Sepolia. There is no route between the two Ethereum networks.
+The bridge has four routes, in both directions between ASI:Chain and Base Sepolia and in both directions between ASI:Chain and Ethereum Sepolia.
 
 | Network | Key in the API | Route ID | Asset | Decimals |
 |---|---|---|---|---|
