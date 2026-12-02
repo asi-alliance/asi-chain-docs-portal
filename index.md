@@ -12,6 +12,8 @@ pageClass: asi-home
 
 Use the wallet, get test tokens, run a node and build apps on the ASI:Chain TestNet.
 
+New here? Start with [Get Started](/quick-start/).
+
 <SectionDirectory />
 
 </main>
