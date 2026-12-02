@@ -20,7 +20,7 @@ Use the TypeScript SDK `@asichain/asi-wallet-sdk` to manage wallets, read balanc
 npm install @asichain/asi-wallet-sdk
 ```
 
-The package ships ES module and CommonJS builds with type declarations.
+The package ships ES module and CommonJS builds with type declarations. The examples below use top-level `await`, so save them as `.mts` files or set `"type": "module"` in `package.json`, and run them with `npx tsx example.ts`.
 
 ## Configure Networks
 
@@ -33,13 +33,7 @@ The package ships ES module and CommonJS builds with type declarations.
 
 `nodeApiProfile` has no default. A missing or unknown value makes `Client.create` throw, because a guessed profile would send Scala-shaped requests to a Rust node.
 
-TestNet runs Rust nodes, so use `NodeApiProfile.RUST`. Use these addresses:
-
-- deploys go to the validator at `https://rpc.testnet.asichain.io/validator`
-- reads go to the observer at `https://rpc.testnet.asichain.io`
-- history comes from the indexer at `https://explorer.testnet.asichain.io/v1/graphql`
-
-All addresses are listed on [Network Endpoints](/reference/endpoints/).
+TestNet runs Rust nodes, so use `NodeApiProfile.RUST`. Deploys go to the validator, reads go to the observer, and history comes from the indexer. The addresses are in the example below and listed on [Network Endpoints](/reference/endpoints/).
 
 ```ts
 import { NodeApiProfile, type TNetworksConfig } from "@asichain/asi-wallet-sdk";
@@ -56,13 +50,21 @@ export const networksConfig: TNetworksConfig = {
 console.log(Object.keys(networksConfig));
 ```
 
-`Client.create` rejects an invalid URL, so check each address before you create a client.
+`Client.create` rejects an invalid URL, so copy the three addresses exactly as shown.
 
 ## Try the SDK
 
 ### Create a Wallet
 
 The example below points at a local node address and never sends a request. It creates an HD wallet, reopens it from storage by its signer id, locks it and removes it. The comments in the code explain when the wallet is locked.
+
+The example prints this, with your own address:
+
+```text
+Address: <address>
+Unlocked: true
+Unlocked: false
+```
 
 ```ts
 import { mkdtemp } from "node:fs/promises";
@@ -113,9 +115,25 @@ await client.removeWallet(opened.getId());
 await client.close();
 ```
 
+### Read a Balance
+
+To read the balance of an address on TestNet, create a client with the `networksConfig` from [Configure Networks](#configure-networks). Get ASI for the address from the [faucet](/faucet/usage/) first.
+
+```ts
+import { Client, fromAtomicAmount } from "@asichain/asi-wallet-sdk";
+import { networksConfig } from "./networks";
+
+const client = await Client.create({ networksConfig, defaultNetwork: "TestNet" });
+const balance = await client.getBalance("<address>");
+console.log("Balance:", fromAtomicAmount(balance, 18));
+await client.close();
+```
+
+Save the `networksConfig` example above as `networks.ts` next to this file.
+
 ### Check Balance and Transfer
 
-A transfer needs a compatible node and an account with funds, so this example is a function that you call yourself. `transfer` returns the deploy id at once, and the `subscribe` callbacks follow the deploy until the node confirms it. Amounts are `bigint` values in atomic units. ASI has 18 decimal places, so the example passes `18` to the conversion functions.
+A transfer needs a compatible node and an account with funds, so this example is a function that you call yourself. `transfer` returns the deploy id at once, and the `subscribe` callbacks follow the deploy until the node confirms it. Amounts are `bigint` values in atomic units, the smallest unit of ASI (see [Token Amounts](/reference/token-amounts/)). ASI has 18 decimal places, so the example passes `18` to the conversion functions.
 
 ```ts
 import {
@@ -164,6 +182,8 @@ export async function sendTen(
     });
 }
 ```
+
+Call it with the ids of the wallet and the account that you created, for example `sendTen(client, wallet.getId(), account.getId(), "<recipient-address>", "wallet-password")`. The sending account needs ASI from the [faucet](/faucet/usage/).
 
 ### Use the Low-Level Primitives
 
@@ -247,5 +267,5 @@ The SDK has four layers. `Client` sits on top, and your application talks to it.
 <DocCard title="Wallet SDK API Reference" href="/wallet-sdk/api-reference/">A page for every SDK module</DocCard>
 <DocCard title="Client" href="/wallet-sdk/api-reference/client/">Wallets, networks, balances, transfers and events</DocCard>
 <DocCard title="Error Types" href="/wallet-sdk/api-reference/error-types/">Machine-readable codes of SDK errors</DocCard>
-<DocCard title="Useful Links" href="/reference/links/">Repositories and TestNet service addresses</DocCard>
+<DocCard title="Get TestNet ASI" href="/quick-start/get-asi/">Fund an address from the faucet</DocCard>
 </CardGrid>
