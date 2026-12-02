@@ -20,7 +20,7 @@ Use the TypeScript SDK `@asichain/asi-wallet-sdk` to manage wallets, read balanc
 npm install @asichain/asi-wallet-sdk
 ```
 
-The package ships ES module and CommonJS builds with type declarations. The examples below use top-level `await`, so save them as `.mts` files or set `"type": "module"` in `package.json`, and run them with `npx tsx example.ts`.
+The package ships ES module and CommonJS builds with type declarations. The examples below use top-level `await`, so save each one as `example.mts` and run it with `npx tsx example.mts`, or set `"type": "module"` in `package.json` and use `example.ts`.
 
 ## Configure Networks
 

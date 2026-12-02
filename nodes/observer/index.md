@@ -118,6 +118,6 @@ docker restart observer
 <DocCard title="Node Image" href="/nodes/image/">Image selection, ports and configuration flags</DocCard>
 <DocCard title="Run a Validator" href="/nodes/validator/">Create the key, start the node, fund it and submit the bond</DocCard>
 <DocCard title="Network Endpoints" href="/reference/endpoints/">Public addresses of TestNet</DocCard>
-<DocCard title="Explorer" href="/explorer/usage/">Read blocks and deploys in the browser</DocCard>
+<DocCard title="ASI Block Explorer" href="/explorer/usage/">Read blocks and deploys in the browser</DocCard>
 <DocCard title="Troubleshooting" href="/help/troubleshooting/">What to check when peers stay at 0</DocCard>
 </CardGrid>

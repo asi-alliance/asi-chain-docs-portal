@@ -31,7 +31,7 @@ Create a private `.env` file in your working directory. Use the block from [Test
 - `OBSERVER_HTTP_URL`, the HTTP endpoint of a read-only node. `balance` queries it, and `send` uses it to confirm finalization. A Rust validator answers balance queries with `HTTP 400 (readonly_node_required)`.
 - `OUTPUT_DIR`, the directory with `wallet_info.json`.
 
-Without them the CLI prints `Error loading configuration: VALIDATOR_HOST is not set`. The message names `VALIDATOR_HOST` whichever form of the setting is missing.
+Without them the CLI prints `Error loading configuration: VALIDATOR_HOST is not set`. If only a validator address is missing, the message names `VALIDATOR_HOST` even when you meant to set `VALIDATOR_GRPC_URL`. A missing observer address is reported as `OBSERVER_HOST`.
 
 Instead of a URL you can set a host and a port:
 

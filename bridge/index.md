@@ -22,7 +22,7 @@ The bridge has four routes, in both directions between ASI:Chain and Base Sepoli
 
 ## How a Transfer Works
 
-A transfer has three stages, and you start only the first one. Save the message GUID that the lock returns, because it identifies your transfer.
+A transfer has three stages, and you start only the first one. The Bridge API identifies a transfer by its message GUID, which the lock produces.
 
 1. You lock the amount on the source network. The funds go into the bridge vault of that network, and the lock records the recipient address on the other side.
 2. The [oracles](/reference/glossary/#oracle) watch the source network. After the lock is final there, they confirm it. The bridge accepts a transfer when two of its three oracles have confirmed it.

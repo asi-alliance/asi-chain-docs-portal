@@ -246,7 +246,7 @@ docker restart validator
 <CardGrid columns="2">
 <DocCard title="Troubleshooting" href="/help/troubleshooting/">What to check when the node does not start, find peers or activate</DocCard>
 <DocCard title="Node Image" href="/nodes/image/">Image selection, ports and configuration flags</DocCard>
-<DocCard title="Explorer" href="/explorer/usage/">Find your validator address, blocks and deploys</DocCard>
+<DocCard title="ASI Block Explorer" href="/explorer/usage/">Find your validator address, blocks and deploys</DocCard>
 <DocCard title="Token Amounts" href="/reference/token-amounts/">Atomic units and decimals of the token</DocCard>
 </CardGrid>
 
