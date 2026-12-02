@@ -14,7 +14,7 @@ The build has this manifest digest, and the commands below pull it by the digest
 sha256:84a808d5a0c6d32b51e6ad0b06b600166fd31618cb93e9e2a722fe7b8a9b5a8a
 ```
 
-It is published under `public.ecr.aws/l2u2v4a8/asi-chain/node-rust`. The [catalog](/reference/container-images/) lists the images of the other components. A tag does not upgrade a running shard.
+It is published under `public.ecr.aws/l2u2v4a8/asi-chain/node-rust`. The [catalog](/reference/container-images/) lists the images of the other components. Pulling a newer tag does not update a node that is already running. Remove the container and start it again with the new digest.
 
 ```bash
 NODE_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/node-rust@sha256:84a808d5a0c6d32b51e6ad0b06b600166fd31618cb93e9e2a722fe7b8a9b5a8a'
@@ -24,9 +24,11 @@ docker run --rm --platform linux/amd64 --network none "$NODE_IMAGE" --version
 docker run --rm --platform linux/amd64 --network none "$NODE_IMAGE" run --help
 ```
 
-These commands inspect the image without starting a network. The `org.opencontainers.image.revision` label holds the source commit. The image is published for `linux/amd64` only, so keep `--platform` on Apple silicon and other ARM hosts.
+These commands inspect the image without starting a network. `--version` prints the node version. If `docker pull` fails, check that Docker is running. The `org.opencontainers.image.revision` label holds the source commit. The image is published for `linux/amd64` only, so keep `--platform` on Apple silicon and other ARM hosts.
 
 ## Runtime and Configuration
+
+::: details Runtime details
 
 The [Dockerfile](https://github.com/asi-alliance/asi-chain-rust-node/blob/7d3455afe56dfbd9fcbcd3b272379b6f40134043/node/Dockerfile) and [entrypoint](https://github.com/asi-alliance/asi-chain-rust-node/blob/7d3455afe56dfbd9fcbcd3b272379b6f40134043/node/docker-entrypoint-rust.sh) define:
 
@@ -49,16 +51,18 @@ unexpected argument '--profile' found
 the argument '--profile <PROFILE>' cannot be used multiple times
 ```
 
-Read the [defaults.conf](https://github.com/asi-alliance/asi-chain-rust-node/blob/7d3455afe56dfbd9fcbcd3b272379b6f40134043/node/src/main/resources/defaults.conf).
+The built-in defaults are in [defaults.conf](https://github.com/asi-alliance/asi-chain-rust-node/blob/7d3455afe56dfbd9fcbcd3b272379b6f40134043/node/src/main/resources/defaults.conf).
 
 - The node reads `/var/lib/rnode/f1r3fly.conf` when it exists.
 - `run --config-file /path/to/node.conf` selects a file explicitly and takes priority.
 
 The upstream [shard overrides](https://github.com/asi-alliance/asi-chain-rust-node/blob/7d3455afe56dfbd9fcbcd3b272379b6f40134043/docker/conf/default.conf) show the structure. Do not use the development keys and genesis files from that directory to join another network.
 
+:::
+
 ## Network Settings
 
-- `--network-id` sets the network ID, `testnet` by default, while TestNet uses `ASItestnet`. Both ends must match. A node with another ID gets no peers, and its connections close with `Wrong network id`.
+- `--network-id` sets the network ID, `testnet` by default, while TestNet uses `ASItestnet`. All nodes must match. A node with another ID gets no peers, and its connections close with `Wrong network id`.
 - `--host` sets the public address that other nodes use to reach this one. By default the node guesses it from the public IP. If the address is wrong, the node connects out but receives nothing, and `peers` stays at 0.
 - `--bootstrap` names the bootstrap peer as `rnode://<node-id>@<host>?protocol=40400&discovery=40404` and has no default. The node ID is the `address` field of the peer's `GET /api/status`.
 - `--shard-name` sets the shard name, `root` by default.
@@ -88,22 +92,17 @@ The image declares `EXPOSE` only for `40400` to `40404`. The node also listens o
 - `docker run -P` does not publish `40405`.
 - An explicit `-p 40405:40405` does.
 
+On TestNet open only `40400` and `40404`. The guides publish `40403` on `127.0.0.1`.
+
 Host mappings are independent of container defaults.
 
 - Binding `40403` publicly exposes all enabled routes on that listener unless a gateway filters them.
 - Do not open the entire `40400:40405` range or copy all development mappings to a public host.
 
-## Run a Node
-
-The commands that start a node are on the pages for each role. [Run an Observer](/nodes/observer/) starts a read-only node in an existing shard, [Run a Validator](/nodes/validator/) joins a shard as a validator, and [Set Up a Private Shard](/nodes/private-shard/) creates a shard of your own with `--standalone` and a genesis directory.
-
-## Becoming a Validator
-
-[Run a Validator](/nodes/validator/) describes how to run this image as a validator.
-
 ## Next Steps
 
 <CardGrid columns="2">
+<DocCard title="Run an Observer" href="/nodes/observer/">Follow TestNet and read chain data</DocCard>
 <DocCard title="Run a Validator" href="/nodes/validator/">Create the key, start the node, fund it and submit the bond</DocCard>
 <DocCard title="Set Up a Private Shard" href="/nodes/private-shard/">Run a node with your own genesis</DocCard>
 <DocCard title="Container Images" href="/reference/container-images/">Tags and digests of the published images</DocCard>

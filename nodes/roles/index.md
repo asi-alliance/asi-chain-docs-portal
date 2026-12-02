@@ -1,19 +1,19 @@
 # Shard and Node Roles
 
-A shard is one network of nodes that handles peer connectivity, consensus, execution and persistent state. Its genesis, native token, active bonded validator set and admission policy are specific to each network. Each node in a shard plays one of the roles below.
+Read this page to see how the roles of a node differ before you choose one. A shard is one network of nodes that handles peer connectivity, consensus, execution and persistent state. Its genesis, native token, active bonded validator set and admission policy are specific to each network. Each node in a shard plays one of the roles below.
 
-| Role | Meaning |
-|---|---|
-| Bootstrap | Entry point for joining peers; its part in the [genesis ceremony](/architecture/state-diagrams/startup/#launch-modes) depends on its configuration |
-| Validator | Participates in consensus according to active bonded stake |
-| Observer | Follows chain state without proposing validator blocks |
-| External joining node | Joins an existing shard once the network accepts its configuration and it passes the network's admission and bonding process |
+| Role | Meaning | On TestNet |
+|---|---|---|
+| Bootstrap | Entry point for joining peers; its part in the [genesis ceremony](/architecture/state-diagrams/startup/#launch-modes) depends on its configuration | Run by the network |
+| Validator | Participates in consensus according to active bonded stake | You can run this after you bond |
+| Observer | Follows chain state without proposing validator blocks | You can run this |
+| External joining node | Joins an existing shard once the network accepts its configuration and it passes the network's admission and bonding process | The way a new validator joins TestNet |
 
-The same [Rust node image](/nodes/image/) serves the different roles. A role label, a signing key or a running container does not by itself mean that the node is synchronized, has active stake or takes part in canonical finalization. A bootstrap is not automatically a bonded validator either.
+The same [Rust node image](/nodes/image/) serves the different roles. A role label, a signing key or a running container does not by itself mean that the node is synchronized, has active stake or takes part in canonical finalization. A bootstrap node is not necessarily a bonded validator.
 
 ## Applications and Indexing
 
-The Python indexer calls node gRPC and HTTP directly, then writes to PostgreSQL. Hasura exposes GraphQL for the explorer and other consumers. Wallets also use node HTTP. See [architecture](/architecture/) and [data flow](/architecture/data-flow/).
+Applications read chain data through the [explorer](/explorer/usage/) and the [endpoints](/reference/endpoints/). For the internal data flow see [architecture](/architecture/) and [data flow](/architecture/data-flow/).
 
 ## Connection Details
 
