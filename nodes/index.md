@@ -1,6 +1,6 @@
 # Run a Node
 
-Take part in a shard as a validator or an observer, or start a shard of your own. All roles run the same Rust node image. The guides show how to join ASI:Chain TestNet or start a shard that you run yourself.
+Take part in ASI:Chain TestNet as a [validator](/reference/glossary/#validator) or an [observer](/reference/glossary/#observer), or start a private [shard](/reference/glossary/#shard) of your own. All roles run the same Rust node image. The guides show how to join ASI:Chain TestNet or start a shard that you run yourself.
 
 ::: info Terminal
 The commands are written for bash.
@@ -15,10 +15,12 @@ In WSL keep key files in the Linux home directory, not under `/mnt/c`, because t
 ## Choose a Role
 
 <CardGrid columns="2">
-<DocCard title="Run a Validator" href="/nodes/validator/">Create the key, start the node, fund it and submit the bond</DocCard>
-<DocCard title="Run an Observer" href="/nodes/observer/">Follow the chain and answer read requests</DocCard>
-<DocCard title="Set Up a Private Shard" href="/nodes/private-shard/">Start a shard with its own genesis, validators and network configuration</DocCard>
+<DocCard title="Run a Validator" href="/nodes/validator/">Take part in consensus. Needs at least 1000 ASI to bond</DocCard>
+<DocCard title="Run an Observer" href="/nodes/observer/">Follow TestNet and read chain data. No stake needed, only Docker</DocCard>
+<DocCard title="Set Up a Private Shard" href="/nodes/private-shard/">Start your own test network on one machine. It is not connected to TestNet</DocCard>
 </CardGrid>
+
+Start with an observer if you are new.
 
 ## Background
 
@@ -26,5 +28,10 @@ In WSL keep key files in the Linux home directory, not under `/mnt/c`, because t
 <DocCard title="Shard and Node Roles" href="/nodes/roles/">How peer connectivity, consensus, execution and state fit together in a shard</DocCard>
 <DocCard title="Node Image" href="/nodes/image/">Select the image, check its settings and default container ports</DocCard>
 <DocCard title="Container Images" href="/reference/container-images/">Image versions, digests and source revisions</DocCard>
+</CardGrid>
+
+## If Something Goes Wrong
+
+<CardGrid columns="2">
 <DocCard title="Troubleshooting" href="/help/troubleshooting/">What to check when a node does not connect or stays out of sync</DocCard>
 </CardGrid>
