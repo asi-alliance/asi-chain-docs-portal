@@ -4,6 +4,8 @@ Look up the published ASI:Chain container images. Use the versioned tags to iden
 
 The node of ASI:Chain TestNet is `node-rust:0.4.46-testnet.20261127-7d3455afe56d`. Pin its digest to join the network, because an observer built from an older revision can reject the blocks of TestNet.
 
+The other images are the published development builds of the applications.
+
 The namespace is `public.ecr.aws/l2u2v4a8/asi-chain/`, and all listed artifacts are `linux/amd64`.
 
 The floating `dev` tags move with every build, so do not use them. Pin the digest.
