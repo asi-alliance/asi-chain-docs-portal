@@ -1,6 +1,6 @@
 # Glossary
 
-Short definitions of the terms on the node pages, with links to the pages that explain them in more detail.
+Short definitions of the terms on the node and bridge pages, with links to the pages that explain them in more detail.
 
 ## Active Validator
 

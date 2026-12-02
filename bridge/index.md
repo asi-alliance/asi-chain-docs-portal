@@ -25,13 +25,13 @@ A transfer has three stages, and you start only the first one.
 
 1. You lock the amount on the source network. The funds go into the bridge vault of that network, and the lock records the recipient address on the other side.
 2. The [oracles](/reference/glossary/#oracle) watch the source network. After the lock is final there, they confirm it. The bridge accepts a transfer when two of its three oracles have confirmed it.
-3. The bridge pays out the same amount from the vault of the destination network to the recipient. A relayer service sends this payout and pays its fee, so you pay no fee on the destination side.
+3. The bridge pays out the same amount from the vault of the destination network to the recipient. A bridge service sends this payout as a transaction from its own account on the destination network, and that account pays the network fee, so you pay no fee for the payout.
 
 The payout is not instant, because the oracles confirm only a lock that is final on the source network. The Bridge API shows the stage of a transfer by its [message GUID](/reference/glossary/#message-guid). See [Read the Status of a Transfer](/reference/bridge-api/#read-the-status-of-a-transfer).
 
 ## Limits
 
-The bridge rejects a transfer that breaks one of these limits.
+These limits apply to every transfer.
 
 - The size of one transfer is capped. The cap is the `maxSharedAmount` field of the `/config` response, and it applies to the amount in both directions. An amount above it is refused with the error `Destination amount limit exceeded`.
 - The smallest amount is one atomic unit, 10^-18 ASI. The bridge takes no fee out of the amount, so the recipient receives exactly what you locked.

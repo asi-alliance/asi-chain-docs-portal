@@ -8,5 +8,5 @@ Look up the TestNet addresses, the container image versions, the links to ASI:Ch
 <DocCard title="Container Images" href="/reference/container-images/">Image versions, digests and source revisions</DocCard>
 <DocCard title="Token Amounts" href="/reference/token-amounts/">Decimals, atomic units and exact amounts</DocCard>
 <DocCard title="Useful Links" href="/reference/links/">Applications, packages and repositories</DocCard>
-<DocCard title="Glossary" href="/reference/glossary/">Short definitions of the node terms</DocCard>
+<DocCard title="Glossary" href="/reference/glossary/">Short definitions of the node and bridge terms</DocCard>
 </CardGrid>
