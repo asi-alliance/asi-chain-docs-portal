@@ -22,7 +22,7 @@ The bridge has four routes, in both directions between ASI:Chain and Base Sepoli
 
 ## How a Transfer Works
 
-A transfer has three stages, and you start only the first one.
+A transfer has three stages, and you start only the first one. Save the message GUID that the lock returns, because it identifies your transfer.
 
 1. You lock the amount on the source network. The funds go into the bridge vault of that network, and the lock records the recipient address on the other side.
 2. The [oracles](/reference/glossary/#oracle) watch the source network. After the lock is final there, they confirm it. The bridge accepts a transfer when two of its three oracles have confirmed it.
@@ -37,17 +37,19 @@ These limits apply to every transfer.
 - The size of one transfer is capped, and the cap depends on the destination network. It is the `maxSharedAmount` field of that network's entry in `applications` in the `/config` response. The values in `/config` are 1000 ASI for transfers to ASI:Chain and to Ethereum Sepolia and 1 ASI for transfers to Base Sepolia. An amount above the cap is refused with the error `Destination amount limit exceeded`.
 - The smallest amount is one atomic unit, 10^-18 ASI. The bridge takes no fee out of the amount, so the recipient receives exactly what you locked.
 
-A payout needs funds in the vault of the destination network. The `/liquidity` response shows how much each vault holds. A quote from the Bridge API does not check this, so another transfer can use up the funds before yours is paid out.
+A payout needs funds in the vault of the destination network. The `/liquidity` response shows how much each vault holds. The Bridge API does not check this when it quotes a transfer, so another transfer can use up the funds before yours is paid out.
 
-You also pay the network fee of the source side. On ASI:Chain it is the [phlo](/reference/glossary/#phlo) cost of the lock [deploy](/reference/glossary/#deploy), and on an Ethereum network it is gas in the ETH of that network. See [Token Amounts](/reference/token-amounts/) for the fee rules of ASI:Chain.
+You also pay the network fee of the source side. On ASI:Chain it is the fee of the lock [deploy](/reference/glossary/#deploy), paid in [phlo](/reference/glossary/#phlo), and on an Ethereum network it is gas in the ETH of that network. See [Token Amounts](/reference/token-amounts/) for the fee rules of ASI:Chain.
 
-A lock cannot be taken back. If the payout does not arrive, do not repeat the lock, because a second lock starts a second transfer.
+::: warning A Lock Cannot Be Taken Back
+If the payout does not arrive, do not repeat the lock, because a second lock starts a second transfer.
+:::
 
 ## Next Steps
 
 <CardGrid columns="2">
-<DocCard title="Bridge API" href="/reference/bridge-api/">Read the addresses, limits, vault balances and transfer status</DocCard>
-<DocCard title="Token Amounts" href="/reference/token-amounts/">Convert between ASI and atomic units and see the fee rules</DocCard>
 <DocCard title="Faucet" href="/faucet/usage/">Request test ASI</DocCard>
 <DocCard title="ASI Block Explorer" href="/explorer/usage/">Look up the transactions of a transfer on ASI:Chain</DocCard>
+<DocCard title="Bridge API" href="/reference/bridge-api/">Read the addresses, limits, vault balances and transfer status</DocCard>
+<DocCard title="Token Amounts" href="/reference/token-amounts/">Convert between ASI and atomic units and see the fee rules</DocCard>
 </CardGrid>

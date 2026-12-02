@@ -2,6 +2,8 @@
 
 The explorer shows blocks, transactions, validators and network statistics for ASI:Chain TestNet. Open it at [explorer.testnet.asichain.io](https://explorer.testnet.asichain.io).
 
+To check a faucet or wallet transfer, paste its deploy ID or your address into the search box.
+
 ::: tip Live Updates
 New blocks appear without reloading the page. A green check icon in the header shows that the live connection is up.
 :::
@@ -12,15 +14,15 @@ The menu under the header has five sections: **Blocks**, **Transactions**, **Pen
 
 ## Search
 
-The search box in the header looks up blocks, heights, transactions and wallet addresses. Type a block number or hash, a transaction ID or an address. The matches appear under the box in groups (**Height**, **Blocks** and **Transactions**), and each one shows its age. Move through them with the arrow keys, open one with Enter and close the list with Esc. **See all results** opens the full list.
+The search box in the header looks up blocks, heights, transactions and wallet addresses. Type a block number or hash, a deploy ID or transaction ID, or an address. The matches appear under the box in groups (**Height**, **Blocks** and **Transactions**), and each one shows its age. Move through them with the arrow keys, open one with Enter and close the list with Esc. **See all results** opens the full list.
 
 ![The search box with the query 2958 and the matching height, block and transaction under it.](/images/explorer/search-results.webp){width=976 height=400}
 
 ### Wallet Address
 
-When you type a wallet address, the box offers **View balance**. The address page shows the **Spendable Balance** that the indexer has finalized, with the block it is finalized in. Pending and unfinalized transfers are not counted in it.
+When you type a wallet address, the box offers **View balance**. The address page shows the **Spendable Balance** that the [indexer](/reference/glossary/#indexer) has finalized, with the block it is finalized in. Pending and unfinalized transfers are not counted in it.
 
-Under the balance, **Transfer history** lists the newest indexed transfers to and from the address with their height, sender, recipient, amount and a link to the transaction. The buttons **All transfers**, **Incoming** and **Outgoing** filter the list. The page names the last block that the history covers, and when the history is behind the balance, it warns that recent transfers may be missing. **Refresh** reloads the balance.
+Under the balance, **Transfer history** lists the newest indexed transfers to and from the address with their height, sender, recipient, amount and a link to the transaction. The buttons **All transfers**, **Incoming** and **Outgoing** filter the list. The page names the last block that the history covers, and when the history is behind the balance, it warns that recent transfers may be missing. **Refresh** reloads the balance. If the balance is not there yet, check the **Pending** page and the indexer status on **Statistics**: the explorer shows a block only after the indexer has read it.
 
 ![The wallet address page with the spendable balance in ASI and the start of the transfer history.](/images/explorer/address-page.webp){width=976 height=790}
 
@@ -30,7 +32,7 @@ The **Blocks** page is the start page. The four cards at its top show the newest
 
 Under the cards, the **Finalized Blocks** table lists the newest blocks with their height, abbreviated hash, abbreviated validator key, age and status. The search field above the table filters it by height or hash. The **Finalized only** checkbox, which is on by default, hides blocks that are not finalized yet. Without it, the **Status** column also shows **Unfinalized** blocks, and the legend under the checkbox explains the two states. **Clear filter** resets the table, and **← Previous** and **Next →** below it move through the pages.
 
-The blocks form a DAG, so one height can hold several blocks. The table then shows the height once, with a note such as `3 blocks`, and one row for each block.
+The blocks form a DAG (a directed acyclic graph, where a block can have several parents), so one height can hold several blocks. The table then shows the height once, with a note such as `3 blocks`, and one row for each block.
 
 ![The Blocks page with the summary cards, Live Activity and the Finalized Blocks table.](/images/explorer/blocks-page.webp){width=976 height=1089}
 
@@ -145,10 +147,10 @@ The explorer does not read the node directly. The indexer reads blocks from the 
 ## Next Steps
 
 <CardGrid columns="2">
-<DocCard title="Data Flow" href="/architecture/data-flow/">The path from the node to the explorer</DocCard>
-<DocCard title="What Is ASI:Chain" href="/overview/">The components of the network</DocCard>
 <DocCard title="ASI Wallet" href="/wallet/usage/">Open the wallet at wallet.testnet.asichain.io</DocCard>
 <DocCard title="Faucet" href="/faucet/usage/">Request tokens at faucet.testnet.asichain.io</DocCard>
+<DocCard title="Data Flow" href="/architecture/data-flow/">The path from the node to the explorer</DocCard>
+<DocCard title="What Is ASI:Chain" href="/overview/">The components of the network</DocCard>
 </CardGrid>
 
 The explorer source is at [github.com/asi-alliance/asi-chain-explorer](https://github.com/asi-alliance/asi-chain-explorer).

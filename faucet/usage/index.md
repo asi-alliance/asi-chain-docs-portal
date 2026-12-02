@@ -14,13 +14,7 @@ For the short path from a new wallet to a balance, see [Get TestNet ASI](/quick-
 - There is no waiting time between requests. You can ask again as soon as the earlier request has finished.
 - A request is accepted only while the balance of the address is below 20,000 ASI.
 
-The frontend reads these values from the `/config` endpoint of the API at `https://faucet.testnet.asichain.io/api/config`:
-
-- `native_token_decimals`
-- `faucet_amount`
-- `eligibility_ceiling`
-
-See [Token Amounts](/reference/token-amounts/).
+The page shows the current terms above the **FAUCET** button.
 
 ## Request Tokens
 
@@ -28,7 +22,7 @@ See [Token Amounts](/reference/token-amounts/).
 
 ### Enter the Address
 
-Paste your wallet address into the **Address** field. A TestNet address is 50 to 54 characters long and starts with `1111`.
+Copy your address from **Receive** in the [ASI Wallet](/wallet/usage/#receive) and paste it into the **Address** field. A TestNet address is 50 to 54 characters long and starts with `1111`.
 
 As soon as the address is valid, the page loads its balance and shows it under **Address Balance**, next to the **FAUCET** button. Above the button the page states the terms: `Receive 100 ASI when your balance is below 20,000 ASI. One claim at a time; retries resume a pending claim.`
 
@@ -39,7 +33,7 @@ As soon as the address is valid, the page loads its balance and shows it under *
 Press **FAUCET**. When the faucet accepts the request, the page shows:
 
 - `Tokens requested successfully.`
-- The `deploy_id` of the transfer in the **TX status check** field on the right. To follow an earlier request, paste its `deploy_id` into that field yourself.
+- The `deploy_id`, the identifier of the transfer, in the **TX status check** field on the right. To follow an earlier request, paste its `deploy_id` into that field yourself.
 
 If the balance is equal to or above 20,000 ASI, the button stays disabled and the page shows `Your balance must be below 20,000 ASI to claim tokens.`
 
@@ -84,6 +78,7 @@ The balance updates when the status becomes `Finalized`. If it shows the old val
 
 <CardGrid columns="2">
 <DocCard title="ASI Wallet" href="/wallet/usage/">Open your account at wallet.testnet.asichain.io</DocCard>
+<DocCard title="Send ASI" href="/wallet/usage/#send">Transfer the tokens you received</DocCard>
 <DocCard title="ASI Block Explorer" href="/explorer/usage/">Look up the transfer at explorer.testnet.asichain.io</DocCard>
 <DocCard title="Get TestNet ASI" href="/quick-start/get-asi/">The short path from a new wallet to a balance</DocCard>
 <DocCard title="Faucet Source" href="https://github.com/asi-alliance/asi-chain-faucet">github.com/asi-alliance/asi-chain-faucet</DocCard>

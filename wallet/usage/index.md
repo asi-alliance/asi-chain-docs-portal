@@ -1,6 +1,6 @@
 # ASI Wallet
 
-ASI Wallet is a browser wallet for ASI:Chain. It has no backend of its own: it keeps your keys in the browser, signs transactions locally and talks directly to the network nodes and the indexer. A Rholang editor for deploying contracts is built in.
+ASI Wallet is a browser wallet for ASI:Chain. It has no backend of its own: it keeps your keys in the browser, signs transactions locally and talks directly to the network nodes and the [indexer](/reference/glossary/#indexer), the service that stores the transaction history. A Rholang editor for deploying contracts is built in.
 
 The TestNet wallet is at [wallet.testnet.asichain.io](https://wallet.testnet.asichain.io). It connects to ASI:Chain TestNet out of the box, so there is nothing to configure. Connecting the wallet to your own node is described in [Custom Network Connection](/wallet/custom-network/).
 
@@ -15,7 +15,7 @@ The first time you open the wallet it shows the **Welcome** screen with **Create
 ![The Welcome screen with the Create your first wallet card, the Account Type switch and a hint about wallet types.](/images/wallet/accounts-create.light.webp){.light-only width=753 height=701}
 ![The Welcome screen with the Create your first wallet card, the Account Type switch and a hint about wallet types.](/images/wallet/accounts-create.dark.webp){.dark-only width=753 height=701}
 
-To create an HD wallet, follow these steps.
+Leave **Account Type** on **HD wallet** unless you need a single private key. To create an HD wallet, follow these steps.
 
 <Steps>
 
@@ -51,7 +51,7 @@ The wallet asks for the password every time you open it in a browser that alread
 
 ## Get Test Tokens
 
-Copy your address from **Accounts** or **Receive**, then request tokens from the ASI:Chain Faucet at [faucet.testnet.asichain.io](https://faucet.testnet.asichain.io). [Get TestNet ASI](/quick-start/get-asi/) walks through it, and the [Faucet](/faucet/usage/) page explains the statuses and errors. The balance shows up in the wallet after the transfer is finalized.
+Open **Receive** and click **Copy ASI Address**, then request tokens from the ASI:Chain Faucet at [faucet.testnet.asichain.io](https://faucet.testnet.asichain.io). [Get TestNet ASI](/quick-start/get-asi/) walks through it, and the [Faucet](/faucet/usage/) page explains the statuses and errors. When the faucet shows `Finalized`, click **Refresh Balances** on **Accounts**.
 
 ## Wallet
 
@@ -80,13 +80,21 @@ Enter the **Recipient Address**. You can type it, paste it, paste an image of a 
 
 ### Enter the Amount
 
-Enter the **Amount**, or click **Max** to send the balance minus the commission.
+Enter the **Amount**, or click **Max** to send the balance minus the commission (the network fee).
 
 ASI uses 18 decimal places. See [Token Amounts](/reference/token-amounts/).
 
 ### Send the Transfer
 
 Click **Send**.
+
+### Confirm the Transfer
+
+Check the recipient, the amount and the commission in **Confirm Transaction**, then click **Confirm & Send**.
+
+### Wait for Completion
+
+The wallet shows **Transaction pending**, then **Transaction completed**. The transfer is also listed in **Transactions**.
 
 </Steps>
 
@@ -95,18 +103,21 @@ Click **Send**.
 ![The Send ASI page with the account selector, the balance and the Recipient Address field.](/images/wallet/send-page.light.webp){.light-only width=648 height=631}
 ![The Send ASI page with the account selector, the balance and the Recipient Address field.](/images/wallet/send-page.dark.webp){.dark-only width=648 height=631}
 
-Before anything is sent, the wallet shows **Confirm Transaction** with the sending account and address, the recipient, the amount, the commission and the total cost. The commission is shown as a range, and the total cost uses its upper end. A transfer cannot be reversed.
+**Confirm Transaction** shows the sending account and address, the recipient, the amount, the commission and the total cost. The commission is shown as a range, and the total cost uses its upper end. A transfer cannot be reversed.
 
-After **Confirm & Send** the wallet signs the transfer without asking for the password again, as long as 15 minutes have not passed since you unlocked it. Once 15 minutes have passed, the wallet asks for the password before it signs. After signing, the wallet shows **Transaction pending** with the deploy ID until the transfer is finalized, and **Transaction completed** once it is. **Transaction not completed** gives the reason when the transfer fails. **Confirmation unavailable** means that the wallet cannot read the status, and the transfer may complete anyway, so check **Transactions** later.
+After **Confirm & Send** the wallet signs the transfer without asking for the password again, as long as 15 minutes have not passed since you unlocked it. Once 15 minutes have passed, the wallet asks for the password before it signs. After signing, the wallet shows one of these messages:
+
+- **Transaction pending** with the deploy ID, until the transfer is finalized.
+- **Transaction completed** once it is finalized.
+- **Transaction not completed** with the reason, when the transfer fails.
+- **Confirmation unavailable** when the wallet cannot read the status. The transfer may complete anyway, so check **Transactions** later.
 
 ![The Confirm Transaction dialog with the sender, recipient, amount, commission and total cost.](/images/wallet/send-confirmation.light.webp){.light-only width=548 height=743}
 ![The Confirm Transaction dialog with the sender, recipient, amount, commission and total cost.](/images/wallet/send-confirmation.dark.webp){.dark-only width=548 height=743}
 
-The transfer then appears in **Transactions**.
-
 ## Receive
 
-**Receive** shows the address of the selected account. The only **Address Format** is **ASI**.
+**Receive** shows the address of the selected account.
 
 - **Copy ASI Address** puts the address on the clipboard.
 - **Show QR Code** displays the address as a QR code, and **Download QR** saves it as an image.
@@ -138,11 +149,11 @@ The column headers open filters: a time range (the last hour up to the last 180 
 
 ## Deploy
 
-**Deploy** sends Rholang code to the network. The **Mode** switch at the top has two settings.
+**Deploy** sends Rholang code to the network as a [deploy](/reference/glossary/#deploy). The **Mode** switch at the top has two settings.
 
 ### Lite Mode
 
-Lite mode is a single code field with the **Phlo Limit** (20000000 by default) and the **Phlo Price**. The price is read-only and shows the minimum price that the validator accepts, 100000000000 on TestNet. The line under the field repeats it as **Validator minimum**.
+Lite mode is a single code field with the **Phlo Limit** (20000000 by default) and the **Phlo Price**. [Phlo](/reference/glossary/#phlo) is the unit that pays for computation. The price is read-only and shows the minimum price that the validator accepts, 100000000000 on TestNet. The line under the field repeats it as **Validator minimum**.
 
 - **Load Example** fills the field with a sample contract.
 - **Explore** runs the code read-only, without a deploy.
@@ -157,6 +168,8 @@ new stdout(`rho:io:stdout`), deployerId(`rho:rchain:deployerId`) in {
   deployerId!("Deploy successful")
 }
 ```
+
+The sample prints its first line to the node's log, so that line does not appear in the wallet.
 
 ![The Deploy Rholang Contract page in Lite mode with the Phlo Limit and Phlo Price fields, the Load Example button and the Rholang code field.](/images/wallet/deploy-page.light.webp){.light-only width=900 height=928}
 ![The Deploy Rholang Contract page in Lite mode with the Phlo Limit and Phlo Price fields, the Load Example button and the Rholang code field.](/images/wallet/deploy-page.dark.webp){.dark-only width=900 height=928}
@@ -198,7 +211,7 @@ After a deploy, Pro mode shows a status panel above the console with the title *
 
 The account selector in the header switches the active account on every page.
 
-The **Delete Wallet** icon in the header removes the wallet and all its accounts from this browser. Restoring it needs the recovery phrase or the private key.
+The **Delete Wallet** icon in the header removes the wallet and all its accounts from this browser. Restoring it needs the recovery phrase or the private key, so make sure you have it before you delete the wallet.
 
 ## Network Settings
 
