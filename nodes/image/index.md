@@ -28,7 +28,7 @@ These commands inspect the image without starting a network. The `org.opencontai
 
 ## Runtime and Configuration
 
-The [Dockerfile](https://github.com/asi-alliance/asi-chain-rust-node/blob/dev/node/Dockerfile) and [entrypoint](https://github.com/asi-alliance/asi-chain-rust-node/blob/dev/node/docker-entrypoint-rust.sh) define:
+The [Dockerfile](https://github.com/asi-alliance/asi-chain-rust-node/blob/7d3455afe56dfbd9fcbcd3b272379b6f40134043/node/Dockerfile) and [entrypoint](https://github.com/asi-alliance/asi-chain-rust-node/blob/7d3455afe56dfbd9fcbcd3b272379b6f40134043/node/docker-entrypoint-rust.sh) define:
 
 | Item | Value |
 |---|---|
@@ -49,12 +49,12 @@ unexpected argument '--profile' found
 the argument '--profile <PROFILE>' cannot be used multiple times
 ```
 
-Read the [defaults.conf](https://github.com/asi-alliance/asi-chain-rust-node/blob/dev/node/src/main/resources/defaults.conf).
+Read the [defaults.conf](https://github.com/asi-alliance/asi-chain-rust-node/blob/7d3455afe56dfbd9fcbcd3b272379b6f40134043/node/src/main/resources/defaults.conf).
 
 - The node reads `/var/lib/rnode/f1r3fly.conf` when it exists.
 - `run --config-file /path/to/node.conf` selects a file explicitly and takes priority.
 
-The upstream [shard overrides](https://github.com/asi-alliance/asi-chain-rust-node/blob/dev/docker/conf/default.conf) show the structure. Do not use the development keys and genesis files from that directory to join another network.
+The upstream [shard overrides](https://github.com/asi-alliance/asi-chain-rust-node/blob/7d3455afe56dfbd9fcbcd3b272379b6f40134043/docker/conf/default.conf) show the structure. Do not use the development keys and genesis files from that directory to join another network.
 
 ## Network Settings
 

@@ -323,7 +323,7 @@ client validator-status --public-key "$VALIDATOR_PUBLIC_KEY" \
 
 </Steps>
 
-For more validators, repeat Add a Validator with new container names, or see the compose layout in the upstream [shard topology](https://github.com/asi-alliance/asi-chain-rust-node/blob/dev/docker/shard.yml). Set the native-token flags of every node to `ASI`, `ASI` and `18`.
+For more validators, repeat Add a Validator with new container names, or see the compose layout in the upstream [shard topology](https://github.com/asi-alliance/asi-chain-rust-node/blob/7d3455afe56dfbd9fcbcd3b272379b6f40134043/docker/shard.yml). Set the native-token flags of every node to `ASI`, `ASI` and `18`.
 
 ::: details Keep the Genesis Validator Key Off the Command Line
 Start a Single-Node Shard passes the hex key with `--validator-private-key`, and `docker inspect` shows it. To avoid that, create an encrypted key with `keygen` before the first start and let the node read it from the volume. The `keygen` command asks twice for a password, so run it in a terminal. It writes `f1r3fly.key`, `f1r3fly.pub.pem` and `f1r3fly.pub.hex` into the volume. The public key in `f1r3fly.pub.hex` is upper-case hex, and `bonds.txt` accepts it as it is.
