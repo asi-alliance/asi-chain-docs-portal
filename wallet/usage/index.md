@@ -181,6 +181,8 @@ Pro mode replaces the single field with an editor.
 
 The **Phlo Limit** and the **Load Example**, **Deploy**, **Explore** and **Clear** buttons work as in Lite mode. Unlike in Lite mode, you can edit the **Phlo Price**. It must be a whole number not below the validator minimum, otherwise the field reports `Enter a whole Phlo Price of at least <minimum>.`
 
+After a deploy, Pro mode shows a status panel above the console with the title **Deploy pending**, **Deploy sent**, **Deploy finalized**, **Deploy not completed** or **Deploy status unknown**. The **Close deploy status** button hides it.
+
 ## Accounts
 
 **Accounts** shows the wallet and its accounts.
@@ -191,7 +193,7 @@ The **Phlo Limit** and the **Load Example**, **Deploy**, **Explore** and **Clear
 - **Refresh Balances** reloads the balances.
 - The **Edit** button next to an account name renames the account.
 - **Create Account** derives a new account from the recovery phrase of an HD wallet and asks for the wallet password before it adds the account. A private key wallet has no such button.
-- **Import Wallet**, **Import Private Key** and **Import Wallet from keyfile** add another wallet.
+- **Import Wallet**, **Import Private Key** and **Import Wallet from keyfile** add another wallet. When a keyfile holds a wallet other than the open one, the form warns that the app switches to the imported wallet and hides the accounts of the current one. The current wallet is not deleted, and you get back to it by logging out and selecting it on the login screen.
 - **Export Keyfile**, in **Wallet backup**, saves the wallet to a keyfile that **Import Wallet from keyfile** can read back.
 
 The account selector in the header switches the active account on every page.
