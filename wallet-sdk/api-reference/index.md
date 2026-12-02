@@ -1,6 +1,6 @@
 # Wallet SDK API Reference
 
-Each page below describes one module of `@asichain/asi-wallet-sdk`. Start with `Client`. The services are low-level primitives that `Client` builds on, and you rarely call them directly. The source code is at [github.com/asi-alliance/asi-chain-wallet-sdk](https://github.com/asi-alliance/asi-chain-wallet-sdk).
+Each page below describes one module of `@asichain/asi-wallet-sdk`. Start with `Client`. The services are low-level primitives that `Client` builds on, and you rarely call them directly. The [Wallet SDK](/wallet-sdk/overview/#find-a-module) page describes the four layers. The source code is at [github.com/asi-alliance/asi-chain-wallet-sdk](https://github.com/asi-alliance/asi-chain-wallet-sdk).
 
 ## Client
 
