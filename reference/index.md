@@ -1,6 +1,6 @@
 # Reference
 
-Look up the TestNet addresses, the container image versions, the links to ASI:Chain apps, packages and repositories, and the terms of the node pages.
+Look up the TestNet addresses, the container image versions, the links to ASI:Chain apps, packages and repositories, and the terms of the node and bridge pages.
 
 <CardGrid columns="2">
 <DocCard title="Network Endpoints" href="/reference/endpoints/">TestNet addresses</DocCard>
