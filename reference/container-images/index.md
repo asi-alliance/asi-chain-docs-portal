@@ -2,19 +2,19 @@
 
 Look up the published ASI:Chain container images. Use the versioned tags to identify an artifact and the digests to pin it.
 
-The node of ASI:Chain TestNet is `node-rust:0.4.46-testnet.20261127-7d3455afe56d`. Pin its digest to join the network, because an observer built from an older revision can reject the blocks of TestNet.
+The node of ASI:Chain TestNet is `node-rust:0.4.46-testnet.20261127-7d3455afe56d`. Pin its digest to join the network, because an observer built from an older revision can reject the blocks of TestNet. The digest is in the list below the table. To run the node, follow [Run an Observer](/nodes/observer/).
 
 The other images in the table are development builds.
 
 The namespace is `public.ecr.aws/l2u2v4a8/asi-chain/`, and all listed artifacts are `linux/amd64`.
 
-The floating `dev` tags move with every build, so do not use them. Pin the digest.
+Use the versioned tags and digests listed here, not floating tags such as `dev`, which move with every build.
 
 ## Published Artifacts
 
 Repository paths are relative to the namespace above. Each source link points to the exact application commit. Release packaging can add runtime configuration and provenance to the image, but the application source stays at that commit.
 
-| Component | Repository | Source |
+| Component | Image | Source Revision |
 |---|---|---|
 | Node | `node-rust` | [7d3455afe56d](https://github.com/asi-alliance/asi-chain-rust-node/tree/7d3455afe56dfbd9fcbcd3b272379b6f40134043) |
 | Indexer | `indexer` | [69150e125e62](https://github.com/asi-alliance/asi-chain-indexer/tree/69150e125e62360e66f9e7ff2bcf616c07db3854) |
@@ -52,7 +52,7 @@ Anonymous pulls do not require AWS credentials. The ECR Public gallery at [galle
 
 ## Runtime Configuration
 
-| Artifact | Runtime Contract |
+| Artifact | How It Runs |
 |---|---|
 | Node | Rust binary, role-specific configuration, persistent state and private TLS and signing inputs. See [node image](/nodes/image/) |
 | Indexer | `NODE_HOST`, `GRPC_PORT`, `HTTP_PORT` and the database settings. Without them the indexer connects to `localhost`. It serves its status on port `9090`. PostgreSQL and Hasura are separate services |
@@ -66,7 +66,7 @@ Anonymous pulls do not require AWS credentials. The ECR Public gallery at [galle
 | Image | Required Public Runtime Values |
 |---|---|
 | Explorer | `REACT_APP_GRAPHQL_URL` (HTTP/S, including `/v1/graphql`), `REACT_APP_GRAPHQL_WS_URL` (WS/S, including `/v1/graphql`) |
-| Wallet | `WALLET_VALIDATOR_URL`, `WALLET_OBSERVER_URL`, `WALLET_INDEXER_URL` (the SDK's indexer endpoint contract) |
+| Wallet | `WALLET_VALIDATOR_URL`, `WALLET_OBSERVER_URL`, `WALLET_INDEXER_URL` |
 | Faucet frontend | `VITE_BASE_URL` (faucet API base URL) |
 
 The other variables behave as follows:
