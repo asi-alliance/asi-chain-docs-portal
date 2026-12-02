@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Find your symptom below and work through its checks. For a node, check the image tag or digest, the source revision, the configuration and the host port mappings first.
+Find your symptom below and work through its checks. For the wallet and the faucet, start with the first two sections. For a node, check the image tag or digest, the source revision, the configuration and the host port mappings first.
 
 ## Wallet Does Not Show the Balance
 
@@ -8,15 +8,15 @@ Find your symptom below and work through its checks. For a node, check the image
 
 The wallet is at [wallet.testnet.asichain.io](https://wallet.testnet.asichain.io). It asks for the wallet password to unlock, and again to sign a transaction when more than 15 minutes have passed since you unlocked it.
 
-- Open the Accounts page and use the refresh button. The wallet also polls account data every 30 seconds.
-- If you expect tokens from a faucet or a transfer, look up the transaction in [explorer.testnet.asichain.io](https://explorer.testnet.asichain.io) before you assume that it failed.
+- Open **Accounts** and click **Refresh Balances**. The wallet also polls account data every 30 seconds.
+- If you expect tokens from a faucet or a transfer, paste the deploy ID or your address into the search box of [explorer.testnet.asichain.io](https://explorer.testnet.asichain.io) before you assume that it failed. If the transaction is there and finalized, the balance appears after the next refresh. If it is not there after 15 minutes, request the tokens again.
 - If the wallet cannot reach the network, open Network Settings. The built-in TestNet entry cannot be edited, and your own network is added with the Custom Network form described on [Custom Network Connection](/wallet/custom-network/).
 
 See [ASI Wallet](/wallet/usage/) for the screens.
 
 ## Faucet and Transactions
 
-### Faucet Limits
+### The Faucet Refuses My Address
 
 Each request sends 100 ASI.
 
@@ -28,7 +28,7 @@ Your balance must be below 20,000 ASI to claim tokens.
 
 See [Faucet](/faucet/usage/) for how the page checks a request and what each status means. Do not send a second request until you have checked the first.
 
-### Failed Transfers
+### A Transfer Failed
 
 A transfer can fail for several reasons.
 
@@ -58,12 +58,11 @@ docker logs --tail 100 "$NODE"
 The first lines of the log usually name the cause. The most common messages are listed below with their fixes.
 
 - `The data dir must be a directory and have read and write permissions` means the volume belongs to `root`. Change its owner to `daemon` (uid 1) with the `chown` command from [Run an Observer](/nodes/observer/#start-the-observer).
-- `unexpected argument '--profile' found` means a `--profile` option was passed after `run`.
-- `the argument '--profile <PROFILE>' cannot be used multiple times` means one was passed before `run`. In both cases the image entrypoint already adds `--profile=docker`, so remove yours.
+- `unexpected argument '--profile' found` or `the argument '--profile <PROFILE>' cannot be used multiple times` means you passed your own `--profile`. The image entrypoint already adds `--profile=docker`, so remove yours.
 - `Failed to parse bootstrap peer address: Parse error: missing node ID` means the bootstrap URI lacks the node ID. The form is `rnode://<node-id>@<host>?protocol=40400&discovery=40404`.
 - `No such device or address` with `--validator-private-key-path` means the node asked for the key password and found no terminal. Set the `F1R3NODE_VALIDATOR_PASSWORD` environment variable.
 - `Could not decrypt PEM file` means that the password does not match the key file.
-- `malformedframing` with the same option means the file is not an encrypted PEM key. The hex file written by the ASI client is not accepted there.
+- `malformedframing` with the same option means the file is not an encrypted PEM key. The hex file written by the ASI client is not accepted there. Convert it as in [Convert the Key](/nodes/validator/#convert-the-key).
 
 Keep keys and TLS private material out of shared diagnostics.
 
@@ -85,7 +84,7 @@ Check these in order.
 
 1. The network runs the Rust node. A node started with the bootstrap of a network that does not run the Rust node lists other nodes in `/api/status` but keeps `peers` at 0.
 2. The bootstrap URI is complete and the node ID in it belongs to the bootstrap node. The ID is the `address` field of `/api/status` on that node.
-3. `--network-id` equals the `networkId` that the bootstrap node reports. The default is `testnet`. A node with another network ID gets no peers, and its connections close with `Wrong network id`.
+3. `--network-id` equals the `networkId` that the bootstrap node reports. On ASI:Chain TestNet it is `ASItestnet`, and the default `testnet` fits only a shard that you start yourself. A node with another network ID gets no peers, and its connections close with `Wrong network id`.
 4. `--shard-name` equals the `shardId` that the bootstrap node reports. The default is `root`. With another name the node gets a peer but does not become ready, and `lastFinalizedBlockNumber` stays at `-1`.
 5. `--host` is an address that the other nodes can reach. A joining node must be reachable as well as able to connect out, because the bootstrap node answers the handshake on the advertised address.
 
@@ -139,7 +138,7 @@ Do not delete the data directory of a node that peers already know. The node ide
 
 ### Wait for the Epoch
 
-After a successful bond, `validator-status` reports `BONDED` and `NOT ACTIVE`. A bond becomes active only at the next epoch boundary, so this is the normal state between the bond and the boundary. The epoch length is fixed at genesis and is 10,000 blocks by default.
+After a successful bond, `validator-status` reports `BONDED` and `NOT ACTIVE`. A bond becomes active only at the next epoch boundary, so this is the normal state between the bond and the boundary. The epoch length is fixed at genesis. On ASI:Chain TestNet it is 10 blocks, so the wait is short, while a shard with the default epoch of 10,000 blocks needs hours.
 
 The commands use the variables and the `client` function from [Run a Validator](/nodes/validator/#set-the-variables).
 
@@ -155,7 +154,7 @@ sleep 60
 curl -s "$OBSERVER_HTTP/api/status" | grep -o '"lastFinalizedBlockNumber":[0-9-]*'
 ```
 
-Divide `blocksUntilNextEpoch` by the number of blocks that finalized in the minute to get the wait in minutes. With the default epoch of 10,000 blocks the wait usually takes hours. See [Wait for Activation](/nodes/validator/#wait-for-activation).
+Divide `blocksUntilNextEpoch` by the number of blocks that finalized in the minute to get the wait in minutes. See [Wait for Activation](/nodes/validator/#wait-for-activation).
 
 ### Check the Bond Deploy
 
@@ -185,6 +184,8 @@ Open an issue in the affected [public component repository](/reference/links/). 
 ## Next Steps
 
 <CardGrid columns="2">
+  <DocCard title="ASI Wallet" href="/wallet/usage/">Accounts, balances and transfers</DocCard>
+  <DocCard title="Faucet" href="/faucet/usage/">Request tokens and read the statuses</DocCard>
   <DocCard title="Container Images" href="/reference/container-images/">Published tags and digests</DocCard>
   <DocCard title="Run an Observer" href="/nodes/observer/">Start a read-only node</DocCard>
   <DocCard title="Frequently Asked Questions" href="/help/faq/">Answers to common questions about accounts, tokens and nodes</DocCard>
