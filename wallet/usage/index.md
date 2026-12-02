@@ -1,6 +1,6 @@
 # ASI Wallet
 
-ASI Wallet is a browser wallet for ASI:Chain. It has no backend of its own: it keeps your keys in the browser, signs transactions locally and talks directly to the network nodes and the [indexer](/reference/glossary/#indexer), the service that stores the transaction history. A Rholang editor for deploying contracts is built in.
+ASI Wallet is a browser wallet for ASI:Chain. It has no backend of its own: it keeps your keys in the browser, signs transactions locally and talks directly to the network nodes and the [indexer](/reference/glossary/#indexer), the service that stores the transaction history. A [Rholang](/reference/glossary/#rholang) editor for deploying contracts is built in.
 
 The TestNet wallet is at [wallet.testnet.asichain.io](https://wallet.testnet.asichain.io). It connects to ASI:Chain TestNet out of the box, so there is nothing to configure. Connecting the wallet to your own node is described in [Custom Network Connection](/wallet/custom-network/).
 

@@ -42,6 +42,14 @@ The bridge moves ASI between ASI:Chain TestNet and two Ethereum test networks, B
 
 A bridge vault is the contract that holds the funds locked by the bridge. Each network has one. A lock puts the amount into the vault of the source network, and a payout takes it from the vault of the destination network. The bridge itself holds these funds. The vault is not the same thing as the vault address of an account. See [How a Transfer Works](/bridge/#how-a-transfer-works).
 
+## CBC Casper
+
+CBC Casper is the consensus protocol of the node. Validators use it to create blocks, check each other's blocks and agree which blocks are final. See [Architecture](/architecture/).
+
+## DAG
+
+The DAG is the directed acyclic graph of blocks. A block can have several parents, so more than one block can exist at the same height. See [Explorer](/explorer/usage/).
+
 ## Deploy
 
 A deploy is a signed program that you send to the chain. It runs in a block and may change the state.
@@ -160,6 +168,14 @@ The public key is the half of the key pair that identifies the validator.
 ## Quarantine
 
 The quarantine is a number of blocks during which a withdrawn stake is held before the validator can take it back.
+
+## Rholang
+
+Rholang is the language of smart contracts on ASI:Chain. A deploy carries Rholang code, and the node runs it with its Rholang interpreter. See [Wallet](/wallet/usage/).
+
+## RSpace++
+
+RSpace++ is the tuple space storage of the node. It keeps the state that Rholang contracts read and write, and it is written in Rust. See [Architecture](/architecture/).
 
 ## Running State
 

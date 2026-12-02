@@ -32,7 +32,7 @@ The **Blocks** page is the start page. The four cards at its top show the newest
 
 Under the cards, the **Finalized Blocks** table lists the newest blocks with their height, abbreviated hash, abbreviated validator key, age and status. The search field above the table filters it by height or hash. The **Finalized only** checkbox, which is on by default, hides blocks that are not finalized yet. Without it, the **Status** column also shows **Unfinalized** blocks, and the legend under the checkbox explains the two states. **Clear filter** resets the table, and **← Previous** and **Next →** below it move through the pages.
 
-The blocks form a DAG (a directed acyclic graph, where a block can have several parents), so one height can hold several blocks. The table then shows the height once, with a note such as `3 blocks`, and one row for each block.
+The blocks form a [DAG](/reference/glossary/#dag) (a directed acyclic graph, where a block can have several parents), so one height can hold several blocks. The table then shows the height once, with a note such as `3 blocks`, and one row for each block.
 
 ![The Blocks page with the summary cards, Live Activity and the Finalized Blocks table.](/images/explorer/blocks-page.webp){width=976 height=1089}
 
@@ -74,7 +74,7 @@ Click a row to open the transaction details. The header of that page has a butto
 The details page has four tabs: **Overview**, **Code**, **Transfers** and **Block Info**.
 
 - **Overview** shows the deployer, type and timestamp. Under **Execution Details** it lists the **Transaction Fee** in ASI, which is the phlo cost times the phlo price, followed by the phlo cost, phlo price, phlo limit and the block after which the deploy is valid. **Blockchain Information** gives the height and hash of the block that contains the transaction, and a transfer deploy also gets a **Transfer Summary**.
-- **Code** shows the deployed Rholang source.
+- **Code** shows the deployed [Rholang](/reference/glossary/#rholang) source.
 - **Transfers** lists the transfers made by that deployment. When the deployment started or completed native transfer calls, the tab also has a **Native Transfer Calls** block with the columns **Call**, **From**, **To**, **Requested Amount**, **Status** and **Completion**.
 
   A call is **Pending**, **Completed**, **Rejected** or **Coalesced**.

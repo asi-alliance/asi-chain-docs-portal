@@ -1,6 +1,6 @@
 # Token Amounts
 
-ASI has 18 decimal places, so 1 ASI is 1,000,000,000,000,000,000 atomic units. The wallet takes amounts in ASI, while the [Wallet CLI](/cli/usage/) takes atomic units. This page shows how to convert ASI to atomic units and how to keep amounts exact in code.
+ASI has 18 decimal places, so 1 ASI is 1,000,000,000,000,000,000 atomic units. The wallet takes amounts in ASI, while the [Wallet CLI](/cli/usage/) takes atomic units. This page shows how to convert ASI to atomic units and how to keep amounts exact in code. The CLI prints atomic units as `dust`.
 
 ## Fees
 

@@ -1,6 +1,6 @@
 # Node Image
 
-The image contains the maintained Rust implementation of CBC Casper, Rholang and RSpace++. Run it in your own [private shard](/nodes/private-shard/) or join ASI:Chain TestNet as a [validator](/nodes/validator/) or an [observer](/nodes/observer/).
+The image contains the maintained Rust implementation of [CBC Casper](/reference/glossary/#cbc-casper), [Rholang](/reference/glossary/#rholang) and [RSpace++](/reference/glossary/#rspace). Run it in your own [private shard](/nodes/private-shard/) or join ASI:Chain TestNet as a [validator](/nodes/validator/) or an [observer](/nodes/observer/).
 
 ## Select the Image
 
