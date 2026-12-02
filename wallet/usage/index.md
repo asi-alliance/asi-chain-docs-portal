@@ -95,7 +95,7 @@ Click **Send**.
 ![The Send ASI page with the account selector, the balance and the Recipient Address field.](/images/wallet/send-page.light.webp){.light-only width=648 height=631}
 ![The Send ASI page with the account selector, the balance and the Recipient Address field.](/images/wallet/send-page.dark.webp){.dark-only width=648 height=631}
 
-Before anything is sent, the wallet shows **Confirm Transaction** with the sending account and address, the recipient, the amount, the commission amount and the total cost. A transfer cannot be reversed.
+Before anything is sent, the wallet shows **Confirm Transaction** with the sending account and address, the recipient, the amount, the commission and the total cost. The commission is shown as a range, from a minimum of about 0.00000000000017 ASI up to a maximum of 0.05 ASI, and the total cost counts the maximum. A transfer cannot be reversed.
 
 After **Confirm & Send** the wallet signs the transfer without asking for the password again, as long as 15 minutes have not passed since you unlocked it. Once 15 minutes have passed, the wallet asks for the password before it signs. After signing, the wallet shows **Transaction pending** with the deploy ID until the transfer is finalized, and **Transaction completed** once it is. **Transaction not completed** gives the reason when the transfer fails. **Confirmation unavailable** means that the wallet cannot read the status, and the transfer may complete anyway, so check **Transactions** later.
 
@@ -131,10 +131,10 @@ Each row shows:
 - the amount
 - a **Details** value
 
-![The Transactions page with the account selector, the Type filter set to Deploy and one Deploy row.](/images/wallet/history.light.webp){.light-only width=1026 height=300}
-![The Transactions page with the account selector, the Type filter set to Deploy and one Deploy row.](/images/wallet/history.dark.webp){.dark-only width=1026 height=300}
+![The Transactions page with the account selector, and rows of the types Send, Deploy and Receive.](/images/wallet/history.light.webp){.light-only width=1024 height=398}
+![The Transactions page with the account selector, and rows of the types Send, Deploy and Receive.](/images/wallet/history.dark.webp){.dark-only width=1024 height=398}
 
-The column headers open filters: a time range (the last hour up to the last 180 days, or custom dates), the type, the status, the sender, the recipient and an amount range. **Clear Filter** removes them all.
+The column headers open filters: a time range (the last hour up to the last 180 days, or custom dates), the type, the status, the sender, the recipient and an amount range. **Clear Filter** removes them all. The **Export** button below the table is disabled.
 
 ## Deploy
 
