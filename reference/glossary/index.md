@@ -181,6 +181,6 @@ UPnP is the router feature that opens ports by itself, and `--no-upnp` turns it 
 
 A validator is a node that creates blocks and takes part in consensus. It needs a signing key and a bond. See [Run a Validator](/nodes/validator/).
 
-## ASI Address
+## Vault Address
 
-The ASI address is the address that you give the faucet or a sender. The node calls the account that holds a balance a vault, and the address is also called the vault address. A vault holds the token balance of a key. The address is derived from the public key, begins with `1111` and is the address that you fund.
+The vault address is your ASI address, the one that you give the faucet or a sender. The node calls the account that holds a balance a vault, and a vault holds the token balance of a key. The address is derived from the public key, begins with `1111` and is the address that you fund.
