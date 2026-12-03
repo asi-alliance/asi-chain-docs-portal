@@ -3,7 +3,7 @@
 export default {
   kind: 'sequence',
   title: 'Deploy submission',
-  desc: 'The SDK saves the reservation in local storage and posts the signed deploy to the validator node. The node checks the signature, the price and the term. If it accepts the deploy it returns the deploy ID, and the wallet uses the signature as the deploy ID. If it refuses the deploy with a 4xx answer, the SDK releases the reservation. If the outcome is unknown, for example after a network error, the reservation stays.',
+  desc: 'The SDK saves the reservation in local storage and posts the signed deploy to the validator node. The node checks the signature, the price and the term. If it accepts the deploy it returns the deploy ID, and the wallet uses the signature as the deploy ID. If it refuses the deploy with a 4xx or 503 answer, the SDK releases the reservation. If the outcome is unknown, for example after a network error, the reservation stays.',
   participants: [
     { id: 'sdk', label: 'SDK Client', kind: 'chain' },
     { id: 'st', label: 'Local storage (IndexedDB)', kind: 'store' },
@@ -17,8 +17,8 @@ export default {
       { from: 'vn', to: 'sdk', label: 'Deploy ID', reply: true },
       { note: 'The wallet uses the signature as the deploy ID', over: ['sdk', 'st'] },
     ], else: [
-      { label: 'The node refuses with a 4xx answer', steps: [
-        { from: 'vn', to: 'sdk', label: '4xx answer', reply: true },
+      { label: 'The node refuses the deploy', steps: [
+        { from: 'vn', to: 'sdk', label: '4xx or 503 answer', reply: true },
         { from: 'sdk', to: 'st', label: 'Release the reservation' },
       ] },
       { label: 'The outcome is unknown, for example a network error', steps: [

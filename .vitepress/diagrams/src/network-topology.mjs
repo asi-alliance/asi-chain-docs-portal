@@ -2,7 +2,7 @@
 export default {
   kind: 'flow',
   title: 'Network topology',
-  desc: 'Wallet, SDK, CLI and the faucet call the validator over HTTP 40403 and gRPC 40401. The bootstrap peer, validator and observer connect to each other over TCP 40400 and 40404. The indexer reads the validator and writes to PostgreSQL. Hasura reads PostgreSQL and serves GraphQL to the explorer, wallet, SDK and CLI.',
+  desc: 'Wallet, SDK, Wallet CLI and the faucet call a validator over HTTP 40403 and gRPC 40401 by default. The bootstrap peer, validator and read-only node connect to each other over TCP 40400 and 40404. The indexer calls the validator and writes to PostgreSQL. Hasura reads PostgreSQL and serves GraphQL to the explorer, wallet, SDK and Wallet CLI.',
   legend: true,
   opts: { colGaps: [92, 62, 62], rowGaps: [60, 70], labelWrap: 12 },
   groups: [
@@ -12,11 +12,11 @@ export default {
   ],
   nodes: [
     { id: 'faucet', label: 'Faucet', col: 0, row: 0 },
-    { id: 'apps', label: 'Wallet, SDK, CLI', col: 0, row: 1, wrap: 8 },
+    { id: 'apps', label: 'Wallet, SDK, Wallet CLI', col: 0, row: 1, wrap: 8 },
     { id: 'explorer', label: 'Explorer', col: 0, row: 2 },
-    { id: 'validator', label: 'Validator', sub: 'entry point', kind: 'chain', col: 1, row: 0, w: 136 },
+    { id: 'validator', label: 'Validator', kind: 'chain', col: 1, row: 0, w: 136 },
     { id: 'bootstrap', label: 'Bootstrap peer', kind: 'chain', col: 2, row: 0, wrap: 10 },
-    { id: 'observer', label: 'Observer', kind: 'chain', col: 3, row: 0 },
+    { id: 'observer', label: 'Read-only node', sub: '(observer)', kind: 'chain', col: 3, row: 0, wrap: 10 },
     { id: 'hasura', label: 'Hasura GraphQL', col: 1, row: 2, wrap: 8 },
     { id: 'db', label: 'PostgreSQL', kind: 'store', col: 2, row: 2 },
     { id: 'indexer', label: 'Indexer', col: 3, row: 2 },

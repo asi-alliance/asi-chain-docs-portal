@@ -7,7 +7,7 @@ export default {
   opts: { colGaps: [92, 92, 62], rowGaps: [44, 44], wrap: 12, labelWrap: 12 },
   nodes: [
     { id: 'wallet', label: 'Web wallet / SDK', col: 0, row: 0 },
-    { id: 'cli', label: 'Wallet CLI / ASI client', col: 0, row: 1 },
+    { id: 'cli', label: 'Wallet CLI', col: 0, row: 1 },
     { id: 'faucetWeb', label: 'Faucet frontend', col: 0, row: 2 },
     { id: 'faucet', label: 'Faucet API', col: 1, row: 2 },
     { id: 'node', label: 'Node', kind: 'chain', col: 1, row: 1 },
