@@ -223,8 +223,8 @@ The **Delete Wallet** icon in the header removes the wallet and all its accounts
 
 TestNet is built into the wallet, so it does not appear on this page and cannot be edited. **Network Settings** is for networks of your own, for example a local node. The form is **Custom Network Configuration**.
 
-![The Network Settings page with the Custom Network Configuration form.](/images/wallet/settings-network.light.webp){.light-only width=648 height=1179}
-![The Network Settings page with the Custom Network Configuration form.](/images/wallet/settings-network.dark.webp){.dark-only width=648 height=1179}
+![The Network Settings page with the Custom Network Configuration form.](/images/wallet/settings-network.light.webp){.light-only width=648 height=1203}
+![The Network Settings page with the Custom Network Configuration form.](/images/wallet/settings-network.dark.webp){.dark-only width=648 height=1203}
 
 [Custom Network Connection](/wallet/custom-network/) describes the form field by field, with examples for a local node.
 

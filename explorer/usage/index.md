@@ -16,7 +16,7 @@ The menu under the header has five sections: **Blocks**, **Transactions**, **Pen
 
 The search box in the header looks up blocks, heights, transactions and wallet addresses. Type a block number or hash, a deploy ID or transaction ID, or an address. The matches appear under the box in groups (**Height**, **Blocks** and **Transactions**), and each one shows its age. Move through them with the arrow keys, open one with Enter and close the list with Esc. **See all results** opens the full list.
 
-![The search box with the query 2958 and the matching height, block and transaction under it.](/images/explorer/search-results.webp){width=976 height=400}
+![The search box with the query 59685 and the matching height, block and transaction under it.](/images/explorer/search-results.webp){width=976 height=407}
 
 ### Wallet Address
 
@@ -67,7 +67,7 @@ The **Transactions** page lists deployments and token transfers on three tabs, *
 
 Click a row to open the transaction details. The header of that page has a button that downloads the transaction as JSON.
 
-![The Transactions page with the All Deploys, Contract Deploys and Transfers tabs and a list of deploys.](/images/explorer/transactions-page.webp){width=976 height=740}
+![The Transactions page with the All Deploys, Contract Deploys and Transfers tabs and a list of deploys.](/images/explorer/transactions-page.webp){width=976 height=820}
 
 ## Transaction Details
 
