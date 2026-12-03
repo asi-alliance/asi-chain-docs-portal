@@ -9,7 +9,7 @@ This page follows a token transfer in the ASI Wallet through four phases, from t
 A token transfer goes through four phases:
 
 1. Check and reserve: validate the input and set the amount aside
-2. Signing: build the Rholang term and sign the deploy
+2. Signing: build the [Rholang](/reference/glossary/#rholang) term and sign the deploy
 3. Submission: send the signed deploy to the validator
 4. Confirmation: poll the node until the deploy is finalized
 

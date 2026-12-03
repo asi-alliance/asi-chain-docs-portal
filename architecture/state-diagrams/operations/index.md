@@ -11,7 +11,7 @@ A node in the Running state has one of two roles, and both use the same engine.
 | Role | `/api/status` | Behavior |
 |------|---------------|----------|
 | Validator | `isValidator: true` | Proposes blocks while it is bonded and in the active set, validates blocks from peers, serves the API |
-| Read-only | `isValidator: false`, `isReadOnly: true` | Receives and validates blocks, keeps the DAG and serves queries. Does not propose |
+| Read-only | `isValidator: false`, `isReadOnly: true` | Receives and validates blocks, keeps the [DAG](/reference/glossary/#dag) and serves queries. Does not propose |
 
 `isValidator` reports only that the node has a validator key configured, not that it is bonded. A validator that is not yet bonded behaves like a read-only node. It skips proposing and picks up its bond without a restart once the bond takes effect at an epoch boundary.
 
@@ -28,6 +28,8 @@ The proposer checks every `casper.heartbeat.check-interval` (3 seconds by defaul
 - The shard is stalled: the last finalized block is older than `max-lfb-age` (3 seconds by default).
 
 While the shard is stalled, every bonded validator proposes at most one empty recovery block per `stale-recovery-min-interval` until finalization resumes. That interval defaults to 1.5 times the check interval.
+
+The diagram has two gates. The synchrony constraint holds a validator back until it has seen blocks from validators holding at least the `synchrony-constraint-threshold` share of the other validators' stake since its own last block. The height constraint holds it back while its latest block is more than `height-constraint-threshold` blocks above the last finalized block.
 
 A validator waits at least `self-propose-cooldown` (3 seconds by default) between its own proposals.
 
@@ -46,7 +48,7 @@ Voting is not a separate step. A validator endorses blocks by listing them in th
 Two background loops keep the peer list current.
 
 - The clear-connections loop checks peers every `cleanup-interval` (10 seconds) and drops a peer after `heartbeat-failure-threshold` (3) failed checks in a row. A single success resets the count.
-- The node discovery loop looks up new peers through Kademlia, so a dropped peer can return when it answers again.
+- The node discovery loop looks up new peers through [Kademlia](/reference/glossary/#kademlia), so a dropped peer can return when it answers again.
 
 In the `/api/status` answer, `peers` is the peer count and `lastFinalizedBlockNumber` is the last finalized block.
 

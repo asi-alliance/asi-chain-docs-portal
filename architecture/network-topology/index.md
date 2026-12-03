@@ -6,12 +6,12 @@ Learn which role each node and service plays, which ports a node listens on by d
 
 | Role | Responsibility |
 |---|---|
-| Bootstrap peer | First contact for a joining node. Whether it takes part in the genesis ceremony depends on its configuration |
+| [Bootstrap](/reference/glossary/#bootstrap-uri) peer | First contact for a joining node. Whether it takes part in the genesis ceremony depends on its configuration |
 | Validator | Proposes blocks according to its bonded stake and shard admission |
 | Read-only node ([observer](/reference/glossary/#observer)) | Follows chain state and serves queries without proposing blocks |
-| Indexer | Reads node APIs and stores derived chain data in PostgreSQL |
-| Hasura | Exposes approved database data through GraphQL |
-| Applications | Wallet, SDK, Wallet CLI and faucet send requests to a node API. The wallet and SDK read history through GraphQL |
+| [Indexer](/reference/glossary/#indexer) | Reads node APIs and stores derived chain data in PostgreSQL |
+| [Hasura](/reference/glossary/#hasura) | Exposes approved database data through [GraphQL](/reference/glossary/#graphql) |
+| Applications | Wallet, SDK, Wallet CLI and [faucet](/reference/glossary/#faucet) send requests to a node API. The wallet and SDK read history through GraphQL |
 
 The Wallet CLI uses GraphQL only for `history` and `export`.
 
@@ -29,7 +29,7 @@ Applications and the indexer can talk to any node that exposes the API ports, in
 | 40401 | TCP, gRPC | External API, Deploy service | Public behind a network ACL |
 | 40402 | TCP, gRPC | Internal API: Repl, Deploy, Propose, Lsp | Private |
 | 40403 | TCP, HTTP | Public HTTP API: `/api/*` including deploy submission, `/status`, `/metrics` | Public behind a gateway or ACL |
-| 40404 | TCP, gRPC | Peer discovery (Kademlia) | Open to peers |
+| 40404 | TCP, gRPC | Peer discovery ([Kademlia](/reference/glossary/#kademlia)) | Open to peers |
 | 40405 | TCP, HTTP | Admin HTTP API, for example `/api/propose` | Private |
 
 These are the Rust node defaults. Container ports and host mappings differ between setups, and [Node Image](/nodes/image/#default-container-ports) lists the container side.

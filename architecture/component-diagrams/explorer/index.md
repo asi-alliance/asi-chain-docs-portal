@@ -1,6 +1,6 @@
 # Explorer Components
 
-The explorer at [github.com/asi-alliance/asi-chain-explorer](https://github.com/asi-alliance/asi-chain-explorer/tree/dev) is a React frontend. It reads chain data from Hasura over GraphQL, so most of this page describes the indexer tables behind Hasura.
+The explorer at [github.com/asi-alliance/asi-chain-explorer](https://github.com/asi-alliance/asi-chain-explorer/tree/dev) is a React frontend. It reads chain data from [Hasura](/reference/glossary/#hasura) over [GraphQL](/reference/glossary/#graphql), so most of this page describes the [indexer](/reference/glossary/#indexer) tables behind Hasura.
 
 ← [Back to Component Diagrams](/architecture/component-diagrams/)
 
@@ -16,17 +16,11 @@ The Python indexer extracts chain data and writes it to the database. Hasura add
 
 The indexer writes the tables below to PostgreSQL, as defined by migrations 000 to 008 in [github.com/asi-alliance/asi-chain-indexer](https://github.com/asi-alliance/asi-chain-indexer/tree/dev/migrations). The figure shows how the tables relate, and the two tables below list their keys, relations and main columns.
 
-Hasura serves every table except these five. Query the others through GraphQL. The init script also publishes seven views, including `native_transfer_lifecycle`, and three functions.
+Hasura serves every table except `native_transfer_calls`, `native_transfer_results`, `native_transfer_result_aliases`, `network_metrics_buckets` and `block_heights`. Query the others through GraphQL. The public `block_heights_view` serves the data of `block_heights`. The init script also publishes seven views, including `native_transfer_lifecycle`, and three functions.
 
-- `native_transfer_calls`
-- `native_transfer_results`
-- `native_transfer_result_aliases`
-- `network_metrics_buckets`
-- `block_heights`, whose data the public `block_heights_view` serves
+The figure and the tables leave out the link table `native_transfer_result_aliases`, whose rows pair a `native_transfer_results` id with a `native_transfer_calls` id.
 
-The figure and the tables leave out `block_heights` and the link table `native_transfer_result_aliases`, whose rows pair a `native_transfer_results` id with a `native_transfer_calls` id.
-
-<Diagram name="explorer-tables" caption="The indexer tables as a star around blocks. Lines are foreign key relations, and six tables have none." />
+<Diagram name="explorer-tables" caption="The indexer tables as a star around blocks. Lines are foreign key relations, and seven tables have none." />
 
 ### Keys and Relations
 
@@ -47,14 +41,15 @@ The figure and the tables leave out `block_heights` and the link table `native_t
 | `network_stats`<br>Key `id` bigint | none |
 | `indexer_state`<br>Key `key` varchar | none |
 | `network_metrics_buckets`<br>Key `bucket_start` timestamptz | none |
+| `block_heights`<br>Key `height` bigint | none |
 
 ### Main Columns
 
 | Table | Main Columns |
 |---|---|
-| `blocks` | `block_number` bigint<br>`proposer` varchar<br>`finalization_status` varchar<br>`deployment_count` int<br>`token_decimals` int |
+| `blocks` | `block_number` bigint<br>`proposer` varchar<br>`finalization_status` varchar<br>`deployment_count` int<br>`block_size` bigint<br>`token_decimals` int |
 | `block_parents` | `parent_index` int |
-| `deployments` | `block_hash` varchar<br>`deployer_address` varchar<br>`phlo_cost` bigint<br>`errored` boolean<br>`status` varchar |
+| `deployments` | `block_hash` varchar<br>`deployer_address` varchar<br>`phlo_cost` bigint<br>`errored` boolean<br>`status` varchar<br>`deployment_action` varchar |
 | `transfers` | `deploy_id` varchar<br>`block_hash` varchar<br>`from_address` varchar<br>`to_address` varchar<br>`amount_dust` numeric<br>`event_index` int<br>`native_result_id` varchar |
 | `native_transfer_calls` | `block_hash` varchar<br>`deploy_id` varchar<br>`event_index` int<br>`requested_amount` text |
 | `native_transfer_results` | `call_id` varchar<br>`block_hash` varchar<br>`deploy_id` varchar<br>`phase` varchar<br>`success` boolean |
@@ -67,10 +62,11 @@ The figure and the tables leave out `block_heights` and the link table `native_t
 | `network_stats` | `block_number` bigint<br>`active_validators` int<br>`consensus_status` varchar |
 | `indexer_state` | `value` text |
 | `network_metrics_buckets` | `deployments_count` bigint<br>`transfers_count` bigint |
+| `block_heights` | `block_count` int<br>`latest_block_hash` varchar<br>`latest_timestamp` bigint<br>`finalized_count` int |
 
 The schema also follows these rules.
 
-Amounts in [atomic units](/reference/glossary/#atomic-units), which this schema calls dust, are `NUMERIC(78,0)` and limited to the unsigned 256-bit range. These columns are:
+Amounts in [atomic units](/reference/glossary/#atomic-units), which this schema calls [dust](/reference/glossary/#dust), are `NUMERIC(78,0)` and limited to the unsigned 256-bit range. These columns are:
 
 - `amount_dust`
 - `stake`
@@ -81,14 +77,7 @@ Amounts in [atomic units](/reference/glossary/#atomic-units), which this schema 
 
 The matching `*_asi` columns are `NUMERIC(155,77)`, and the generated totals in `balance_states` are one digit wider.
 
-These tables carry a `token_decimals` column:
-
-- `blocks`
-- `transfers`
-- `validators`
-- `validator_bonds`
-- `balance_states`
-- `native_transfer_calls`
+These tables carry a `token_decimals` column: `blocks`, `transfers`, `validators`, `validator_bonds`, `balance_states` and `native_transfer_calls`.
 
 A `validators` row is linked to `validator_bonds` only by the public key value.
 

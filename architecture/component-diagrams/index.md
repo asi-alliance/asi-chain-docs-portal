@@ -6,11 +6,11 @@ The table lists the main components of ASI:Chain with the technology and the job
 
 | Component | Technology | Responsibility |
 |---|---|---|
-| Wallet | React, Redux and Wallet SDK | Signs and submits deploys to the node HTTP API and reads history through GraphQL |
-| Explorer | React frontend | Reads chain data from Hasura over GraphQL |
-| Indexer | Python | Reads the node over gRPC and HTTP and writes PostgreSQL |
+| Wallet | React, Redux and Wallet SDK | Signs and submits deploys to the node HTTP API and reads history through [GraphQL](/reference/glossary/#graphql) |
+| Explorer | React frontend | Reads chain data from [Hasura](/reference/glossary/#hasura) over GraphQL |
+| [Indexer](/reference/glossary/#indexer) | Python | Reads the node over gRPC and HTTP and writes PostgreSQL |
 | Hasura | GraphQL service | Exposes approved database data |
-| Node | Rust | CBC Casper, Rholang execution, RSpace++ and node APIs |
+| Node | Rust | CBC Casper, [Rholang](/reference/glossary/#rholang) execution, RSpace++ and node APIs |
 
 ## Next Steps
 

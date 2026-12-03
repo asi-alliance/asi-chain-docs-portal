@@ -1,6 +1,6 @@
 # Wallet Components
 
-The ASI Wallet is a browser-based React application for managing accounts and sending transactions. Account calls to the network go through the [Wallet SDK](/wallet-sdk/overview/), which signs deploys, keeps wallets in the browser and calls the node and the indexer.
+The ASI Wallet is a browser-based React application for managing accounts and sending transactions. Account calls to the network go through the [Wallet SDK](/wallet-sdk/overview/), which signs deploys, keeps wallets in the browser and calls the node and the [indexer](/reference/glossary/#indexer).
 
 ← [Back to Component Diagrams](/architecture/component-diagrams/)
 
@@ -29,7 +29,7 @@ React components do not call the SDK client directly. A page dispatches a Redux 
 | Bridge | Lock ASI on ASI:Chain to move it to another network |
 | Receive | Show the address of the selected account |
 | Transactions | Transaction history of the account |
-| Deploy | Deploy Rholang code to the selected network |
+| Deploy | Deploy [Rholang](/reference/glossary/#rholang) code to the selected network |
 | Network Settings | Network and application settings |
 
 ## State
@@ -61,7 +61,7 @@ The SDK reads three addresses and a node profile for every network from its conf
 |---------|---------|
 | `ValidatorURL` | Node that accepts signed deploys |
 | `ReadOnlyURL` | Node that answers balance queries and deploy status. There is no fallback to `ValidatorURL` |
-| `IndexerURL` | GraphQL endpoint with transaction history |
+| `IndexerURL` | [GraphQL](/reference/glossary/#graphql) endpoint with transaction history |
 | `nodeApiProfile` | Node profile, `rust` for the Rust node. It selects the Rholang terms, the request body of balance queries and how the SDK reads deploy finalization |
 
 The wallet comes with TestNet preconfigured. Its addresses are listed on [Network Endpoints](/reference/endpoints/).

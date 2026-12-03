@@ -3,12 +3,12 @@
 export default {
   kind: 'flow',
   title: 'Indexer tables',
-  desc: 'The blocks table is the centre of the indexer database. The tables block_parents, block_validators, validator_bonds, balance_states, deployments, transfers, native_transfer_calls and native_transfer_results all refer to blocks by block_hash. Deployments are also referred to by transfers, native_transfer_calls and native_transfer_results by deploy_id, native_transfer_results refer to native_transfer_calls by call_id, and transfers refer to native_transfer_results by native_result_id. Six tables have no foreign keys: validators, pending_deploys, epoch_transitions, network_stats, indexer_state and network_metrics_buckets.',
+  desc: 'The blocks table is the centre of the indexer database. The tables block_parents, block_validators, validator_bonds, balance_states, deployments, transfers, native_transfer_calls and native_transfer_results all refer to blocks by block_hash. Deployments are also referred to by transfers, native_transfer_calls and native_transfer_results by deploy_id, native_transfer_results refer to native_transfer_calls by call_id, and transfers refer to native_transfer_results by native_result_id. Seven tables have no foreign keys: validators, pending_deploys, epoch_transitions, network_stats, indexer_state, network_metrics_buckets and block_heights.',
   legend: true,
   legendLabels: { chain: 'Central table', service: 'Table' },
   opts: { colGaps: [30, 56], colGap: 44, rowGaps: [40, 40, 40, 70, 24], wrap: 30, labelWrap: 20 },
   groups: [
-    { id: 'nofk', label: 'Tables without foreign keys', nodes: ['validators', 'pending', 'epochs', 'stats', 'state', 'buckets'] },
+    { id: 'nofk', label: 'Tables without foreign keys', nodes: ['validators', 'pending', 'epochs', 'stats', 'state', 'buckets', 'heights'] },
   ],
   nodes: [
     { id: 'parents', label: 'block_parents', sub: ['PK block_hash,', 'parent_hash'], col: 0, row: 0 },
@@ -26,6 +26,7 @@ export default {
     { id: 'stats', label: 'network_stats', sub: 'PK id', col: 0, row: 6 },
     { id: 'state', label: 'indexer_state', sub: 'PK key', col: 1, row: 6 },
     { id: 'buckets', label: 'network_metrics_buckets', sub: 'PK bucket_start', col: 2, row: 6 },
+    { id: 'heights', label: 'block_heights', sub: 'PK height', col: 0, row: 7 },
   ],
   edges: [
     { from: 'blocks', to: 'parents', dir: 'none', via: [[0.5, 1.5], [0.5, 0]] },
@@ -44,13 +45,13 @@ export default {
   ],
   // Phone layout: one column. Blocks on top with its eight relations on the left trunk, the arcs between the transfer tables on the right.
   narrow: {
-    opts: { colGap: 56, rowGaps: [30, 30, 30, 30, 30, 30, 30, 30, 50, 30, 18, 18, 18, 18, 18], wrap: 30 },
+    opts: { colGap: 56, rowGaps: [30, 30, 30, 30, 30, 30, 30, 30, 50, 30, 18, 18, 18, 18, 18, 18], wrap: 30 },
     nodes: {
       blocks: { col: 0, row: 0 },
       parents: { col: 0, row: 1 }, bv: { col: 0, row: 2 }, bonds: { col: 0, row: 3 }, balances: { col: 0, row: 4 },
       transfers: { col: 0, row: 5 }, deployments: { col: 0, row: 6 }, calls: { col: 0, row: 7 }, results: { col: 0, row: 8 },
       validators: { col: 0, row: 10 }, pending: { col: 0, row: 11 }, epochs: { col: 0, row: 12 },
-      stats: { col: 0, row: 13 }, state: { col: 0, row: 14 }, buckets: { col: 0, row: 15 },
+      stats: { col: 0, row: 13 }, state: { col: 0, row: 14 }, buckets: { col: 0, row: 15 }, heights: { col: 0, row: 16 },
     },
     edges: {
       'blocks>parents': { via: [[-0.5, 0], [-0.5, 1]] },

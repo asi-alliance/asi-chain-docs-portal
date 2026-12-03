@@ -15,7 +15,7 @@ The maintained Rust source at [github.com/asi-alliance/asi-chain-rust-node](http
 The HTTP API listens on port 40403.
 
 - Most routes are under `/api`.
-- `/status`, `/version`, `/metrics` and the `/ws/events` WebSocket sit at the root.
+- `/status`, `/version` and `/metrics` (Prometheus metrics) sit at the root, as does the `/ws/events` WebSocket event stream.
 - Swagger UI is at `/swagger-ui`.
 
 These routes take `?view=full|summary`:
@@ -27,17 +27,16 @@ Single-item routes default to `full`, list routes to `summary`.
 
 | Endpoints | Purpose |
 |---|---|
-| `GET /api/status`, `GET /api/ready` | Node identity, sync state, `isReady`; readiness probe that returns 200 once the node is Running and 503 before that |
-| `GET`, `POST /api/prepare-deploy` | Data needed to build a deploy |
+| `GET /api/status`<br>`GET /api/ready` | Node identity, sync state, `isReady`; readiness probe that returns 200 once the node is Running and 503 before that |
+| `GET /api/prepare-deploy`<br>`POST /api/prepare-deploy` | Data needed to build a deploy |
 | `POST /api/deploy` | Submit a signed deploy |
-| `POST /api/explore-deploy`, `/api/explore-deploy-by-block-hash`, `/api/data-at-name-by-block-hash` | Read-only Rholang execution and data reads |
-| `GET /api/last-finalized-block`, `/api/block/{hash}`, `/api/blocks`, `/api/blocks/{start}/{end}`, `/api/blocks/{depth}` | Blocks |
-| `GET /api/deploy/{deploy_id}`, `/api/is-finalized/{hash}`, `/api/deploy-finalization-status/{sig}`, `/api/pending-deploys` | Deploy status and finalization |
-| `GET /api/balance/{address}`, `/api/registry/{uri}` | Balance and registry lookups |
-| `GET /api/validators`, `/api/validator/{pubkey}`, `/api/bond-status/{pubkey}`, `/api/epoch`, `/api/epoch/rewards` | Validators, bonds and epochs |
+| `POST /api/explore-deploy`<br>`POST /api/explore-deploy-by-block-hash`<br>`POST /api/data-at-name-by-block-hash` | Read-only [Rholang](/reference/glossary/#rholang) execution and data reads |
+| `GET /api/last-finalized-block`<br>`GET /api/block/{hash}`<br>`GET /api/blocks`<br>`GET /api/blocks/{start}/{end}`<br>`GET /api/blocks/{depth}` | Blocks |
+| `GET /api/deploy/{deploy_id}`<br>`GET /api/is-finalized/{hash}`<br>`GET /api/deploy-finalization-status/{sig}`<br>`GET /api/pending-deploys` | Deploy status and finalization |
+| `GET /api/balance/{address}`<br>`GET /api/registry/{uri}` | Balance and registry lookups |
+| `GET /api/validators`<br>`GET /api/validator/{pubkey}`<br>`GET /api/bond-status/{pubkey}`<br>`GET /api/epoch`<br>`GET /api/epoch/rewards` | Validators, bonds and epochs |
 | `POST /api/estimate-cost` | Cost estimate for a deploy |
-| `GET /status`, `/version`, `/metrics`, `/ws/events` | Status, version, Prometheus metrics and an event stream |
-| `/api/v1/*` | Versioned variants of status, deploy, explore-deploy and block routes |
+| `/api/v1/*` | Versioned variants of the status, deploy, explore-deploy and block routes |
 
 The node also listens on other ports:
 

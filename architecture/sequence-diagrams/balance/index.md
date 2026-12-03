@@ -1,6 +1,6 @@
 # Balance Query Flow
 
-The wallet reads a balance with a free read-only query to the node and then subtracts funds held by pending transfers. This page shows the messages, the Rholang term of the query and how often the balance refreshes.
+The wallet reads a balance with a free read-only query to the node and then subtracts funds held by pending transfers. This page shows the messages, the [Rholang](/reference/glossary/#rholang) term of the query and how often the balance refreshes.
 
 ← [Back to Sequence Diagrams](/architecture/sequence-diagrams/)
 

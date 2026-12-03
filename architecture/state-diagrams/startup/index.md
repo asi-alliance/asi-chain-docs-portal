@@ -9,7 +9,7 @@ The Rust node runs a fixed sequence of startup steps and then reaches the Runnin
 <Diagram name="node-startup" caption="The steps from process start to the Running state, with the branch for a standalone node and the shutdown on an engine init error." />
 
 1. The node loads its configuration, the TLS key that defines its node ID, and its stores, and then picks one of four launch modes (next section). The log line `Launching Casper...` marks this step, and the chosen mode is logged as one `Approved block ...` line.
-2. The transport server and the Kademlia discovery server start, followed by the gRPC and HTTP API servers. The node discovery loop and the clear-connections loop start next, so that they can help to find the first peer.
+2. The transport server and the [Kademlia](/reference/glossary/#kademlia) discovery server start, followed by the gRPC and HTTP API servers. The node discovery loop and the clear-connections loop start next, so that they can help to find the first peer.
 3. Unless the node runs with `--standalone`, it polls once per second until it has at least one peer connection.
 4. The engine selected in step 1 runs its `init`, which is where the modes differ.
 5. If engine init fails, the node logs `engine initialization failed` and shuts down.
@@ -20,7 +20,7 @@ The Rust node runs a fixed sequence of startup steps and then reaches the Runnin
 
 | Mode | Condition | Path to Running |
 |------|-----------|-----------------|
-| Reconnect | The block store holds an approved block, which is any restart on existing data. | Without a bootstrap peer, or on the bootstrap node itself, goes to Running from the stored block. On any other node it moves to Initializing, asks a peer for its horizon and downloads state only if the stored block is below it. |
+| Reconnect | The block store holds an approved block, which is any restart on existing data. | Without a [bootstrap](/reference/glossary/#bootstrap-uri) peer, or on the bootstrap node itself, goes to Running from the stored block. On any other node it moves to Initializing, asks a peer for its horizon and downloads state only if the stored block is below it. |
 | Ceremony master | No approved block. `ceremony-master-mode` is set, `genesis-validator-mode` is not. A standalone node starts in this mode. | Builds the genesis block, waits for approvals from the genesis validators (zero in standalone mode), and checks every 2 seconds for the approved block before going to Running. |
 | Genesis validator | No approved block and `genesis-validator-mode` is set. | Verifies and signs the candidate genesis block and then moves to Initializing, where it waits for the approved block like a joining node. |
 | Join | No approved block and neither ceremony mode is set. | Moves to Initializing (see below). |
@@ -40,7 +40,7 @@ Approved block not found, connecting to existing network
 
 A node that joins an existing shard asks its peers for the approved block. If a peer has none yet and answers `NoApprovedBlockAvailable`, the node asks again after 10 seconds.
 
-Once it has the approved block, the node downloads the blocks and the state of the last finalized window from the bootstrap peer. A node that restarts on existing data downloads them only if its stored block is below the horizon reported by the peer. Each request times out after 5 seconds, and the whole download has a 600-second deadline. Then it rebuilds the DAG, creates Casper and moves to Running.
+Once it has the approved block, the node downloads the blocks and the state of the last finalized window from the bootstrap peer. A node that restarts on existing data downloads them only if its stored block is below the horizon reported by the peer. Each request times out after 5 seconds, and the whole download has a 600-second deadline. Then it rebuilds the [DAG](/reference/glossary/#dag), creates Casper and moves to Running.
 
 ## Check Readiness
 
