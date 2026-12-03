@@ -232,8 +232,10 @@ export default defineConfig({
     lastUpdated: {
       text: 'Updated at',
       formatOptions: {
-        dateStyle: 'full',
-        timeStyle: 'medium'
+        // The short form ("Dec 3, 2026, 10:48 AM") fits one line on a phone. The full date with seconds wrapped
+        // and left "AM" alone on the second line.
+        dateStyle: 'medium',
+        timeStyle: 'short'
       }
     }
   },
@@ -267,6 +269,20 @@ export default defineConfig({
       }
       md.renderer.rules.table_close = (tokens, idx, options, env, self) =>
         (close ? close(tokens, idx, options, env, self) : self.renderToken(tokens, idx, options)) + '</div>'
+      // A paragraph that holds only images scrolls sideways on a phone (content.css), where a screenshot keeps its
+      // own width. A scroll box needs a tab stop, so a keyboard reader can scroll it, and a name for that stop.
+      md.core.ruler.push('image_scroll_region', (state) => {
+        const tokens = state.tokens
+        for (let i = 0; i + 1 < tokens.length; i++) {
+          if (tokens[i].type !== 'paragraph_open' || tokens[i + 1].type !== 'inline') continue
+          const kids = tokens[i + 1].children ?? []
+          const images = kids.filter((t) => t.type === 'image')
+          if (!images.length || kids.some((t) => t.type !== 'image' && t.type !== 'softbreak')) continue
+          tokens[i].attrSet('tabindex', '0')
+          tokens[i].attrSet('role', 'region')
+          tokens[i].attrSet('aria-label', images[0].content || 'Screenshot')
+        }
+      })
     }
   },
   head: [

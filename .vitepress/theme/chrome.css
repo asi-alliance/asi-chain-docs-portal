@@ -466,6 +466,12 @@
 .VPSidebar .nav .VPSidebarItem.level-0.is-link > .item > .link:hover > .text,
 .VPSidebar .nav .VPSidebarItem.level-0.is-active > .item > .link > .text {
   font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+
+/* Only the open page is green. Under the pointer a title stays in the text color, so on the dark theme a hovered
+   group cannot be taken for the current page. */
+.VPSidebar .nav .VPSidebarItem.level-0.is-active > .item > .link > .text {
   color: var(--vp-c-brand-1);
 }
 
@@ -691,6 +697,23 @@
 .VPDocAsideOutline .outline-link {
   position: relative;
   top: 1px;
+}
+
+/* The header buttons (search, the TestNet Apps and GitHub menus, the theme switch) show the same ring as the links of
+   the sidebar and the cards. The browser default is black on the light theme, white on the dark one, and on a menu
+   button it is as tall as the bar and touches its lower border, so those rings sit inside the button. */
+
+.VPNavBar button:focus-visible {
+  outline: 2px solid var(--ds-ring);
+  outline-offset: 2px;
+}
+
+.VPNavBar .VPNavBarMenuGroup .button:focus-visible {
+  outline-offset: -2px;
+}
+
+.VPLastUpdated {
+  text-wrap: balance;
 }
 
 /* The pager title is a 20 px block with 2 px of space under the text, which centres the letters on the line for the centring tool. */
