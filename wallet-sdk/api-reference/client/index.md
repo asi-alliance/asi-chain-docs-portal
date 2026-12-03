@@ -32,7 +32,7 @@ interface ICreateClientOptions {
 
 | Option | Meaning |
 |--------|---------|
-| `networksConfig` | Network name mapped to `{ ValidatorURL, ReadOnlyURL, IndexerURL, nodeApiProfile }`. See [Configure Networks](/wallet-sdk/overview/#configure-networks). |
+| `networksConfig` | Network name mapped to `{ ValidatorURL, ReadOnlyURL, IndexerURL, nodeApiProfile }` and the optional `nativeTokenDecimals`. See [Configure Networks](/wallet-sdk/overview/#configure-networks). |
 | `defaultNetwork` | Name of the network to select at start. |
 | `storageOptions` | `{ nodeStorageDir }` sets the Node.js storage directory (default `./storage`). The browser build uses IndexedDB and ignores it. |
 | `eventDispatcher` | Callbacks fixed at creation time. Prefer `getEventBus()`, which can subscribe at any time. |
@@ -40,7 +40,7 @@ interface ICreateClientOptions {
 | `flags` | `{ withInsensitiveCacheStorage }` keeps a cache of public account data, which `getInsensitiveAccountsData()` reads. |
 | `security` | Signing session policy. |
 
-`create` also brings storage up to date. It refuses to continue when the data was written by a newer SDK build, when the migration chain is broken, or when an earlier run left a migration unfinished. In those cases it rejects with `StorageSchemaError`, whose `isStorageIntact` flag says whether the data on disk is still readable.
+`create` also brings storage up to date. It refuses to continue when the data was written by a newer SDK build, when the migration chain is broken, or when an earlier run left a migration unfinished. In those cases it rejects with `StorageSchemaError`, whose `isStorageIntact` flag says whether the data on disk is readable.
 
 `nodeApiProfile` is required on every network and has no default, so a missing or unknown value makes `create` throw. Every URL must be valid.
 
@@ -56,7 +56,7 @@ interface ISessionPolicy {
 - `requirePassword` is `"once-per-session"` (the default) or `"every-signature"`. In the first mode, `openWallet`, `unlockWallet` or the first call that carries a password starts a session, and later operations reuse the decrypted secret until the session ends.
 - `autoLockMs` is the length of the session and defaults to `DEFAULT_AUTO_LOCK_MS`, 15 minutes. Activity does not extend a session.
 
-In the second mode no session is ever held, every signature needs the password, and `unlockWallet` throws. A non-positive `autoLockMs` switches the client to this mode regardless of `requirePassword`.
+With `requirePassword: "every-signature"` no session is held, every signature needs the password, and `unlockWallet` throws. A non-positive `autoLockMs` switches the client to this mode regardless of `requirePassword`.
 
 ```ts
 import {
@@ -174,6 +174,38 @@ isNetworkBusy(networkId?: NetworkId): boolean
 hasNetworkReservations(networkId?: NetworkId): boolean
 ```
 
+```ts
+interface INetworkConfig {
+    ValidatorURL: string;
+    ReadOnlyURL: string;
+    IndexerURL: string;
+    nodeApiProfile: NodeApiProfile;
+    shardId?: string;
+    nativeTokenDecimals?: number;
+    BridgeBackendURL?: string;
+    ExplorerURL?: string;
+    FaucetURL?: string;
+}
+```
+
+```ts
+interface INetworkRecord {
+    id: NetworkId;
+    name: NetworkName;
+    config: INetworkConfig;
+    isDefault: boolean;
+}
+```
+
+```ts
+interface INetworkUpdate {
+    name?: NetworkName;
+    config?: Partial<INetworkConfig>;
+}
+```
+
+`NetworkId` and `NetworkName` are strings. `shardId` is the shard that the SDK expects to sign for, and it defaults to the shard that the validator reports. `BridgeBackendURL`, `ExplorerURL` and `FaucetURL` are optional base URLs for your application, and the SDK does not call them. The `config` of a record returned by the client always has `nativeTokenDecimals` set.
+
 The networks passed to `Client.create` are built in. They have `isDefault: true`, and `updateNetwork` and `removeNetwork` reject them.
 
 A network added with `addNetwork` is custom, gets a generated id, and is stored, so it survives a restart. Address a network by its id, because the name can be edited.
@@ -181,7 +213,7 @@ A network added with `addNetwork` is custom, gets a generated id, and is stored,
 A network with an operation in flight cannot be switched, updated or removed. `setNetwork`, `updateNetwork` and `removeNetwork` throw `NetworkBusyError` until the network is idle.
 
 - `isNetworkBusy` and the `networkBusyChanged` event let a UI disable those controls.
-- `hasNetworkReservations` tells whether open wallets still hold funds reserved on the network, and removing the network drops those reservations.
+- `hasNetworkReservations` tells whether open wallets hold funds reserved on the network, and removing the network drops those reservations.
 
 Every change to the list or the selection emits one `networksChanged` event with the full state, `{ networks, selectedNetwork }`. A failed storage write changes nothing and emits nothing.
 
@@ -214,13 +246,17 @@ getBalance(address: Address): Promise<bigint>
 getAvailableBalance(walletId: string, accountId: string): Promise<bigint>
 toDisplayAmount(atomicAmount: bigint): string
 toExactAtomicAmount(amount: string): bigint
+toAtomicAmount(amount: number | string): bigint
+getTransferGasReserve(): bigint
 ```
 
 `getBalance` returns the total balance of an address on the current network. `getAvailableBalance` subtracts the funds that pending reservations hold. Amounts are `bigint` values in atomic units.
 
-The conversion methods use `NATIVE_TOKEN_DECIMALS_AMOUNT` and do not read the decimals of the network. The `amount` and `gasCost` of pending entries in `getTransactionsHistory` are converted with `NATIVE_TOKEN_DECIMALS_AMOUNT` in the same way.
+The conversion methods use `nativeTokenDecimals` of the current network, an integer from 0 to 18. It defaults to 8 and the SDK does not read it from the node, while ASI has 18 decimal places. Without `nativeTokenDecimals: 18` in the config of an ASI network, the methods give amounts that are off by a factor of 10^10. The `amount` and `gasCost` of pending entries in `getTransactionsHistory` use the same decimals.
 
-For ASI call `toExactAtomicAmount(amount, 18)` from [Functions](/wallet-sdk/api-reference/functions/#toexactatomicamount). See [Token Amounts](/reference/token-amounts/).
+To pass the decimals yourself, use the functions of the same names from [Functions](/wallet-sdk/api-reference/functions/#toexactatomicamount), for example `toExactAtomicAmount("10", 18)`. See [Token Amounts](/reference/token-amounts/).
+
+`toAtomicAmount` is deprecated in favor of `toExactAtomicAmount`. `getTransferGasReserve` returns the amount in atomic units that a transfer with the default phlo limit and price holds back for gas.
 
 A balance that cannot be trusted throws `BalanceUnavailableError` with status `502`, carrying the address and a reason. It never resolves to `0n`, because an unreachable node, a vault that reports an error and an empty account are three different outcomes.
 
@@ -240,6 +276,7 @@ interface ITransferRequest {
     accountId: string;
     to: Address;
     amount: bigint;
+    shardId?: string;
 }
 ```
 
@@ -249,6 +286,8 @@ interface IDeployRequest {
     accountId: string;
     term: string;
     phloLimit?: number;
+    phloPrice?: PhloPrice;
+    shardId?: string;
 }
 ```
 
@@ -258,7 +297,7 @@ interface ISignDeployRequest {
     accountId: string;
     term: string;
     phloLimit?: number;
-    phloPrice?: number;
+    phloPrice?: PhloPrice;
     shardId?: string;
 }
 ```
@@ -275,8 +314,50 @@ interface IDeployWatchCallbacks {
     onConfirmed?: (result: IDeployConfirmedResult) => void;
     onError?: (error: Error) => void;
     onStatus?: (status: IDeployStatusResult, deployId: string) => void;
+    onVerdict?: (error: DeployVerdictError) => void;
 }
 ```
+
+`PhloPrice` is `number | string | bigint`.
+
+`watchDeploy` polls the node until the deploy is finalized and ends the watch on a verdict or a timeout. `IDeployWatchOptions` sets the poll interval and the limit:
+
+```ts
+interface IDeployWatchOptions {
+    intervalMs?: number;
+    timeoutMs?: number;
+}
+```
+
+`intervalMs` defaults to 5000 and `timeoutMs` to 180000. When the time is up, `onError` receives a `DeployTimeoutError`, and the deploy may still be processed.
+
+`onConfirmed` receives `IDeployConfirmedResult`, and `onStatus` receives `IDeployStatusResult` on every poll:
+
+```ts
+interface IDeployConfirmedResult {
+    deployId: string;
+    blockHash?: string;
+}
+
+type IDeployStatusResult =
+    | { status: DeployStatus.DEPLOYING | DeployStatus.INCLUDED_IN_BLOCK | DeployStatus.FINALIZED }
+    | { status: DeployStatus.CHECK_ERROR; errorMessage: string }
+    | { status: DeployStatus.REJECTED | DeployStatus.EXPIRED | DeployStatus.FAILED; detail?: string };
+```
+
+```ts
+enum DeployStatus {
+    DEPLOYING = "Deploying",
+    INCLUDED_IN_BLOCK = "IncludedInBlock",
+    FINALIZED = "Finalized",
+    CHECK_ERROR = "CheckingError",
+    REJECTED = "Rejected",
+    EXPIRED = "Expired",
+    FAILED = "Failed",
+}
+```
+
+`REJECTED`, `EXPIRED` and `FAILED` are verdicts. For a verdict the watch calls `onVerdict` and then `onError` with the same `DeployVerdictError`, which carries `deployId`, `state` and `detail`.
 
 `password` is optional. When a session is active, leave it out. When you pass it and the policy holds sessions, the call starts the session before it signs.
 
@@ -285,34 +366,23 @@ interface IDeployWatchCallbacks {
 | Submission outcome | Reservation | Error |
 |--------------------|-------------|-------|
 | The node accepted the deploy | Kept until the deploy is confirmed or the reservation expires | none |
-| The node refused it (HTTP 4xx) | Removed, funds released | `DeploySubmissionRejectedError`, status `400` |
-| The outcome is unknown (dropped connection, timeout, HTTP 5xx) | Kept, because the deploy may still land | `ApiRequestError`, status `502` |
+| The node refused it (HTTP 4xx, or HTTP 503 with a queue or admission refusal) | Removed, funds released | `DeploySubmissionRejectedError`, status `400`, or a subclass: `DeployRefusedError` (`413`, `400` or `503`), `DeployAdmissionRefusedError` and `DeployQueueRefusedError` (`503`) |
+| The outcome is unknown (dropped connection, timeout, other HTTP 5xx) | Kept, because the deploy may land later | `ApiRequestError`, status `502` |
 | The wallet was closed before the deploy left | Removed, nothing is sent | `DomainClosedError`, status `410` |
 
-`DeploySubmissionRejectedError` extends `ApiRequestError`, so a handler for `ApiRequestError` also catches it.
+`DeploySubmissionRejectedError` extends `ApiRequestError`, so a handler for `ApiRequestError` also catches it. The three subclasses carry `deployId` and `retryable`, and `retryAfterMs` when the node sends a `Retry-After` header. A queue refusal also has `queueCode` and `queueCause`. See [Error Types](/wallet-sdk/api-reference/error-types/).
 
 `signDeploy` builds the deploy, signs it and returns `{ data, deployer, signature, sigAlgorithm }` without sending anything and without creating a reservation.
 
-Use it when you submit the deploy yourself, and pair it with `addTransactionReservation`.
+Use it when you submit the deploy yourself, and pair it with `addTransactionReservation`. It reads the current block number from the network.
 
-As with `deploy`, its request carries `phloPrice` and `shardId`. The defaults are:
+`phloLimit`, `phloPrice` and `shardId` are optional. The defaults are:
 
 - for `phloLimit`, `DEFAULT_PHLO_LIMIT`, or the maximum phlo limit of the node if that is lower
 - for `phloPrice`, the minimum phlo price that the node reports in its status, and `DEFAULT_PHLO_PRICE` only while the SDK has not read that status
 - the shard `"root"`
 
-A `phloLimit` above the maximum of the node and a `phloPrice` below its minimum are rejected before anything is signed.
-
-```ts
-getMinPhloPrice(): Promise<bigint>
-getMaxPhloLimit(): Promise<bigint | null>
-```
-
-`getMinPhloPrice` and `getMaxPhloLimit` return the minimum phlo price and the maximum phlo limit that the node reports in its status. `getMaxPhloLimit` resolves to `null` when the node reports no maximum.
-
-The call reads the current block number from the network. A blank `term` or a non-positive phlo value is rejected before anything is signed.
-
-`exploreDeploy` runs read-only Rholang and needs no password. `watchDeploy` polls the status of a deploy and returns `{ cancel, done }`.
+A `phloLimit` above the maximum of the node and a `phloPrice` below its minimum are rejected before anything is signed. So are a blank `term` and a non-positive phlo value.
 
 ```ts
 import { Client } from "@asichain/asi-wallet-sdk";
@@ -325,6 +395,15 @@ export async function signOnly(client: Client, walletId: string, accountId: stri
     return signed.signature;
 }
 ```
+
+```ts
+getMinPhloPrice(): Promise<bigint>
+getMaxPhloLimit(): Promise<bigint | null>
+```
+
+`getMinPhloPrice` and `getMaxPhloLimit` return the minimum phlo price and the maximum phlo limit that the node reports in its status. `getMaxPhloLimit` resolves to `null` when the node reports no maximum.
+
+`exploreDeploy` runs read-only Rholang and needs no password. `watchDeploy` polls the status of a deploy and returns `{ cancel, done }`, where `done` is a promise of the `IDeployConfirmedResult`.
 
 ## Reservations
 
@@ -378,13 +457,18 @@ interface ITransactionsHistoryOptions {
 }
 ```
 
+```ts
+type THistorySource = "pending" | "executed";
+type Pagination = Partial<{ offset: number; limit: number }>;
+```
+
 `getTransactionsHistory` merges the indexed history of the account with its pending transactions on the current network. It removes duplicates by deploy id, so the indexed row wins once the deploy is confirmed, and sorts newest first.
 
 The `sources` option is `["pending", "executed"]` by default. With `["pending"]` the method reads reservations only and never calls the indexer.
 
 The two sides come from different backends, because a reservation is released when the node confirms the deploy and the indexer ingests the block later. For a short time a transaction can therefore be in both lists or in neither.
 
-Only the first page of the executed history is reliable, because the indexer query applies `offset` and `limit` to transfers and deployments separately.
+Use only the first page of the executed history, and raise `limit` to read more, because the indexer query applies `offset` and `limit` to transfers and deployments separately.
 
 ## Keyfiles
 
@@ -468,6 +552,6 @@ getInsensitiveAccountsData(): Promise<IInsensitiveCacheRecord[]>
 close(): Promise<void>
 ```
 
-- `clearPersistence` closes the open wallets, deletes all stored data and emits `walletsChanged`. Wallets that are still being opened, created or imported are discarded, and their calls reject with `WalletOperationCancelledError`.
+- `clearPersistence` closes the open wallets, deletes all stored data and emits `walletsChanged`. Wallets that are being opened, created or imported are discarded, and their calls reject with `WalletOperationCancelledError`.
 - `getInsensitiveAccountsData` needs the `withInsensitiveCacheStorage` flag.
 - `close` locks and drops every open wallet, removes the event listeners, and shuts down the storage and the network clients. Closing twice does nothing.

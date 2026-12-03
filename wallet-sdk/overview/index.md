@@ -33,6 +33,8 @@ The package ships ES module and CommonJS builds with type declarations. The exam
 
 `nodeApiProfile` has no default. A missing or unknown value makes `Client.create` throw, because a guessed profile would send Scala-shaped requests to a Rust node.
 
+A network can also set `nativeTokenDecimals`, the number of decimal places of its token. It defaults to 8, while ASI has 18, so set it to 18 if you use the conversion methods of `Client`. The examples below pass `18` to the conversion functions instead.
+
 TestNet runs Rust nodes, so use `NodeApiProfile.RUST`. Deploys go to the validator, reads go to the observer, and history comes from the indexer. The addresses are in the example below and listed on [Network Endpoints](/reference/endpoints/).
 
 ```ts
