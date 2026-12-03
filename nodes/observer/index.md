@@ -2,21 +2,13 @@
 
 Run an [observer](/reference/glossary/#observer) on ASI:Chain TestNet. The observer follows the chain and answers read requests, but never creates blocks.
 
-::: info Terminal
-The commands are written for bash.
-
-- On Linux run them in a terminal.
-- On macOS run `bash` in a terminal first, because commands with `read -rsp` do not work in zsh.
-- On Windows run them in a WSL terminal such as Ubuntu with the WSL integration of Docker Desktop turned on.
-
-In WSL keep key files in the Linux home directory, not under `/mnt/c`, because the client refuses a key file that other users can read.
-:::
+The commands are written for bash. On Windows run them in a WSL terminal such as Ubuntu with the WSL integration of Docker Desktop turned on.
 
 ## Before You Start
 
 You need:
 
-- Docker and jq.
+- Docker, curl and jq.
 - A public IP address or DNS name of this machine.
 - TCP ports `40400` and `40404` open to the internet.
 - A machine that meets the [system requirements](#system-requirements).
@@ -37,7 +29,7 @@ The chain data grows with the traffic of the network, so keep it on a volume tha
 
 ## Run the Observer
 
-Run all steps in one bash terminal. In a new terminal, run the block of Set the Variables again. The block numbers and the number of peers in the terminal screenshot differ on your node.
+Run all steps in one bash terminal. In a new terminal, run the block of Set the Variables again. The screenshot shows example output, so block numbers and the number of peers differ on your node.
 
 <Steps>
 
@@ -45,8 +37,7 @@ Run all steps in one bash terminal. In a new terminal, run the block of Set the 
 
 The values of the network are already filled in. Replace only the value in angle brackets.
 
-- `PUBLIC_HOST` is the public IP address or DNS name at which other nodes reach this machine. On a home network, forward TCP `40400` and `40404` on the router to this machine.
-- To find your public IP address, run `curl -4 -s https://ifconfig.me`.
+- `PUBLIC_HOST` is the public IP address or DNS name at which other nodes reach this machine. Find the IP address with `curl -4 -s https://ifconfig.me`. Behind a home router, forward TCP `40400` and `40404` to this machine.
 - `NETWORK_ID`, `SHARD_NAME` and `BOOTSTRAP_URI` identify TestNet and its entry node.
 - `NODE_IMAGE` is the node build that TestNet reports in `/api/status`.
 
@@ -92,7 +83,9 @@ curl -s http://127.0.0.1:40403/api/status \
 
 ![Terminal output of the two checks. The ready route answers HTTP 200, and jq prints isReadOnly true, isReady true, the number of peers and the last finalized block.](/images/nodes/observer-check.webp){.console width=680 height=255}
 
-### Manage the Node
+</Steps>
+
+## Manage the Node
 
 The first command shows the log, and the second restarts the node.
 
@@ -101,24 +94,22 @@ docker logs --tail 100 observer
 docker restart observer
 ```
 
-1. To move to a new image, run the `NODE_IMAGE` command from [Set the Variables](#set-the-variables) again, which selects the build that the network runs, and run `docker pull --platform linux/amd64 "$NODE_IMAGE"`.
+1. To move to a new image, run the first two lines of the block in [Set the Variables](#set-the-variables) again. They set `NODE_TAG` and `NODE_IMAGE` to the build that the network runs now. Then run `docker pull --platform linux/amd64 "$NODE_IMAGE"`.
 2. Remove the container with `docker rm -f observer`.
 3. Run the `docker run -d` command of [Start the Observer](#start-the-observer) again. Keep the volume `observer-data`. It holds the node identity.
-
-</Steps>
 
 ## Who Reads the Observer
 
 - On this machine, the HTTP port `40403` answers, for example `curl http://127.0.0.1:40403/api/status`. It listens only on this machine.
 - Programs on other machines need a [gateway](/reference/glossary/#gateway) in front of the port that passes only the paths they need.
 - Applications read the node HTTP API or the Hasura GraphQL of the [indexer](/reference/glossary/#indexer), and the [explorer](/explorer/usage/) reads Hasura only.
-- A read-only node does not accept [deploys](/reference/glossary/#deploy), and it answers with `Deploy was rejected because node is running in read-only mode`. It runs [exploratory deploys](/reference/glossary/#exploratory-deploy).
+- A read-only node rejects [deploys](/reference/glossary/#deploy) with the message "Deploy was rejected because node is running in read-only mode", but it accepts [exploratory deploys](/reference/glossary/#exploratory-deploy).
 
 ## Next Steps
 
 <CardGrid columns="2">
 <DocCard title="Node Image" href="/nodes/image/">Image selection, ports and configuration flags</DocCard>
-<DocCard title="Run a Validator" href="/nodes/validator/">Create the key, start the node, fund it and submit the bond</DocCard>
+<DocCard title="Run a Validator" href="/nodes/validator/">Create the key, start the node and submit the bond. Needs admission by the ASI:Chain team and 1001 ASI</DocCard>
 <DocCard title="Network Endpoints" href="/reference/endpoints/">Public addresses of TestNet</DocCard>
 <DocCard title="ASI Block Explorer" href="/explorer/usage/">Read blocks and deploys in the browser</DocCard>
 <DocCard title="Troubleshooting" href="/help/troubleshooting/">What to check when peers stay at 0</DocCard>
