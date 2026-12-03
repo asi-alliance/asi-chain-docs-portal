@@ -1,6 +1,6 @@
 # Run a Validator
 
-Run a [validator node](/nodes/roles/) on ASI:Chain TestNet, then [bond](/reference/glossary/#bond) it.
+Run a [validator node](/nodes/roles/) on ASI:Chain TestNet, then [bond](/reference/glossary/#bond) it. The bond goes through the gRPC address of a [bonded validator](/reference/glossary/#bonded-validator), which the ASI:Chain team gives to admitted validators, and it needs at least 1001 ASI.
 
 ::: info Terminal
 The commands are written for bash.
@@ -18,7 +18,7 @@ You need Docker, OpenSSL 3 and jq, plus:
 
 - A public IP address or DNS name of this machine.
 - TCP ports `40400` and `40404` open to the internet.
-- ASI for the stake and the fees, as Fund the Validator explains.
+- ASI for the stake and the fees, see [Fund the Validator](#fund-the-validator).
 - The gRPC address of a [bonded validator](/reference/glossary/#bonded-validator), which the ASI:Chain team gives to admitted validators.
 - A machine that meets the [system requirements](#system-requirements).
 
@@ -36,21 +36,17 @@ The chain data grows with the traffic of the network, so keep it on a volume tha
 
 ## Run the Validator
 
-Run all steps in one bash terminal. In a new terminal, run the block of Set the Variables and the second block of Create the Validator Key again. The terminal screenshots come from a [private shard](/nodes/private-shard/), so the network names, amounts and block numbers in them differ from TestNet.
+Run all steps in one bash terminal. In a new terminal, run the block of Set the Variables and the second block of Create the Validator Key again. The screenshots show example output, so names, amounts and block numbers differ on your node.
 
 <Steps>
 
 ### Set the Variables
 
-The values of the network are already filled in. Replace the values in angle brackets, which the list below explains.
+The values of the network are already filled in. Replace the three values in angle brackets:
 
 - `PUBLIC_HOST` is the public IP address or DNS name of this machine.
-- `NETWORK_ID`, `SHARD_NAME` and `BOOTSTRAP_URI` identify the network and its entry node.
-- `BONDED_VALIDATOR_GRPC` and `BONDED_VALIDATOR_HTTP` point to a [bonded validator](/reference/glossary/#bonded-validator) that receives the bond.
-- `OBSERVER_HTTP` points to an [observer](/reference/glossary/#observer) that answers status and balance queries.
-- `CLIENT_IMAGE` is the ASI command-line client, which `client` runs with read access to `KEY_DIR`.
-- `PHLO_PRICE` is the minimum [phlo](/reference/glossary/#phlo) price that an observer reports as `minPhloPrice` in `/api/status`.
-- `STAKE_ATOMIC_UNITS` is the stake in [atomic units](/reference/token-amounts/). The minimum bond is 1000 ASI, which is `1000000000000000000000`.
+- `BONDED_VALIDATOR_GRPC` is the gRPC address from Before You Start.
+- `STAKE_ATOMIC_UNITS` is the stake in [atomic units](/reference/token-amounts/), at least `1000000000000000000000`, which is 1000 ASI.
 
 ```bash
 NODE_TAG="$(curl -s https://rpc.testnet.asichain.io/api/status | jq -r .version.node | sed -E 's/.*\(([^)]+)\)/\1/')"
@@ -140,7 +136,7 @@ docker run --rm -u root --platform linux/amd64 --entrypoint install \
 
 ### Start the Node
 
-Type the password that you set in Convert the Key. `read` does not show it, and the node reads it from `F1R3NODE_VALIDATOR_PASSWORD`. The token flags set the token of TestNet. To restart the node later, run `docker restart validator`.
+Type the password that you set in Convert the Key. `read` does not show it, and the node reads it from `F1R3NODE_VALIDATOR_PASSWORD`. The token flags set the token of TestNet.
 
 ```bash
 read -rsp 'Key password: ' F1R3NODE_VALIDATOR_PASSWORD; echo
@@ -179,7 +175,7 @@ curl -s http://127.0.0.1:40403/api/status \
 
 ### Fund the Validator
 
-The minimum stake is 1000 ASI, so the address needs at least 1001 ASI with the fees. The [faucet](/faucet/usage/) sends 100 ASI per request while an address holds less than 20,000 ASI. Request ASI for the address that Create the Validator Key printed. `echo "$VALIDATOR_ADDRESS"` prints it again. Repeat the request until the balance covers `STAKE_ATOMIC_UNITS` and the fee of the bond, which is at most 10,000,000 phlo times `PHLO_PRICE`, that is 1 ASI.
+Request ASI from the [faucet](/faucet/usage/) for the address that [Create the Validator Key](#create-the-validator-key) printed. `echo "$VALIDATOR_ADDRESS"` prints it again. One request gives 100 ASI, so you need 11 requests for the minimum stake of 1000 ASI and the fee of 1 ASI. Then check the balance.
 
 ```bash
 client wallet-balance --address "$VALIDATOR_ADDRESS" --http "$OBSERVER_HTTP"
@@ -203,12 +199,11 @@ client bond-validator --stake "$STAKE_ATOMIC_UNITS" \
 
 ![Terminal output of bond-validator with the stake, the phlo limit, the deploy ID, the block hash, the total time and Bonding complete.](/images/nodes/validator-bond.webp){.console width=680 height=295}
 
-The command prints `Deploy ID`, `Block hash` and `Total time`, and ends with `Bonding complete`. If the command times out, check the [deploy](/reference/glossary/#deploy) before you bond again. Replace the value in single quotes with the deploy ID and check the deploy. The second command prints the raw JSON of the deploy, which you can attach to a support request. The bond is in the chain when `deploy-status` shows `State: Finalized` and `Rejection count: 0`.
+The command prints `Deploy ID`, `Block hash` and `Total time`, and ends with `Bonding complete`. If the command times out, check the [deploy](/reference/glossary/#deploy) before you bond again. Set `DEPLOY_ID` to the value of `Deploy ID` and run the command. The bond is in the chain when `deploy-status` shows `State: Finalized` and `Rejection count: 0`.
 
 ```bash
 DEPLOY_ID='<deploy ID>'
 client deploy-status --sig "$DEPLOY_ID" --http "$OBSERVER_HTTP"
-curl -s "$OBSERVER_HTTP/api/deploy/$DEPLOY_ID"
 ```
 
 ![Terminal output of deploy-status for the bond with State Finalized and Rejection count 0.](/images/nodes/validator-deploy-status.webp){.console width=680 height=275}
@@ -227,7 +222,9 @@ client validator-status --public-key "$VALIDATOR_PUBLIC_KEY" --http "$OBSERVER_H
 
 ![Terminal output of validator-status after the epoch boundary with the lines BONDED, ACTIVE: participating in consensus and PROPOSING.](/images/nodes/validator-status-active.webp){.console width=680 height=295}
 
-### Manage the Node
+</Steps>
+
+## Manage the Node
 
 The first command shows the log, and the second restarts the node.
 
@@ -236,11 +233,11 @@ docker logs --tail 100 validator
 docker restart validator
 ```
 
-1. To move to a new image, run the `NODE_IMAGE` command from [Set the Variables](#set-the-variables) again, which selects the build that the network runs, and run `docker pull --platform linux/amd64 "$NODE_IMAGE"`.
+1. To move to a new image, run the first two lines of the block in [Set the Variables](#set-the-variables) again. They set `NODE_TAG` and `NODE_IMAGE` to the build that the network runs now. Then run `docker pull --platform linux/amd64 "$NODE_IMAGE"`.
 2. Remove the container with `docker rm -f validator`.
 3. Type the password again and run the `docker run -d` command of [Start the Node](#start-the-node). Keep the volume `validator-data`. It holds the key and the node identity.
 
-</Steps>
+The [validator lifecycle guide](https://github.com/asi-alliance/asi-chain-client/blob/rust-dev/docs/guides/bonding-a-validator.md) of the client covers bonding, activation and withdrawal.
 
 ## Next Steps
 
@@ -250,5 +247,3 @@ docker restart validator
 <DocCard title="ASI Block Explorer" href="/explorer/usage/">Find your validator address, blocks and deploys</DocCard>
 <DocCard title="Token Amounts" href="/reference/token-amounts/">Atomic units and decimals of the token</DocCard>
 </CardGrid>
-
-The [validator lifecycle guide](https://github.com/asi-alliance/asi-chain-client/blob/rust-dev/docs/guides/bonding-a-validator.md) of the client covers bonding, activation and withdrawal.
