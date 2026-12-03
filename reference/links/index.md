@@ -41,7 +41,7 @@ Open an issue on the Issues tab of the affected repository from the Source Code 
 ## Next Steps
 
 <CardGrid columns="2">
-  <DocCard title="Container Images" href="/reference/container-images/">Published images, tags and digests</DocCard>
+  <DocCard title="Container Images" href="/reference/container-images/">The published images and their tags</DocCard>
   <DocCard title="Wallet SDK" href="/wallet-sdk/overview/">TypeScript SDK for wallet management and chain access</DocCard>
   <DocCard title="Wallet CLI" href="/cli/usage/">Create wallets, check balances and send tokens from the command line</DocCard>
   <DocCard title="Technical Architecture" href="/architecture/">How the node, indexer, GraphQL and applications connect</DocCard>

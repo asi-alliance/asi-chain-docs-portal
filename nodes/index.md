@@ -27,7 +27,7 @@ Start with an observer if you are new.
 <CardGrid columns="2">
 <DocCard title="Shard and Node Roles" href="/nodes/roles/">How peer connectivity, consensus, execution and state fit together in a shard</DocCard>
 <DocCard title="Node Image" href="/nodes/image/">Select the image, check its settings and default container ports</DocCard>
-<DocCard title="Container Images" href="/reference/container-images/">Image versions, digests and source revisions</DocCard>
+<DocCard title="Container Images" href="/reference/container-images/">The published images and where to find their tags</DocCard>
 </CardGrid>
 
 ## If Something Goes Wrong

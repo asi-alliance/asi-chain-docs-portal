@@ -24,7 +24,7 @@ A test shard on one machine needs only the network ID, the shard name and the na
 
 | Input | Define Before Initialization |
 |---|---|
-| Node and client pair | Exact revisions, digests and API compatibility |
+| Node and client pair | Matching builds and API compatibility |
 | Network ID | `--network-id`, default `testnet`. Every node of the shard must use the same value, and a node with another ID gets no peers, because its connections close with `Wrong network id`. |
 | Shard name | `--shard-name`, default `root`. It is reported as `shardId` in `/api/status`. |
 | Genesis | Allocations (`wallets.txt`), bonds (`bonds.txt`) and ceremony participants |
@@ -53,7 +53,7 @@ The number of nodes in a sample topology is not a minimum and does not guarantee
 - The vault address starts with `1111`.
 
 ```bash
-CLIENT_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/client@sha256:9efdbf3937bc26d2fa0d461b953df5320fc733d138d8e7f2c916ebcae0bcc45c'
+CLIENT_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/client:dev'
 KEY_DIR="$HOME/shard-keys"
 client() {
   docker run --rm --platform linux/amd64 --read-only --cap-drop ALL \
@@ -95,10 +95,11 @@ cat genesis/bonds.txt genesis/wallets.txt
 
 ### Start a Single-Node Shard
 
-A single node creates its own genesis with `--standalone`. Run the block from the folder that contains the `genesis` directory.
+A single node creates its own genesis with `--standalone`. Run the block from the folder that contains the `genesis` directory. `NODE_IMAGE` is the node build that TestNet reports in `/api/status`.
 
 ```bash
-NODE_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/node-rust@sha256:84a808d5a0c6d32b51e6ad0b06b600166fd31618cb93e9e2a722fe7b8a9b5a8a'
+NODE_TAG="$(curl -s https://rpc.testnet.asichain.io/api/status | jq -r .version.node | sed -E 's/.*\(([^)]+)\)/\1/')"
+NODE_IMAGE="public.ecr.aws/l2u2v4a8/asi-chain/node-rust:$NODE_TAG"
 VALIDATOR_PRIVATE_KEY="$(tr -d '\n' < "$KEY_DIR/private_key.hex")"
 docker network create shard-net
 docker volume create shard-data
@@ -167,8 +168,9 @@ curl -s http://localhost:40453/api/status \
 A second validator joins the running shard and becomes active at an epoch boundary. The next steps are those of [Run a Validator](/nodes/validator/) with the values of this shard. In a new terminal, run the block below again.
 
 ```bash
-NODE_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/node-rust@sha256:84a808d5a0c6d32b51e6ad0b06b600166fd31618cb93e9e2a722fe7b8a9b5a8a'
-CLIENT_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/client@sha256:9efdbf3937bc26d2fa0d461b953df5320fc733d138d8e7f2c916ebcae0bcc45c'
+NODE_TAG="$(curl -s https://rpc.testnet.asichain.io/api/status | jq -r .version.node | sed -E 's/.*\(([^)]+)\)/\1/')"
+NODE_IMAGE="public.ecr.aws/l2u2v4a8/asi-chain/node-rust:$NODE_TAG"
+CLIENT_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/client:dev'
 KEY_DIR="$HOME/validator-keys"
 BOOTSTRAP="$(curl -s http://localhost:40403/api/status | jq -r .address)"
 
@@ -332,7 +334,7 @@ client validator-status --public-key "$VALIDATOR_PUBLIC_KEY" \
 
 </Steps>
 
-For more validators, repeat Add a Validator with new container names, or see the compose layout in the upstream [shard topology](https://github.com/asi-alliance/asi-chain-rust-node/blob/7d3455afe56dfbd9fcbcd3b272379b6f40134043/docker/shard.yml). Set the native-token flags of every node to `ASI`, `ASI` and `18`.
+For more validators, repeat Add a Validator with new container names, or see the compose layout in the upstream [shard topology](https://github.com/asi-alliance/asi-chain-rust-node/blob/dev/docker/shard.yml). Set the native-token flags of every node to `ASI`, `ASI` and `18`.
 
 ::: details Keep the Genesis Validator Key Off the Command Line
 Start a Single-Node Shard passes the hex key with `--validator-private-key`, and `docker inspect` shows it. To avoid that, create an encrypted key with `keygen` before the first start and let the node read it from the volume. The `keygen` command asks twice for a password, so run it in a terminal. It writes `f1r3fly.key`, `f1r3fly.pub.pem` and `f1r3fly.pub.hex` into the volume. The public key in `f1r3fly.pub.hex` is upper-case hex, and `bonds.txt` accepts it as it is.

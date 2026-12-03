@@ -48,9 +48,11 @@ The values of the network are already filled in. Replace only the value in angle
 - `PUBLIC_HOST` is the public IP address or DNS name at which other nodes reach this machine. On a home network, forward TCP `40400` and `40404` on the router to this machine.
 - To find your public IP address, run `curl -4 -s https://ifconfig.me`.
 - `NETWORK_ID`, `SHARD_NAME` and `BOOTSTRAP_URI` identify TestNet and its entry node.
+- `NODE_IMAGE` is the node build that TestNet itself reports in `/api/status`, so the command always selects the build the network runs.
 
 ```bash
-NODE_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/node-rust@sha256:84a808d5a0c6d32b51e6ad0b06b600166fd31618cb93e9e2a722fe7b8a9b5a8a'
+NODE_TAG="$(curl -s https://rpc.testnet.asichain.io/api/status | jq -r .version.node | sed -E 's/.*\(([^)]+)\)/\1/')"
+NODE_IMAGE="public.ecr.aws/l2u2v4a8/asi-chain/node-rust:$NODE_TAG"
 NETWORK_ID='ASItestnet'
 SHARD_NAME='root'
 PUBLIC_HOST='<public IP or DNS name of this machine>'
@@ -99,7 +101,7 @@ docker logs --tail 100 observer
 docker restart observer
 ```
 
-1. To move to a new image, set `NODE_IMAGE` to the new digest from the [image catalog](/reference/container-images/) and run `docker pull --platform linux/amd64 "$NODE_IMAGE"`.
+1. To move to a new image, run the `NODE_IMAGE` command from [Set the Variables](#set-the-variables) again, which selects the build that the network runs, and run `docker pull --platform linux/amd64 "$NODE_IMAGE"`.
 2. Remove the container with `docker rm -f observer`.
 3. Run the `docker run -d` command of [Start the Observer](#start-the-observer) again. Keep the volume `observer-data`. It holds the node identity.
 

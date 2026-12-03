@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Find your symptom below and work through its checks. For the wallet and the faucet, start with the first two sections. For a node, check the image tag or digest, the source revision, the configuration and the host port mappings first.
+Find your symptom below and work through its checks. For the wallet and the faucet, start with the first two sections. For a node, check the image build, the source revision, the configuration and the host port mappings first.
 
 ## Wallet Does Not Show the Balance
 
@@ -42,7 +42,7 @@ A transfer can fail for several reasons.
 
 ### Requirements
 
-Use a digest from [Container Images](/reference/container-images/) and pass `--platform linux/amd64`, because the images exist for that platform only. Check Docker connectivity and disk capacity. Do not substitute another build for a missing ARM image.
+Use an image from [Container Images](/reference/container-images/) and pass `--platform linux/amd64`, because the images exist for that platform only. Check Docker connectivity and disk capacity. Do not substitute another build for a missing ARM image.
 
 ### Inspect the Container
 
@@ -179,14 +179,14 @@ If the bond is recorded and the validator stays `NOT ACTIVE` after the boundary,
 
 ## Report a Problem
 
-Open an issue in the affected [public component repository](/reference/links/). Include the digest, the public source revision, a sanitized error and reproduction steps. Do not include keys, real environment files, credentials or internal endpoints.
+Open an issue in the affected [public component repository](/reference/links/). Include the image tag, the public source revision, a sanitized error and reproduction steps. Do not include keys, real environment files, credentials or internal endpoints.
 
 ## Next Steps
 
 <CardGrid columns="2">
   <DocCard title="ASI Wallet" href="/wallet/usage/">Accounts, balances and transfers</DocCard>
   <DocCard title="Faucet" href="/faucet/usage/">Request tokens and read the statuses</DocCard>
-  <DocCard title="Container Images" href="/reference/container-images/">Published tags and digests</DocCard>
+  <DocCard title="Container Images" href="/reference/container-images/">The published images and their tags</DocCard>
   <DocCard title="Run an Observer" href="/nodes/observer/">Start a read-only node</DocCard>
   <DocCard title="Frequently Asked Questions" href="/help/faq/">Answers to common questions about accounts, tokens and nodes</DocCard>
   <DocCard title="Useful Links" href="/reference/links/">Applications, packages and source repositories</DocCard>

@@ -4,33 +4,27 @@ The image contains the maintained Rust implementation of [CBC Casper](/reference
 
 ## Select the Image
 
-TestNet runs the build `node-rust:0.4.46-testnet.20261127-7d3455afe56d`, and the instructions on this site use it. The [container image catalog](/reference/container-images/) lists it with its source commit. A node that joins TestNet must run this build, because other versions can reject the blocks of the network.
-
-Pin the digest. Tags in the registry can be removed, and a floating tag moves with every build, so a tag alone is not enough.
-
-The build has this manifest digest, and the commands below pull it by the digest:
-
-```text
-sha256:84a808d5a0c6d32b51e6ad0b06b600166fd31618cb93e9e2a722fe7b8a9b5a8a
-```
-
-It is published under `public.ecr.aws/l2u2v4a8/asi-chain/node-rust`. The [catalog](/reference/container-images/) lists the images of the other components. Pulling a newer tag does not update a node that is already running. Remove the container and start it again with the new digest.
+A node that joins TestNet must run the same build as the network, because other builds can reject its blocks. The tags of `node-rust` hold the build date and the source commit, and no general tag points to the build of TestNet. The node of TestNet reports its own build in `/api/status`, and the guides on this site read the image tag from there.
 
 ```bash
-NODE_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/node-rust@sha256:84a808d5a0c6d32b51e6ad0b06b600166fd31618cb93e9e2a722fe7b8a9b5a8a'
+NODE_TAG="$(curl -s https://rpc.testnet.asichain.io/api/status | jq -r .version.node | sed -E 's/.*\(([^)]+)\)/\1/')"
+NODE_IMAGE="public.ecr.aws/l2u2v4a8/asi-chain/node-rust:$NODE_TAG"
+echo "$NODE_IMAGE"
 docker pull --platform linux/amd64 "$NODE_IMAGE"
 docker image inspect "$NODE_IMAGE" --format '{{json .Config.Labels}}'
 docker run --rm --platform linux/amd64 --network none "$NODE_IMAGE" --version
 docker run --rm --platform linux/amd64 --network none "$NODE_IMAGE" run --help
 ```
 
-These commands inspect the image without starting a network. `--version` prints the node version. If `docker pull` fails, check that Docker is running. The `org.opencontainers.image.revision` label holds the source commit. The image is published for `linux/amd64` only, so keep `--platform` on Apple silicon and other ARM hosts.
+The image is published under `public.ecr.aws/l2u2v4a8/asi-chain/node-rust`, and the [catalog](/reference/container-images/) lists the images of the other components. The command needs `curl` and `jq`. A node that is already running does not change when a new build appears. Remove the container and start it again with the image that the command selects.
+
+The commands inspect the image without starting a network. `--version` prints the node version. If `docker pull` fails, check that Docker is running. The `org.opencontainers.image.revision` label holds the source commit. The image is published for `linux/amd64` only, so keep `--platform` on Apple silicon and other ARM hosts.
 
 ## Runtime and Configuration
 
 ::: details Runtime details
 
-The [Dockerfile](https://github.com/asi-alliance/asi-chain-rust-node/blob/7d3455afe56dfbd9fcbcd3b272379b6f40134043/node/Dockerfile) and [entrypoint](https://github.com/asi-alliance/asi-chain-rust-node/blob/7d3455afe56dfbd9fcbcd3b272379b6f40134043/node/docker-entrypoint-rust.sh) define:
+The [Dockerfile](https://github.com/asi-alliance/asi-chain-rust-node/blob/dev/node/Dockerfile) and [entrypoint](https://github.com/asi-alliance/asi-chain-rust-node/blob/dev/node/docker-entrypoint-rust.sh) define:
 
 | Item | Value |
 |---|---|
@@ -51,12 +45,12 @@ unexpected argument '--profile' found
 the argument '--profile <PROFILE>' cannot be used multiple times
 ```
 
-The built-in defaults are in [defaults.conf](https://github.com/asi-alliance/asi-chain-rust-node/blob/7d3455afe56dfbd9fcbcd3b272379b6f40134043/node/src/main/resources/defaults.conf).
+The built-in defaults are in [defaults.conf](https://github.com/asi-alliance/asi-chain-rust-node/blob/dev/node/src/main/resources/defaults.conf).
 
 - The node reads `/var/lib/rnode/f1r3fly.conf` when it exists.
 - `run --config-file /path/to/node.conf` selects a file explicitly and takes priority.
 
-The upstream [shard overrides](https://github.com/asi-alliance/asi-chain-rust-node/blob/7d3455afe56dfbd9fcbcd3b272379b6f40134043/docker/conf/default.conf) show the structure. Do not use the development keys and genesis files from that directory to join another network.
+The upstream [shard overrides](https://github.com/asi-alliance/asi-chain-rust-node/blob/dev/docker/conf/default.conf) show the structure. Do not use the development keys and genesis files from that directory to join another network.
 
 :::
 
@@ -105,5 +99,5 @@ Host mappings are independent of container defaults.
 <DocCard title="Run an Observer" href="/nodes/observer/">Follow TestNet and read chain data</DocCard>
 <DocCard title="Run a Validator" href="/nodes/validator/">Create the key, start the node, fund it and submit the bond</DocCard>
 <DocCard title="Set Up a Private Shard" href="/nodes/private-shard/">Run a node with your own genesis</DocCard>
-<DocCard title="Container Images" href="/reference/container-images/">Tags and digests of the published images</DocCard>
+<DocCard title="Container Images" href="/reference/container-images/">The published images and where to find their tags</DocCard>
 </CardGrid>

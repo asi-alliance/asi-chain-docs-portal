@@ -53,8 +53,9 @@ The values of the network are already filled in. Replace the values in angle bra
 - `STAKE_ATOMIC_UNITS` is the stake in [atomic units](/reference/token-amounts/). The minimum bond is 1000 ASI, which is `1000000000000000000000`.
 
 ```bash
-NODE_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/node-rust@sha256:84a808d5a0c6d32b51e6ad0b06b600166fd31618cb93e9e2a722fe7b8a9b5a8a'
-CLIENT_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/client@sha256:9efdbf3937bc26d2fa0d461b953df5320fc733d138d8e7f2c916ebcae0bcc45c'
+NODE_TAG="$(curl -s https://rpc.testnet.asichain.io/api/status | jq -r .version.node | sed -E 's/.*\(([^)]+)\)/\1/')"
+NODE_IMAGE="public.ecr.aws/l2u2v4a8/asi-chain/node-rust:$NODE_TAG"
+CLIENT_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/client:dev'
 NETWORK_ID='ASItestnet'
 SHARD_NAME='root'
 PUBLIC_HOST='<public IP or DNS name of this machine>'
@@ -235,7 +236,7 @@ docker logs --tail 100 validator
 docker restart validator
 ```
 
-1. To move to a new image, set `NODE_IMAGE` to the new digest from the [image catalog](/reference/container-images/) and run `docker pull --platform linux/amd64 "$NODE_IMAGE"`.
+1. To move to a new image, run the `NODE_IMAGE` command from [Set the Variables](#set-the-variables) again, which selects the build that the network runs, and run `docker pull --platform linux/amd64 "$NODE_IMAGE"`.
 2. Remove the container with `docker rm -f validator`.
 3. Type the password again and run the `docker run -d` command of [Start the Node](#start-the-node). Keep the volume `validator-data`. It holds the key and the node identity.
 

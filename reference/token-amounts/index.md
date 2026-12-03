@@ -85,5 +85,5 @@ The token values are fixed at genesis. A node that joins a network needs the val
 <DocCard title="Functions" href="/wallet-sdk/api-reference/functions/">Convert amounts between ASI and atomic units</DocCard>
 <DocCard title="Wallet CLI" href="/cli/usage/">Raw amounts for the send command</DocCard>
 <DocCard title="Node Image" href="/nodes/image/">Run the Rust node from its image</DocCard>
-<DocCard title="Container Images" href="/reference/container-images/">Image versions, digests and source revisions</DocCard>
+<DocCard title="Container Images" href="/reference/container-images/">The published images and where to find their tags</DocCard>
 </CardGrid>

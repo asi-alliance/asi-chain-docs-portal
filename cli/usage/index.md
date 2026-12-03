@@ -5,8 +5,7 @@ The ASI wallet CLI creates wallets, queries balances, sends tokens and reads and
 ## Published Image
 
 ```text
-public.ecr.aws/l2u2v4a8/asi-chain/wallet-cli:0.1.0-dev.20261125-95d4b635c2b3
-public.ecr.aws/l2u2v4a8/asi-chain/wallet-cli@sha256:cd7a5ed29d1f2d0c55884340e6213f02ed87d6af82032f134cd4c5309672c834
+public.ecr.aws/l2u2v4a8/asi-chain/wallet-cli:dev
 ```
 
 Do not use the `client` image from the node pages here. It is a different tool.
@@ -14,7 +13,7 @@ Do not use the `client` image from the node pages here. It is a different tool.
 To check that the image runs, pull it and show the help text with `--network none`, which needs no network:
 
 ```bash
-WALLET_IMAGE=public.ecr.aws/l2u2v4a8/asi-chain/wallet-cli@sha256:cd7a5ed29d1f2d0c55884340e6213f02ed87d6af82032f134cd4c5309672c834
+WALLET_IMAGE=public.ecr.aws/l2u2v4a8/asi-chain/wallet-cli:dev
 docker pull --platform linux/amd64 "$WALLET_IMAGE"
 docker run --rm --platform linux/amd64 --network none "$WALLET_IMAGE" --help
 docker run --rm --platform linux/amd64 --network none "$WALLET_IMAGE" send --help
@@ -117,7 +116,7 @@ SHARD_ID=my-shard
 The image reads its settings from the environment and keeps wallet files and exports in directories under `/app`. Pass the `.env` file from [Configuration](#configuration) with `--env-file` and mount the directories as volumes:
 
 ```bash
-WALLET_IMAGE=public.ecr.aws/l2u2v4a8/asi-chain/wallet-cli@sha256:cd7a5ed29d1f2d0c55884340e6213f02ed87d6af82032f134cd4c5309672c834
+WALLET_IMAGE=public.ecr.aws/l2u2v4a8/asi-chain/wallet-cli:dev
 mkdir -p credentials exports
 sudo chown 10001:10001 credentials exports
 docker run --rm --platform linux/amd64 \
@@ -174,7 +173,6 @@ The repository pins a nightly Rust toolchain in `rust-toolchain.toml`, and `rust
 ```bash
 git clone --branch dev https://github.com/asi-alliance/asi-chain-wallet-cli.git
 cd asi-chain-wallet-cli
-git checkout --detach 95d4b635c2b30b9db404badf9c2e7c8af450222b
 cargo build --release --locked
 ```
 

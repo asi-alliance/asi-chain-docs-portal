@@ -1,54 +1,47 @@
 # Container Images
 
-Look up the published ASI:Chain container images. Use the versioned tags to identify an artifact and the digests to pin it.
+Look up the published ASI:Chain container images, the tag to pull for each and the source repository.
 
-The node of ASI:Chain TestNet is `node-rust:0.4.46-testnet.20261127-7d3455afe56d`. Pin its digest to join the network, because an observer built from an older revision can reject the blocks of TestNet. The digest is in the list below the table. To run the node, follow [Run an Observer](/nodes/observer/).
+The namespace is `public.ecr.aws/l2u2v4a8/asi-chain/`, and all listed images are `linux/amd64`. Repository paths below are relative to it.
 
-The other images in the table are development builds.
+## Published Images
 
-The namespace is `public.ecr.aws/l2u2v4a8/asi-chain/`, and all listed artifacts are `linux/amd64`.
+| Component | Image | Tag | Source |
+|---|---|---|---|
+| Node | `node-rust` | the build of TestNet, see below | [asi-chain-rust-node](https://github.com/asi-alliance/asi-chain-rust-node/tree/dev) |
+| Indexer | `indexer` | `dev` | [asi-chain-indexer](https://github.com/asi-alliance/asi-chain-indexer/tree/dev) |
+| Explorer frontend | `explorer` | `dev` | [asi-chain-explorer](https://github.com/asi-alliance/asi-chain-explorer/tree/dev) |
+| Wallet frontend | `wallet` | `pre-dev` | [asi-chain-wallet](https://github.com/asi-alliance/asi-chain-wallet/tree/dev) |
+| Faucet frontend | `faucet` | `dev` | [asi-chain-faucet](https://github.com/asi-alliance/asi-chain-faucet/tree/dev) |
+| Faucet API | `faucet-api` | `dev` | [asi-chain-faucet](https://github.com/asi-alliance/asi-chain-faucet/tree/dev) |
+| Wallet CLI | `wallet-cli` | `dev` | [asi-chain-wallet-cli](https://github.com/asi-alliance/asi-chain-wallet-cli/tree/dev) |
+| ASI client | `client` | `dev` | [asi-chain-client](https://github.com/asi-alliance/asi-chain-client/tree/dev) |
 
-Use the versioned tags and digests listed here, not floating tags such as `dev`, which move with every build.
+The `dev` and `pre-dev` tags move with every build of the repository. Each image also has tags with the build date and the source commit, which the ECR gallery lists. The ECR Public gallery at [gallery.ecr.aws/l2u2v4a8](https://gallery.ecr.aws/l2u2v4a8) shows all tags of every image.
 
-## Published Artifacts
+## Node Build of TestNet
 
-Repository paths are relative to the namespace above. Each source link points to the exact application commit. Release packaging can add runtime configuration and provenance to the image, but the application source stays at that commit.
+An observer built from an older revision can reject the blocks of TestNet, and no general tag of `node-rust` points to the build of the network. The node of TestNet reports its image tag in the `version.node` field of `/api/status`, and this command builds the image name from it:
 
-| Component | Image | Source Revision |
-|---|---|---|
-| Node | `node-rust` | [7d3455afe56d](https://github.com/asi-alliance/asi-chain-rust-node/tree/7d3455afe56dfbd9fcbcd3b272379b6f40134043) |
-| Indexer | `indexer` | [69150e125e62](https://github.com/asi-alliance/asi-chain-indexer/tree/69150e125e62360e66f9e7ff2bcf616c07db3854) |
-| Explorer frontend | `explorer` | [0dcafbf3b28c](https://github.com/asi-alliance/asi-chain-explorer/tree/0dcafbf3b28c898c907996c33cb679b65edf54c1) |
-| Wallet frontend | `wallet` | [b2e3a45f70d1](https://github.com/asi-alliance/asi-chain-wallet/tree/b2e3a45f70d17c05979de38290d7a4fb7e8c42dd) |
-| Faucet frontend | `faucet` | [d2d271d27e93](https://github.com/asi-alliance/asi-chain-faucet/tree/d2d271d27e93936624e5ed3c6e0e4200605a6299) |
-| Faucet API | `faucet-api` | [0487b1f366a6](https://github.com/asi-alliance/asi-chain-faucet/tree/0487b1f366a6f42b4c715d89a5f2668069edde06) |
-| Wallet CLI | `wallet-cli` | [95d4b635c2b3](https://github.com/asi-alliance/asi-chain-wallet-cli/tree/95d4b635c2b30b9db404badf9c2e7c8af450222b) |
-| ASI client | `client` | [2fedf97e66a5](https://github.com/asi-alliance/asi-chain-client/tree/2fedf97e66a56b7a0b4cce06eb546d36c221b58e) |
-
-Each line below gives the repository, the versioned tag and the manifest digest of one artifact, in the order of the table. The end of each tag matches the commit in the Source column.
-
-```text
-node-rust:0.4.46-testnet.20261127-7d3455afe56d@sha256:84a808d5a0c6d32b51e6ad0b06b600166fd31618cb93e9e2a722fe7b8a9b5a8a
-indexer:1.0.0-dev.20261113-69150e125e62@sha256:ceb270182ac547eb2fc39776ed399ba36ef993fc3c5d3f4e55cd585dbaf2db35
-explorer:0.1.0-dev.20261112-0dcafbf3b28c@sha256:9b0f3a41e81c1814d330cac4d15bfa5d21972d39a2a622c3da6b1bca02869de0
-wallet:0.2.0-dev.20261102-b2e3a45f70d1@sha256:b4222f3676cb24a2c7c20fdd805aa46e5744ad2c867ff25f67e1c96554f3afa7
-faucet:0.1.0-dev.20261111-d2d271d27e93@sha256:8dee8d04ab9b230c052ec79c20fafd7f72af1cf7dcdf8ee1ab30a9eb044271df
-faucet-api:0.1.0-dev.20261112-0487b1f366a6@sha256:e0fd2cf9262004af88428bdd5d6e0db5d0d4f162d2adf3f59c96b101323e7c35
-wallet-cli:0.1.0-dev.20261125-95d4b635c2b3@sha256:cd7a5ed29d1f2d0c55884340e6213f02ed87d6af82032f134cd4c5309672c834
-client:0.3.1-rust-dev.20261124-2fedf97e66a5@sha256:9efdbf3937bc26d2fa0d461b953df5320fc733d138d8e7f2c916ebcae0bcc45c
+```bash
+NODE_TAG="$(curl -s https://rpc.testnet.asichain.io/api/status | jq -r .version.node | sed -E 's/.*\(([^)]+)\)/\1/')"
+NODE_IMAGE="public.ecr.aws/l2u2v4a8/asi-chain/node-rust:$NODE_TAG"
+echo "$NODE_IMAGE"
 ```
+
+To run the node, follow [Run an Observer](/nodes/observer/).
 
 ## Pull and Inspect
 
-For example, pull the published indexer artifact:
+For example, pull the indexer image:
 
 ```bash
-IMAGE=public.ecr.aws/l2u2v4a8/asi-chain/indexer@sha256:ceb270182ac547eb2fc39776ed399ba36ef993fc3c5d3f4e55cd585dbaf2db35
+IMAGE=public.ecr.aws/l2u2v4a8/asi-chain/indexer:dev
 docker pull --platform linux/amd64 "$IMAGE"
 docker image inspect "$IMAGE" --format '{{json .Config.Labels}}'
 ```
 
-Anonymous pulls do not require AWS credentials. The ECR Public gallery at [gallery.ecr.aws/l2u2v4a8](https://gallery.ecr.aws/l2u2v4a8) also exposes the public registry. Verify the source and revision labels and the selected digest before writing a deployment manifest. Avoid mutable tags such as `dev`.
+Anonymous pulls do not require AWS credentials. The source and revision labels show which commit the image was built from. To pin a deployment to one build, read its digest with `docker image inspect "$IMAGE" --format '{{index .RepoDigests 0}}'` and use `image@sha256:...` in your own manifest.
 
 ## Runtime Configuration
 

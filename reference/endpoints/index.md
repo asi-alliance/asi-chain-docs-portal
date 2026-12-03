@@ -44,7 +44,7 @@ curl -s https://rpc.testnet.asichain.io/validator/api/status
 | Bootstrap | `rnode://4cadd9886def799dae30129419dd9fbd15da5dad@bootstrap.p2p.testnet.asichain.io?protocol=40400&discovery=40404` |
 | Node image | See [Container Images](/reference/container-images/) |
 
-The fees are explained on [Token Amounts](/reference/token-amounts/#fees), and the image tag and digest are on [Container Images](/reference/container-images/).
+The fees are explained on [Token Amounts](/reference/token-amounts/#fees), and the node image command is on [Container Images](/reference/container-images/).
 
 ## Wallet and SDK Roles
 
@@ -65,5 +65,5 @@ Deploys go to `POST /api/deploy` on `ValidatorURL`. The wallet does not fall bac
   <DocCard title="Get TestNet ASI" href="/quick-start/get-asi/">Request tokens through the faucet</DocCard>
   <DocCard title="Custom Network Connection" href="/wallet/custom-network/">Set the three addresses for a network of your own</DocCard>
   <DocCard title="Wallet SDK" href="/wallet-sdk/overview/">Connect to a network from TypeScript</DocCard>
-  <DocCard title="Container Images" href="/reference/container-images/">Published images, tags and digests</DocCard>
+  <DocCard title="Container Images" href="/reference/container-images/">The published images and their tags</DocCard>
 </CardGrid>
