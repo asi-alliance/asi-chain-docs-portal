@@ -26,9 +26,9 @@ The package ships ES module and CommonJS builds with type declarations. The exam
 
 `Client.create` takes a map from network name to network config. Every network needs four fields.
 
-- `ValidatorURL` is the node that receives deploys.
+- `ValidatorURL` is the [validator](/reference/glossary/#validator) node that receives [deploys](/reference/glossary/#deploy).
 - `ReadOnlyURL` is the node that answers block and deploy reads.
-- `IndexerURL` is the GraphQL indexer that serves transaction history.
+- `IndexerURL` is the GraphQL [indexer](/reference/glossary/#indexer) that serves transaction history.
 - `nodeApiProfile` selects the request format of the node, `NodeApiProfile.SCALA` or `NodeApiProfile.RUST`.
 
 `nodeApiProfile` has no default. A missing or unknown value makes `Client.create` throw, because a guessed profile would send Scala-shaped requests to a Rust node.
@@ -131,7 +131,7 @@ await client.close();
 
 ### Send a Transfer
 
-A transfer needs a compatible node and an account with funds, so this example is a function that you call yourself. `transfer` returns the deploy id at once, and the `subscribe` callbacks follow the deploy until the node confirms it. Amounts are `bigint` values in atomic units, the smallest unit of ASI (see [Token Amounts](/reference/token-amounts/)). ASI has 18 decimal places, so the example passes `18` to the conversion functions.
+A transfer needs a compatible node and an account with funds, so this example is a function that you call yourself. `transfer` returns the deploy id at once, and the `subscribe` callbacks follow the deploy until the node confirms it. Amounts are `bigint` values in [atomic units](/reference/glossary/#atomic-units), the smallest unit of ASI (see [Token Amounts](/reference/token-amounts/)). ASI has 18 decimal places, so the example passes `18` to the conversion functions.
 
 ```ts
 import {

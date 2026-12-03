@@ -250,7 +250,7 @@ toAtomicAmount(amount: number | string): bigint
 getTransferGasReserve(): bigint
 ```
 
-`getBalance` returns the total balance of an address on the current network. `getAvailableBalance` subtracts the funds that pending reservations hold. Amounts are `bigint` values in atomic units.
+`getBalance` returns the total balance of an address on the current network. `getAvailableBalance` subtracts the funds that pending reservations hold. Amounts are `bigint` values in [atomic units](/reference/glossary/#atomic-units).
 
 The conversion methods use `nativeTokenDecimals` of the current network, an integer from 0 to 18. It defaults to 8 and the SDK does not read it from the node, while ASI has 18 decimal places. Without `nativeTokenDecimals: 18` in the config of an ASI network, the methods give amounts that are off by a factor of 10^10. The `amount` and `gasCost` of pending entries in `getTransactionsHistory` use the same decimals.
 
@@ -378,7 +378,7 @@ Use it when you submit the deploy yourself, and pair it with `addTransactionRese
 
 `phloLimit`, `phloPrice` and `shardId` are optional. The defaults are:
 
-- for `phloLimit`, `DEFAULT_PHLO_LIMIT`, or the maximum phlo limit of the node if that is lower
+- for `phloLimit`, `DEFAULT_PHLO_LIMIT`, or the maximum [phlo](/reference/glossary/#phlo) limit of the node if that is lower
 - for `phloPrice`, the minimum phlo price that the node reports in its status, and `DEFAULT_PHLO_PRICE` only while the SDK has not read that status
 - the shard `"root"`
 
@@ -403,7 +403,7 @@ getMaxPhloLimit(): Promise<bigint | null>
 
 `getMinPhloPrice` and `getMaxPhloLimit` return the minimum phlo price and the maximum phlo limit that the node reports in its status. `getMaxPhloLimit` resolves to `null` when the node reports no maximum.
 
-`exploreDeploy` runs read-only Rholang and needs no password. `watchDeploy` polls the status of a deploy and returns `{ cancel, done }`, where `done` is a promise of the `IDeployConfirmedResult`.
+`exploreDeploy` runs read-only [Rholang](/reference/glossary/#rholang) and needs no password. `watchDeploy` polls the status of a deploy and returns `{ cancel, done }`, where `done` is a promise of the `IDeployConfirmedResult`.
 
 ## Reservations
 
