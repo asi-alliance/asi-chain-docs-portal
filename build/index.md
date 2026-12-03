@@ -1,6 +1,6 @@
 # Build on ASI:Chain
 
-Use the Wallet SDK to sign and send transactions from TypeScript code. Use the Wallet CLI to create wallets, check balances and send tokens from a terminal. Start with the Wallet CLI to try ASI:Chain from a terminal, or with the Wallet SDK if you write TypeScript.
+Use the Wallet SDK to sign and send transactions from TypeScript code, or the Wallet CLI to create wallets, check balances and send tokens from a terminal. Start with the CLI to try ASI:Chain without writing code.
 
 ## Tools
 

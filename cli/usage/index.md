@@ -1,6 +1,6 @@
 # Wallet CLI
 
-The ASI wallet CLI creates wallets, queries balances, sends tokens and reads and exports deploy history from a terminal. Run it from the published image or build it from source.
+The Wallet CLI creates wallets, shows balances, sends tokens and exports the deploy history from a terminal. It talks to a Rust node, so you set the node addresses in a `.env` file first. Run it from the published image or build it from source.
 
 ## Published Image
 
@@ -25,12 +25,12 @@ The CLI works with the HTTP and gRPC API of a Rust node, such as one started fro
 
 Create a private `.env` file in your working directory. Use the block from [TestNet](#testnet) or [Private Shard](#private-shard) below. The CLI has no default node addresses, and every command, including `create`, stops at startup if these four values are missing:
 
-- `VALIDATOR_GRPC_URL`, the gRPC endpoint of a validator, which `send` uses to submit the deploy.
+- `VALIDATOR_GRPC_URL`, the gRPC endpoint of a [validator](/reference/glossary/#validator), which `send` uses to submit the [deploy](/reference/glossary/#deploy).
 - `VALIDATOR_HTTP_URL`, the HTTP endpoint of the same validator.
-- `OBSERVER_HTTP_URL`, the HTTP endpoint of a read-only node. `balance` queries it, and `send` uses it to confirm finalization. A Rust validator answers balance queries with `HTTP 400 (readonly_node_required)`.
+- `OBSERVER_HTTP_URL`, the HTTP endpoint of a read-only node ([observer](/reference/glossary/#observer)). `balance` queries it, and `send` uses it to confirm finalization. A Rust validator answers balance queries with `HTTP 400 (readonly_node_required)`.
 - `OUTPUT_DIR`, the directory with `wallet_info.json`.
 
-Without them the CLI prints `Error loading configuration: VALIDATOR_HOST is not set`. If only a validator address is missing, the message names `VALIDATOR_HOST` even when you meant to set `VALIDATOR_GRPC_URL`. A missing observer address is reported as `OBSERVER_HOST`.
+If a validator address is missing, the CLI prints `Error loading configuration: VALIDATOR_HOST is not set`. The message names `VALIDATOR_HOST` even if you use `VALIDATOR_GRPC_URL`. A missing observer address is reported as `OBSERVER_HOST`. The CLI reads `.env` from the directory where you run it.
 
 Instead of a URL you can set a host and a port:
 
@@ -64,7 +64,7 @@ With a value that breaks these rules, the CLI stops at startup before it sends a
 
 The HTTP ports are mapped separately from the gRPC port. HTTPS URLs use TLS, and `NODE_CA_CERT` points to a private CA certificate.
 
-`GRAPHQL_URL` is needed only by `history` and `export`. The CLI opens it as a GraphQL WebSocket, so it must start with `ws://` or `wss://`, and the endpoint has to accept the `graphql-ws` protocol.
+`GRAPHQL_URL` is needed only by `history` and `export`. It is the GraphQL [indexer](/reference/glossary/#indexer) that serves transaction history. The CLI opens it as a GraphQL WebSocket, so it must start with `ws://` or `wss://`, and the endpoint has to accept the `graphql-ws` protocol.
 
 With an `https://` URL both commands end with `Failed to connect to WebSocket`. Do not use a URL that carries an admin secret.
 
@@ -76,7 +76,9 @@ If the endpoint reports an error, sends an invalid response or closes early, `ex
 
 ### TestNet
 
-On ASI:Chain TestNet, `create` and `balance` work from any machine. Get ASI for the wallet address from the [faucet](/faucet/usage/) first. `balance` reads the public observer API and prints the balance in atomic units, which the CLI calls `dust`, and in ASI:
+On ASI:Chain TestNet, `create`, `balance`, `history` and `export` work from any machine. Get ASI for the wallet address from the [faucet](/faucet/usage/) first. `balance` reads the public observer API and prints the balance in [atomic units](/reference/glossary/#atomic-units), which the CLI calls `dust`, and in ASI.
+
+`VALIDATOR_GRPC_URL` must hold a valid URL, but `balance` does not connect to it, so the placeholder `http://validator.example:40401` is enough. Replace it with a real validator only when you use `send`.
 
 ```env [.env]
 VALIDATOR_GRPC_URL=http://validator.example:40401
@@ -85,16 +87,15 @@ OBSERVER_HTTP_URL=https://rpc.testnet.asichain.io
 OUTPUT_DIR=./credentials
 EXPECTED_TOKEN_SYMBOL=ASI
 SHARD_ID=root
+GRAPHQL_URL=wss://explorer.testnet.asichain.io/v1/graphql
 ```
-
-`VALIDATOR_GRPC_URL` must hold a valid URL, but `balance` does not connect to it, so the placeholder `http://validator.example:40401` is enough.
 
 ```text
 Wallet balance: 100000000000000000000 dust
 Native balance: 100 ASI
 ```
 
-To try `send`, use a [private shard](#private-shard). To see the transfer history of an address, open the address in the [explorer](/explorer/usage/#wallet-address).
+To try `send`, use a [private shard](#private-shard). You can also see the transfer history of an address in the [explorer](/explorer/usage/#wallet-address).
 
 ### Private Shard
 
@@ -150,7 +151,7 @@ The container runs as UID `10001`, and the `chown` makes both directories writab
 
 ## Build from Source
 
-Skip this section if you use the published image. The steps below build the same commit from source.
+Skip this section if you use the published image. The steps below build the `dev` branch from source.
 
 <Steps>
 
@@ -194,6 +195,10 @@ Run these from the source directory after a build. With the image, replace `./ta
 ./target/release/asi-chain-wallet-cli export --format json --limit 10
 ```
 
+`history` prints the last deploys of the wallet address (`--limit <n>`, default 10) and keeps running to show new ones. Stop it with Ctrl+C.
+
+`export` takes `--format json` (default) or `--format csv`, `--output <path>` and `--limit <n>` (default 100). Without `--output` it writes `exports/<timestamp>.json` or `.csv`.
+
 `create --save` prints the private key and writes the wallet credentials to a file under `OUTPUT_DIR`. Protect both the printed output and the file. On Unix the file is created with owner-only permissions.
 
 `create --save` does not replace an existing `wallet_info.json` and stops with `Could not save a new wallet`, so choose another `OUTPUT_DIR` for a second wallet.
@@ -205,10 +210,10 @@ Run these from the source directory after a build. With the image, replace `./ta
 
 `balance`, `history` and `export` only need a matching `public_key` and `address`, so a watch-only `wallet_info.json` without `private_key` is enough for them.
 
-To send tokens, pass the recipient address and the amount in atomic units, the smallest unit, which the CLI prints as `dust`:
+`--amount` takes an integer greater than zero in atomic units (`dust`). ASI has 18 decimal places, so 1 ASI is `1000000000000000000`. See [Token Amounts](/reference/token-amounts/).
 
 ```bash
-asi-chain-wallet-cli send --to <RECIPIENT_ADDRESS> --amount <RAW_INTEGER_AMOUNT>
+./target/release/asi-chain-wallet-cli send --to <RECIPIENT_ADDRESS> --amount <AMOUNT_IN_ATOMIC_UNITS>
 ```
 
 | ASI Amount | Amount in Atomic Units (18 Decimals) |
@@ -216,10 +221,6 @@ asi-chain-wallet-cli send --to <RECIPIENT_ADDRESS> --amount <RAW_INTEGER_AMOUNT>
 | 0.5 | `500000000000000000` |
 | 1 | `1000000000000000000` |
 | 10 | `10000000000000000000` |
-
-ASI has 18 decimal places. See [Token Amounts](/reference/token-amounts/).
-
-Give amounts as exact integers greater than zero.
 
 `send` checks the balance first and prints `Deploy ID: <id>` before it submits, so you have the ID even if the connection drops.
 
@@ -229,12 +230,12 @@ When the node refuses the deploy, the error starts with `Transfer not accepted f
 
 - `Cause: deployer_share`, the queue limit for your deployer is full. Only retry the same signed deploy, because running `send` again signs a new transfer.
 - `Cause: validator`, the queue is full for that reason. Wait, then run `send` again, which signs with a current block height.
-- `Cause: validator_idle`, `Cause: shard` and `Cause: storage` mean the same, so wait and run `send` again.
+- `Cause: validator_idle`, `Cause: shard` and `Cause: storage` need the same action as `Cause: validator`: wait, then run `send` again.
 
 Add `--retry-deployer-share` to let `send` handle the first case. On a `deployer_share` refusal that carries a retry time, it waits and sends the same signed transfer once more. If the transfer would expire before the wait ends, it skips the retry and shows the original error. Other refusals are never retried.
 
 ```bash
-asi-chain-wallet-cli send --to <RECIPIENT_ADDRESS> --amount <RAW_INTEGER_AMOUNT> --retry-deployer-share
+./target/release/asi-chain-wallet-cli send --to <RECIPIENT_ADDRESS> --amount <AMOUNT_IN_ATOMIC_UNITS> --retry-deployer-share
 ```
 
 A deploy that fails after the queue accepted it ends with one of these errors:
