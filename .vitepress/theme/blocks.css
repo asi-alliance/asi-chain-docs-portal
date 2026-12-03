@@ -474,3 +474,150 @@
   border-top: 1px solid var(--vp-c-divider);
   font-size: 13px;
 }
+
+/* Panel wraps a heading and its text in the same box as DocCard and the home tiles, without the hover, because
+   a panel is not a link. A topic panel (with an icon) holds questions as ### headings; a card holds one
+   problem with #### parts. The selectors repeat .vp-doc so they win over the page heading rules. */
+.vp-doc .asi-panel {
+  margin: 24px 0;
+  padding: 24px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: var(--ds-r-md);
+  background-color: var(--vp-c-bg-soft);
+}
+
+@media (max-width: 640px) {
+  .vp-doc .asi-panel {
+    padding: 16px;
+  }
+}
+
+.vp-doc .asi-panel > :first-child {
+  margin-top: 0;
+}
+
+.vp-doc .asi-panel > :last-child {
+  margin-bottom: 0;
+}
+
+.vp-doc .asi-panel > h2,
+.vp-doc .asi-panel > h3:first-child {
+  margin: 0 0 16px;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.vp-doc .asi-panel > h4 {
+  margin: 24px 0 8px;
+}
+
+.vp-doc .asi-panel > h4:first-of-type {
+  margin-top: 16px;
+}
+
+/* The icon is the 24 px green square of the sidebar group titles. */
+.vp-doc .asi-panel-topic > h2 {
+  position: relative;
+  padding-left: 36px;
+}
+
+.vp-doc .asi-panel-topic > h2::before,
+.vp-doc .asi-panel-topic > h2::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+}
+
+.vp-doc .asi-panel-topic > h2::before {
+  left: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background-color: var(--vp-c-brand-soft);
+}
+
+.vp-doc .asi-panel-topic > h2::after {
+  left: 4px;
+  top: 8px;
+  width: 16px;
+  height: 16px;
+  background-color: var(--vp-c-brand-1);
+  -webkit-mask: var(--asi-panel-icon) center / contain no-repeat;
+  mask: var(--asi-panel-icon) center / contain no-repeat;
+}
+
+/* A question is plain text weight 600, not the monospace heading font, and the first one sits right under
+   the title. */
+.vp-doc .asi-panel-topic > h3 {
+  margin: 0;
+  padding: 16px 0 4px;
+  border-top: 1px solid var(--vp-c-divider);
+  font-family: var(--vp-font-family-base);
+  font-size: 17px;
+  line-height: 28px;
+  font-weight: 600;
+}
+
+.vp-doc .asi-panel-topic > h2 + h3 {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.vp-doc .asi-panel-topic > p,
+.vp-doc .asi-panel-topic > ul,
+.vp-doc .asi-panel-topic > ol,
+.vp-doc .asi-panel-topic > div[class*='language-'] {
+  margin: 4px 0 16px;
+}
+
+.vp-doc .asi-panel-topic > :last-child {
+  margin-bottom: 0;
+}
+
+/* Index of links under the lead: plain links with gaps, wrapping on a narrow screen. */
+.vp-doc .asi-topic-index ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vp-doc .asi-topic-index li,
+.vp-doc .asi-topic-index li + li {
+  margin: 0;
+}
+
+.vp-doc .asi-topic-index {
+  margin: 24px 0 8px;
+}
+
+.vp-doc .asi-topic-index-title {
+  margin: 0 0 4px;
+  font-size: 14px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--vp-c-text-2);
+}
+
+.vp-doc .asi-topic-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 32px;
+  margin: 24px 0 8px;
+}
+
+.vp-doc .asi-topic-columns .asi-topic-index {
+  margin: 0;
+}
+
+.vp-doc .asi-topic-columns .asi-topic-index ul {
+  flex-direction: column;
+}
+
+@media (max-width: 640px) {
+  .vp-doc .asi-topic-columns {
+    grid-template-columns: 1fr;
+  }
+}
