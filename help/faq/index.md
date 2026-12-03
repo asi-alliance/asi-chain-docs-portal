@@ -2,6 +2,20 @@
 
 Answers to common questions about TestNet tokens, wallets, the faucet, the explorer, nodes and the Wallet CLI.
 
+<TopicIndex>
+
+- [Getting Started](#getting-started)
+- [Wallet and Keys](#wallet-and-keys)
+- [Faucet](#faucet)
+- [Explorer](#explorer)
+- [Nodes](#nodes)
+- [Tools](#tools)
+- [Bridge](#bridge)
+
+</TopicIndex>
+
+<Panel icon="rocket">
+
 ## Getting Started
 
 ### What Are TestNet Tokens?
@@ -15,6 +29,10 @@ Start at [Get Started](/quick-start/). It has one path for using the network, on
 ### What Does an ASI Address Look Like?
 
 It starts with `1111`. Copy it from the wallet.
+
+</Panel>
+
+<Panel icon="key-round">
 
 ## Wallet and Keys
 
@@ -42,6 +60,10 @@ An ordinary transfer costs about 0.035 ASI (348,944 phlo at the minimum price). 
 
 The wallet refreshes account data every 30 seconds.
 
+</Panel>
+
+<Panel icon="droplet">
+
 ## Faucet
 
 ### How Do I Get Test Tokens?
@@ -56,6 +78,10 @@ There is no fixed waiting time. While your earlier request is pending, a new req
 
 Look the transfer up in the [explorer](/explorer/usage/) by the deploy ID that the faucet page shows, and do not ask again until you have. [The Tokens Have Not Arrived](/help/troubleshooting/#the-tokens-have-not-arrived) explains what to do next.
 
+</Panel>
+
+<Panel icon="search">
+
 ## Explorer
 
 ### What Does the Explorer Show?
@@ -65,6 +91,10 @@ Blocks, transactions, validators and network statistics. See [ASI Block Explorer
 ### Where Does the Explorer Get Its Data?
 
 From a separate [indexer](/reference/glossary/#indexer). See [Technical Architecture](/architecture/).
+
+</Panel>
+
+<Panel icon="server">
 
 ## Nodes
 
@@ -96,17 +126,27 @@ Yes. An [observer](/reference/glossary/#observer) is a node that starts without 
 
 [Exploratory deploys](/reference/glossary/#exploratory-deploy), which balance queries use, run only on a read-only node.
 
+</Panel>
+
+<Panel icon="wrench">
+
 ## Tools
 
 ### What Amount Does the Wallet CLI Expect?
 
 An integer in atomic units. With ASI's 18 decimal places, `1000000000000000000` is one ASI. See [Token Amounts](/reference/token-amounts/). Keep the exact integer. See [Wallet CLI](/cli/usage/).
 
+</Panel>
+
+<Panel icon="arrow-left-right">
+
 ## Bridge
 
 ### What Does the Bridge Do?
 
 The bridge moves ASI between ASI:Chain TestNet and Ethereum Sepolia. The [Bridge](/bridge/) page explains how a transfer runs and which limits apply.
+
+</Panel>
 
 ## More Help
 
