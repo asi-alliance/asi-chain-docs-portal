@@ -234,5 +234,5 @@ TestNet is built into the wallet, so it does not appear on this page and cannot 
 <DocCard title="Get TestNet ASI" href="/quick-start/get-asi/">Request test tokens for your address</DocCard>
 <DocCard title="Custom Network Connection" href="/wallet/custom-network/">Connect the wallet to your own node</DocCard>
 <DocCard title="ASI Block Explorer" href="/explorer/usage/">Look up blocks and transactions</DocCard>
-<DocCard title="Wallet Source" href="https://github.com/asi-alliance/asi-chain-wallet">github.com/asi-alliance/asi-chain-wallet</DocCard>
+<DocCard title="Wallet Source" href="https://github.com/asi-alliance/asi-chain-wallet/tree/dev">github.com/asi-alliance/asi-chain-wallet</DocCard>
 </CardGrid>
