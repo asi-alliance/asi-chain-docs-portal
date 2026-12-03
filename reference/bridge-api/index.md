@@ -47,6 +47,12 @@ The response is one long line. This is its main content, with the addresses, lon
         "bridgeUri": "...", "endpointUri": "...", "vaultAddress": "..."
       },
       {
+        "key": "baseSepolia", "kind": "evm", "routeId": "84532", "localDecimals": "18",
+        "rpcUrl": "https://sepolia.base.org",
+        "bridgeAddress": "...", "endpointAddress": "...",
+        "tokenAddress": "...", "vaultAddress": "..."
+      },
+      {
         "key": "sepolia", "kind": "evm", "routeId": "11155111", "localDecimals": "18",
         "rpcUrl": "https://ethereum-sepolia-rpc.publicnode.com",
         "bridgeAddress": "...", "endpointAddress": "...",
@@ -54,6 +60,8 @@ The response is one long line. This is its main content, with the addresses, lon
       }
     ],
     "routes": [
+      { "source": "asi", "destination": "baseSepolia" },
+      { "source": "baseSepolia", "destination": "asi" },
       { "source": "asi", "destination": "sepolia" },
       { "source": "sepolia", "destination": "asi" }
     ],
@@ -61,6 +69,10 @@ The response is one long line. This is its main content, with the addresses, lon
       {
         "key": "asi-asi", "asset": "asi", "chain": "asi", "status": "active",
         "maxSharedAmount": "1000000000000000000000", "available": true
+      },
+      {
+        "key": "asi-basesepolia", "asset": "asi", "chain": "baseSepolia", "status": "active",
+        "maxSharedAmount": "1000000000000000000", "available": true
       },
       {
         "key": "asi-sepolia", "asset": "asi", "chain": "sepolia", "status": "active",
@@ -76,15 +88,15 @@ Each entry of `chains` describes one network.
 
 | Field | Meaning |
 |---|---|
-| `key` | Name of the network in the other responses: `asi` or `sepolia` |
+| `key` | Name of the network in the other responses: `asi`, `baseSepolia` or `sepolia` |
 | `kind` | `asi` for ASI:Chain and `evm` for an EVM network |
-| `routeId` | `0` for ASI:Chain and the chain ID for an EVM network, `11155111` for Ethereum Sepolia |
+| `routeId` | `0` for ASI:Chain and the chain ID for an EVM network, `84532` for Base Sepolia and `11155111` for Ethereum Sepolia |
 | `localDecimals` | Decimals of the asset on that network |
 | `observerUrl`, `validatorUrl` | HTTP API of the ASI:Chain node for reads and for deploys |
 | `rpcUrl` | JSON-RPC endpoint of the EVM network |
 | `bridgeUri`, `endpointUri`, `vaultAddress` | Bridge, endpoint and vault contracts on ASI:Chain, as registry names |
 | `bridgeAddress`, `endpointAddress`, `vaultAddress` | Bridge, endpoint and vault contracts on the EVM network |
-| `tokenAddress` | The [ASIb](/reference/glossary/#asib) token contract on the EVM network. |
+| `tokenAddress` | The [ASIb](/reference/glossary/#asib) token contract on the EVM network. It is the same address on `baseSepolia` and `sepolia` |
 
 Other fields of a chain, such as `endpointId`, `sourceAppId` and `destinationAppId`, are identifiers that the bridge uses between its contracts, and a client does not need them to send a transfer.
 
@@ -94,7 +106,7 @@ Other fields of a chain, such as `endpointId`, `sourceAppId` and `destinationApp
 |---|---|
 | `status` | `active` when the bridge accepts transfers |
 | `available` | `true` when the API could check the application, with the reason in `reason` if not |
-| `maxSharedAmount` | The largest amount of one transfer to this network, in atomic units. The limit can differ by network, so read it from your own `/config` response. In the response above it is 1000 ASI for both `asi-asi` and `asi-sepolia` |
+| `maxSharedAmount` | The largest amount of one transfer to this network, in atomic units. The limit differs by network, so read it from your own `/config` response. In the response above it is 1000 ASI for `asi-asi` and `asi-sepolia` and 1 ASI for `asi-basesepolia` |
 | `checkedAt`, `expiresAt` | The time of the check and the time when it expires |
 
 ## Read the Vault Balances
@@ -114,6 +126,14 @@ curl -s https://bridge.testnet.asichain.io/bridge-api/api/v2/liquidity
         "key": "asi", "asset": "asi", "decimals": "18",
         "balance": "111015785112111111111112",
         "totalLocked": "111012674000000000000000",
+        "blockNumber": "...", "blockHash": "...",
+        "checkedAt": "...",
+        "available": true, "stale": false, "reason": ""
+      },
+      {
+        "key": "baseSepolia", "asset": "asi", "decimals": "18",
+        "balance": "98663000000000000000",
+        "totalLocked": "98663000000000000000",
         "blockNumber": "...", "blockHash": "...",
         "checkedAt": "...",
         "available": true, "stale": false, "reason": ""
@@ -148,7 +168,7 @@ The API refreshes the values at most once in 60 seconds. Both `balance` and `tot
 A quote shows the amounts of a transfer before you send it. It takes the source and the destination as `key` values from `/config`, and the amount in atomic units.
 
 ```bash
-curl -s "https://bridge.testnet.asichain.io/bridge-api/api/v2/quote?source=asi&destination=sepolia&amount=1000000000000000"
+curl -s "https://bridge.testnet.asichain.io/bridge-api/api/v2/quote?source=asi&destination=baseSepolia&amount=1000000000000000"
 ```
 
 ```json
@@ -179,22 +199,43 @@ A request that the bridge refuses answers `400` with the code `INVALID_AMOUNT`. 
 
 | Request | Message |
 |---|---|
-| `source=asi&destination=sepolia&amount=1000000000000000000001`, above the limit of 1000 ASI | `Destination amount limit exceeded` |
+| `source=asi&destination=baseSepolia&amount=1000000000000000001`, above the limit of 1 ASI | `Destination amount limit exceeded` |
 | `amount=0` | `Minimum bridged amount not met` |
 | `amount=1.5` or no `amount` | `Expected a canonical integer string` |
-| `source=asi&destination=asi`, or `source=sepolia&destination=sepolia` | `Route not configured` |
+| `source=asi&destination=asi`, or `source=sepolia&destination=baseSepolia` | `Route not configured` |
 
-The limit is the `maxSharedAmount` of the destination network, so `1000000000000000000000`, which is exactly 1000 ASI, is accepted. The quote checks the limit of one transfer and not the vault balance. A quote that succeeds does not promise that the vault can pay it out.
+The limit is the `maxSharedAmount` of the destination network, so the same amount `1000000000000000001` is accepted for `destination=sepolia`, where the limit is 1000 ASI. The quote checks the limit of one transfer and not the vault balance. A quote that succeeds does not promise that the vault can pay it out.
 
 ## Read the Status of a Transfer
 
 Every transfer has a [message GUID](/reference/glossary/#message-guid). A request with it returns the stage of the transfer.
 
 ```bash
-curl -s https://bridge.testnet.asichain.io/bridge-api/api/v2/messages/<guid>
+curl -s https://bridge.testnet.asichain.io/bridge-api/api/v2/messages/0xc29e6f4518ed94296c93b7235cece4d22fd62c08419c9d2d2f5589f31f9ee2e8
 ```
 
-The response has these fields. In a transfer from ASI:Chain to Ethereum Sepolia, `source_chain_tx_id` is the ID of the lock deploy on ASI:Chain, and `relay_tx_hash` is the payout transaction on Ethereum Sepolia. In a transfer from Ethereum Sepolia to ASI:Chain, the two fields swap networks: `source_chain_tx_id` is an Ethereum Sepolia transaction hash, and `relay_tx_hash` is the ID of the payout deploy on ASI:Chain.
+```json
+{
+  "success": true,
+  "data": {
+    "source_chain": "0",
+    "destination_chain": "84532",
+    "source_tx_hash": "0xc29e6f4518ed94296c93b7235cece4d22fd62c08419c9d2d2f5589f31f9ee2e8",
+    "source_chain_tx_id": "304402205c0f37c3373b0a3b2b715d0c8907588e5e0dae1af8f4b9264f7f755e9a967bc502205164625ea710a888b1c210a4737f6819680b3ea39fdea2cba11a1c17c0436b29",
+    "source_block_number": "1559",
+    "relay_tx_hash": "0xb091a6c9e3f22639b014b41cda0cb4ebb0903a07be49e5474dea2345ace97a3a",
+    "relayed": true,
+    "endpoint_receive_tx_hash": "0xd2e95e17e22f7fab25c05823dce0630fae4f4a7c27d26fbfe0b7ae9653c31c47",
+    "relay_hash_status": "confirmed",
+    "relayed_at": "...",
+    "proofCount": 2,
+    "status": "relayed"
+  },
+  "meta": { "timestamp": "..." }
+}
+```
+
+This is a transfer from ASI:Chain to Base Sepolia, so `source_chain_tx_id` is the ID of the lock deploy on ASI:Chain, and `relay_tx_hash` is the payout transaction on Base Sepolia. In a transfer from Base Sepolia to ASI:Chain, the two fields swap networks: `source_chain_tx_id` is a Base Sepolia transaction hash, and `relay_tx_hash` is the ID of the payout deploy on ASI:Chain.
 
 | Field | Meaning |
 |---|---|

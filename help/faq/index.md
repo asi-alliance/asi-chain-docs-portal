@@ -108,9 +108,9 @@ An integer in atomic units. With ASI's 18 decimal places, `1000000000000000000` 
 
 ## Bridge
 
-### How Do I Move ASI to Ethereum Sepolia?
+### How Do I Move ASI to Base Sepolia or Ethereum Sepolia?
 
-The bridge moves ASI between ASI:Chain TestNet and Ethereum Sepolia. See [Bridge](/bridge/).
+The bridge moves ASI between ASI:Chain TestNet and these two networks. See [Bridge](/bridge/).
 
 ## More Help
 
