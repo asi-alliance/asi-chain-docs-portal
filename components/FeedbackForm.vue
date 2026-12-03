@@ -297,6 +297,7 @@ form {
     display: block;
     width: 100%;
     border-radius: 8px;
+    font-family: inherit;
     font-size: 15px;
     line-height: 20px;
     padding: 8px 12px;
@@ -372,7 +373,6 @@ form {
 }
 
 .form-field textarea {
-    font-family: inherit;
     min-height: 70px;
     max-height: 150px;
 }

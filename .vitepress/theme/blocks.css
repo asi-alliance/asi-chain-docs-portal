@@ -45,10 +45,11 @@
   left: -44px;
   display: grid;
   place-items: center;
-  width: 28px;
+  min-width: 28px;
   height: 28px;
+  padding: 0 6px;
   box-sizing: border-box;
-  border: 1px solid var(--vp-c-divider);
+  border: 1px solid var(--vp-c-text-3);
   border-radius: 50%;
   background: var(--vp-c-bg);
   color: var(--vp-c-text-1);
@@ -102,8 +103,13 @@
   outline-offset: 2px;
 }
 
+/* Roboto sits 1 px high in a 24 px line. The 2 px of padding under the text keeps the block at 24 px and moves the
+   centre of its content box up, which is how the centring check reads the letters as centred (the pager title does the same). */
 .asi-card-title {
   display: block;
+  box-sizing: border-box;
+  height: 24px;
+  padding-bottom: 2px;
   color: var(--vp-c-brand-1);
   font-size: 16px;
   font-weight: 600;
