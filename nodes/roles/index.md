@@ -1,28 +1,23 @@
 # Shard and Node Roles
 
-Read this page to see how the roles of a node differ before you choose one. A shard is one network of nodes that handles peer connectivity, consensus, execution and persistent state. Its genesis, native token, active bonded validator set and admission policy are specific to each network. Each node in a shard plays one of the roles below.
+This page lists the roles a node plays in a [shard](/reference/glossary/#shard), so you can choose one. A shard is a network of nodes that connect to each other, agree on blocks, run code and keep state.
 
 | Role | Meaning | On TestNet |
 |---|---|---|
-| Bootstrap | Entry point for joining peers; its part in the [genesis ceremony](/architecture/state-diagrams/startup/#launch-modes) depends on its configuration | Run by the network |
-| Validator | Participates in consensus according to active bonded stake | You can run this after you bond |
+| Bootstrap | Entry point for new peers. See [launch modes](/architecture/state-diagrams/startup/#launch-modes) for its part in the genesis | Run by the network |
+| Validator | Participates in consensus according to active bonded stake | You can run this after you bond and the team admits you |
 | Observer | Follows chain state without proposing validator blocks | You can run this |
-| External joining node | Joins an existing shard once the network accepts its configuration and it passes the network's admission and bonding process | The way a new validator joins TestNet |
 
-The same [Rust node image](/nodes/image/) serves the different roles. A role label, a signing key or a running container does not by itself mean that the node is synchronized, has active stake or takes part in canonical finalization. A bootstrap node is not necessarily a bonded validator.
-
-## Applications and Indexing
-
-Applications read chain data through the [explorer](/explorer/usage/) and the [endpoints](/reference/endpoints/). For the internal data flow see [architecture](/architecture/) and [data flow](/architecture/data-flow/).
+The same [Rust node image](/nodes/image/) serves every role. A running container does not mean that the node is synchronized or bonded.
 
 ## Connection Details
 
-TestNet applications and addresses are on [Network Endpoints](/reference/endpoints/). The guides [Run an Observer](/nodes/observer/) and [Run a Validator](/nodes/validator/) hold the bootstrap URI, shard and image of TestNet. A validator also needs the gRPC address of a bonded validator for the bond.
+TestNet addresses are on [Network Endpoints](/reference/endpoints/). The bootstrap URI, shard name and image tag of TestNet are in [Run an Observer](/nodes/observer/) and [Run a Validator](/nodes/validator/). For the internal data flow see [Architecture](/architecture/) and [Data Flow](/architecture/data-flow/).
 
 ## Next Steps
 
 <CardGrid columns="2">
-<DocCard title="Run a Validator" href="/nodes/validator/">Create the key, start the node, fund it and submit the bond</DocCard>
-<DocCard title="Run an Observer" href="/nodes/observer/">Start a read-only Rust node that follows the chain</DocCard>
-<DocCard title="Set Up a Private Shard" href="/nodes/private-shard/">Plan genesis, identities, bonds and token metadata for your own shard</DocCard>
+<DocCard title="Run a Validator" href="/nodes/validator/">Create the key, start the node and submit the bond. Needs admission by the ASI:Chain team and 1001 ASI</DocCard>
+<DocCard title="Run an Observer" href="/nodes/observer/">Follow TestNet and read chain data</DocCard>
+<DocCard title="Set Up a Private Shard" href="/nodes/private-shard/">Start your own test network on one machine, not connected to TestNet</DocCard>
 </CardGrid>
