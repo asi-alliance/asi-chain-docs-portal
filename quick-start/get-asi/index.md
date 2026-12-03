@@ -1,6 +1,6 @@
 # Get TestNet ASI
 
-TestNet ASI is a test token for trying out transfers and contract deployments on the ASI:Chain TestNet. Four steps take you from a new wallet to a balance.
+TestNet ASI is a test token for trying out transfers and contract deployments on the ASI:Chain TestNet. Five steps take you from a new wallet to a balance.
 
 ::: warning TestNet Tokens Have No Value
 TestNet ASI exists for testing only and cannot be exchanged for real currency.
@@ -10,9 +10,15 @@ TestNet ASI exists for testing only and cannot be exchanged for real currency.
 
 <Steps>
 
-### Get an Address
+### Create a Wallet
 
-Open [wallet.testnet.asichain.io](https://wallet.testnet.asichain.io) and click **Create Wallet**. Write down the recovery phrase and set a password when the wallet asks, because the phrase is the only way to restore the wallet. Check that the network selector shows **ASI Chain Testnet** and the status reads **Connected**. Then open **Receive** and click **Copy ASI Address**. The address starts with `1111`. To use an existing wallet, import it instead; the [ASI Wallet](/wallet/usage/) page describes each screen.
+Open [wallet.testnet.asichain.io](https://wallet.testnet.asichain.io) and click **Create Wallet**. Enter an account name and keep 12 words. Click **Show**, write the recovery phrase down and click **I've Saved My Phrase**. Set a password and click **Continue**. The phrase is the only way to restore the wallet.
+
+Already have a wallet? See [Create a Wallet](/wallet/usage/#create-a-wallet) for the import options.
+
+### Copy the Address
+
+Check that the network selector shows **ASI Chain Testnet** and the status reads **Connected**. Open **Receive** and click **Copy ASI Address**. The address starts with `1111`. The [ASI Wallet](/wallet/usage/) page describes each screen.
 
 ### Request Tokens
 
