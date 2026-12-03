@@ -1,6 +1,6 @@
 # Container Images
 
-Look up the published ASI:Chain container images, the tag to pull for each and the source repository.
+Look up the published ASI:Chain container images, the tag to pull for each, the source repository and the variables that the frontend and faucet images read at startup.
 
 The namespace is `public.ecr.aws/l2u2v4a8/asi-chain/`, and all listed images are `linux/amd64`. Repository paths below are relative to it.
 
@@ -8,7 +8,7 @@ The namespace is `public.ecr.aws/l2u2v4a8/asi-chain/`, and all listed images are
 
 | Component | Image | Tag | Source |
 |---|---|---|---|
-| Node | `node-rust` | the build of TestNet, see below | [asi-chain-rust-node](https://github.com/asi-alliance/asi-chain-rust-node/tree/dev) |
+| Node | `node-rust` | see below | [asi-chain-rust-node](https://github.com/asi-alliance/asi-chain-rust-node/tree/dev) |
 | Indexer | `indexer` | `dev` | [asi-chain-indexer](https://github.com/asi-alliance/asi-chain-indexer/tree/dev) |
 | Explorer frontend | `explorer` | `dev` | [asi-chain-explorer](https://github.com/asi-alliance/asi-chain-explorer/tree/dev) |
 | Wallet frontend | `wallet` | `pre-dev` | [asi-chain-wallet](https://github.com/asi-alliance/asi-chain-wallet/tree/dev) |
@@ -21,15 +21,7 @@ The `dev` and `pre-dev` tags move with every build. The Source column shows wher
 
 ## Node Build of TestNet
 
-An observer built from an older revision can reject the blocks of TestNet, and no general tag of `node-rust` points to the build of the network. The node of TestNet reports its image tag in the `version.node` field of `/api/status`, and this command builds the image name from it:
-
-```bash
-NODE_TAG="$(curl -s https://rpc.testnet.asichain.io/api/status | jq -r .version.node | sed -E 's/.*\(([^)]+)\)/\1/')"
-NODE_IMAGE="public.ecr.aws/l2u2v4a8/asi-chain/node-rust:$NODE_TAG"
-echo "$NODE_IMAGE"
-```
-
-To run the node, follow [Run an Observer](/nodes/observer/).
+The node image of TestNet has no general tag. Run the command from [Select the Image](/nodes/image/#select-the-image) to get its name, and follow [Run an Observer](/nodes/observer/) to run the node.
 
 ## Pull and Inspect
 
@@ -41,7 +33,7 @@ docker pull --platform linux/amd64 "$IMAGE"
 docker image inspect "$IMAGE" --format '{{json .Config.Labels}}'
 ```
 
-Anonymous pulls do not require AWS credentials. The source and revision labels show which commit the image was built from. To pin a deployment to one build, read its digest from `docker image inspect "$IMAGE"` under `RepoDigests` and use `image@sha256:...` in your own manifest.
+Anonymous pulls do not require AWS credentials. The source and revision labels show which commit the image was built from. To pin a deployment to one build, read its digest from the `RepoDigests` field in the output of `docker image inspect` and use `image@sha256:...` in your own manifest.
 
 ## Runtime Configuration
 
@@ -65,7 +57,6 @@ Anonymous pulls do not require AWS credentials. The source and revision labels s
 The other variables behave as follows:
 
 - `REACT_APP_EXPLORER_URL` and `REACT_APP_FAUCET_URL` add optional public links to the wallet.
-- `REACT_APP_RCHAIN_NODE_URL` is accepted by the explorer, but no page of this explorer image calls the node, so the variable can stay unset.
 - `INDEXER_STATUS_URL` is the indexer status endpoint that the explorer proxies to `/api/indexer/status`. It must be an HTTP or HTTPS URL that ends in `/status`. The default is `http://host.docker.internal:9090/status`, and without a reachable indexer the status page of the explorer is unavailable.
 - `REACT_APP_INDEXER_API_URL` is `/api/indexer` by default.
 - `REACT_APP_HASURA_ADMIN_SECRET` and `REACT_APP_AUTH_TOKEN` do not reach the browser, because the explorer sends no admin secret or bearer token. Configure restricted Hasura permissions or a server-side gateway instead.
@@ -88,6 +79,6 @@ The frontend images substitute endpoint URLs at startup. Supply the image-specif
 ## Next Steps
 
 <CardGrid columns="2">
-  <DocCard title="Node Image" href="/nodes/image/">How to run the node image</DocCard>
+  <DocCard title="Node Image" href="/nodes/image/">Image selection, ports and configuration flags</DocCard>
   <DocCard title="Useful Links" href="/reference/links/">Applications, packages and source repositories</DocCard>
 </CardGrid>
