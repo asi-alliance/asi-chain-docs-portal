@@ -4,7 +4,7 @@ Find your symptom below, check it and apply the fix. For the wallet and the fauc
 
 <TopicColumns>
 
-<TopicIndex title="Wallet and faucet">
+<TopicIndex title="Wallet and Faucet">
 
 - [Wallet Does Not Show the Balance](#wallet-does-not-show-the-balance)
 - [The Faucet Refuses My Address](#the-faucet-refuses-my-address)
@@ -41,7 +41,7 @@ The wallet is at [wallet.testnet.asichain.io](https://wallet.testnet.asichain.io
 
 #### Fix
 
-- If the transaction is there and finalized, the balance appears after the next refresh. If it is not there after 15 minutes, request the tokens again.
+- If the explorer shows the transaction as finalized, the balance appears after the next refresh. If the explorer does not show it after 15 minutes, request the tokens again.
 - The built-in TestNet entry cannot be edited, and your own network is added with the Custom Network form described on [Custom Network Connection](/wallet/custom-network/).
 
 See [ASI Wallet](/wallet/usage/) for the screens.
@@ -96,7 +96,7 @@ A transfer can fail for several reasons.
 
 #### Fix
 
-For the first two causes, fund the sender or correct the address before you send again. If the result is pending, keep the original deploy ID and check it in the explorer before you send again. A timeout is not proof that the payment failed.
+If the balance is too low, add funds. If the address is wrong, correct it. If the result is pending, keep the original deploy ID and check it in the explorer before you send again. A timeout is not proof that the payment failed.
 
 </Panel>
 
@@ -151,7 +151,7 @@ Read the peer count and the node's own view of the network:
 curl -s http://127.0.0.1:40403/api/status
 ```
 
-A node that has not connected reports `"peers": 0` and `"isReady": false`, and the log repeats `Waiting for first connection...`. A restarted node reconnects only through its configured bootstrap node. If the bootstrap node is down, the log stays on `Waiting for first connection...`.
+A node that has not connected reports `"peers": 0` and `"isReady": false`, and the log repeats `Waiting for first connection...`.
 
 Check these in order.
 
@@ -162,9 +162,11 @@ Check these in order.
 5. `--host` is an address that the other nodes can reach. A joining node must be reachable as well as able to connect out, because the bootstrap node answers the handshake on the advertised address.
 6. TCP `40400` and TCP `40404` are open for peers. Discovery on `40404` uses TCP. Do not open the API and admin ports to fix P2P connectivity.
 
+A restarted node reconnects only through its configured bootstrap node. If the bootstrap node is down, the log stays on `Waiting for first connection...`.
+
 #### Fix
 
-Correct the first setting in the list that does not match. For `--host`:
+Correct the setting that does not match. For `--host`:
 
 - Add `--allow-private-addresses` if the shard uses private or container addresses.
 - Add `--no-upnp` if you forward the ports by hand.
@@ -189,13 +191,13 @@ The route returns `{"ready":true}` with HTTP 200 when the node is up, and `{"rea
 
 The image healthcheck calls `/api/ready` on container port `40403` every 30 seconds, with a 120-second start period.
 
-#### Fix
-
 A joining node reports `unhealthy` until it has a peer and reaches the Running state.
 
 It also reports `unhealthy` after you move the HTTP port with `--api-port-http`, even if the node works.
 
-Keep internal gRPC `40402`, admin HTTP `40405` and `/metrics` private.
+#### Fix
+
+Use the host port and the base path that the mapping shows. Keep internal gRPC `40402`, admin HTTP `40405` and `/metrics` private.
 
 </Panel>
 

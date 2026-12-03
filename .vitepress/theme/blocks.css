@@ -509,6 +509,14 @@
 
 .vp-doc .asi-panel > h4 {
   margin: 24px 0 8px;
+  font-family: var(--asi-font-heading);
+  font-size: 15px;
+}
+
+/* Fix starts below a thin line, so a card reads as two parts: what to check and what to do. */
+.vp-doc .asi-panel > h4:not(:first-of-type) {
+  padding-top: 20px;
+  border-top: 1px solid var(--vp-c-divider);
 }
 
 .vp-doc .asi-panel > h4:first-of-type {
