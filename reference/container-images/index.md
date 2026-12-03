@@ -41,7 +41,7 @@ docker pull --platform linux/amd64 "$IMAGE"
 docker image inspect "$IMAGE" --format '{{json .Config.Labels}}'
 ```
 
-Anonymous pulls do not require AWS credentials. The source and revision labels show which commit the image was built from. To pin a deployment to one build, read its digest with `docker image inspect "$IMAGE" --format '{{index .RepoDigests 0}}'` and use `image@sha256:...` in your own manifest.
+Anonymous pulls do not require AWS credentials. The source and revision labels show which commit the image was built from. To pin a deployment to one build, read its digest from `docker image inspect "$IMAGE"` under `RepoDigests` and use `image@sha256:...` in your own manifest.
 
 ## Runtime Configuration
 
