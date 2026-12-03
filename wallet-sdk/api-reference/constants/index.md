@@ -41,7 +41,7 @@ The SDK uses this threshold only for a network with the `SCALA` node API profile
 
 ### Gas
 
-`GasFee` is the object `{ MIN: 170000n, MAX: 250000n }`. It holds the lower and upper bounds of the gas cost, as `bigint` in [atomic units](/reference/glossary/#atomic-units). When the SDK reserves funds for a transfer, it adds `GasFee.MAX` to the transfer amount.
+`GasFee` is the object `{ MIN: 170000n, MAX: 250000n }`. It holds the lower and upper bounds of the gas cost, as `bigint` in [atomic units](/reference/glossary/#atomic-units), for a network with the `SCALA` node API profile. There the SDK adds `GasFee.MAX` to the amount of a transfer that it reserves. With the `RUST` profile it adds the maximum phlo charge, `phloLimit * phloPrice`, which `getTransferGasReserve` of [Client](/wallet-sdk/api-reference/client/#balances-and-amounts) returns.
 
 | Constant | Type | Value | Description |
 |----------|------|-------|-------------|
