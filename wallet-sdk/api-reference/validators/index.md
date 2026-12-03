@@ -8,24 +8,24 @@ These plain functions validate names, addresses, URLs, keys and request payloads
 
 ```ts
 import {
-    ensureValid,
-    isAddress,
-    isIntegerInRange,
-    isPrivateKeyValid,
-    isValidUrl,
-    validateAccountName,
-    validateAddress,
-    validateDeployPayload,
-    validateNetworkConfigUrls,
-    validateNetworkUniqueness,
-    validateNodeApiProfile,
-    validatePositiveAmount,
-    validatePrivateKey,
-    validateReservationPayload,
-    validateReservationUpdateTarget,
-    validateUrl,
-    validateWalletKeyfile,
-    validateWalletKeyfileAccounts,
+  ensureValid,
+  isAddress,
+  isIntegerInRange,
+  isPrivateKeyValid,
+  isValidUrl,
+  validateAccountName,
+  validateAddress,
+  validateDeployPayload,
+  validateNetworkConfigUrls,
+  validateNetworkUniqueness,
+  validateNodeApiProfile,
+  validatePositiveAmount,
+  validatePrivateKey,
+  validateReservationPayload,
+  validateReservationUpdateTarget,
+  validateUrl,
+  validateWalletKeyfile,
+  validateWalletKeyfileAccounts,
 } from "@asichain/asi-wallet-sdk";
 ```
 
@@ -243,10 +243,10 @@ ensureValid(
 
 ```ts
 import {
-    Wallets,
-    isAddress,
-    validateAccountName,
-    validateAddress,
+  Wallets,
+  isAddress,
+  validateAccountName,
+  validateAddress,
 } from "@asichain/asi-wallet-sdk";
 
 const created = Wallets.createWallet();

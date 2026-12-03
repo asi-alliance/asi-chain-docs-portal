@@ -206,25 +206,25 @@ getTableNamesList(): string[]
 import { BrowserStorage } from "@asichain/asi-wallet-sdk";
 
 async function main(): Promise<void> {
-    const storage = new BrowserStorage("MyAppDb");
+  const storage = new BrowserStorage("MyAppDb");
 
-    await storage.init();
+  await storage.init();
 
-    if (!(await storage.tableExists("notes"))) {
-        await storage.createTable("notes");
-    }
+  if (!(await storage.tableExists("notes"))) {
+    await storage.createTable("notes");
+  }
 
-    await storage.insert("notes", { id: "n1", text: "hello" });
-    await storage.update("notes", "n1", { text: "bye" });
+  await storage.insert("notes", { id: "n1", text: "hello" });
+  await storage.update("notes", "n1", { text: "bye" });
 
-    console.log(await storage.getById("notes", "n1")); // { id: "n1", text: "bye", createdAt: ..., updatedAt: ... }
-    console.log(await storage.getById("notes", "missing")); // null
+  console.log(await storage.getById("notes", "n1")); // { id: "n1", text: "bye", createdAt: ..., updatedAt: ... }
+  console.log(await storage.getById("notes", "missing")); // null
 
-    await storage.delete("notes", "n1");
-    await storage.close();
+  await storage.delete("notes", "n1");
+  await storage.close();
 }
 
 if (typeof indexedDB !== "undefined") {
-    await main();
+  await main();
 }
 ```

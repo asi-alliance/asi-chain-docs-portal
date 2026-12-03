@@ -41,8 +41,8 @@ Returns `Promise<IBalanceData>`.
 
 ```ts
 interface IBalanceData {
-    amount: bigint; // atomic units
-    asset: Asset;
+  amount: bigint; // atomic units
+  asset: Asset;
 }
 ```
 
@@ -71,31 +71,31 @@ The method does not return `0n` on failure, so a zero in `amount` is a real zero
 
 ```ts
 import {
-    ApiServiceRegistry,
-    Asset,
-    BalanceUnavailableError,
-    fromAtomicAmount,
-    type Address,
-    type AssetsService,
+  ApiServiceRegistry,
+  Asset,
+  BalanceUnavailableError,
+  fromAtomicAmount,
+  type Address,
+  type AssetsService,
 } from "@asichain/asi-wallet-sdk";
 
 export async function printBalance(
-    assets: AssetsService,
-    owner: Address,
+  assets: AssetsService,
+  owner: Address,
 ): Promise<void> {
-    try {
-        const asi = new Asset({ id: "asi", name: "ASI", decimals: 18 });
-        const { amount, asset } = await assets.getBalance(owner, asi);
+  try {
+    const asi = new Asset({ id: "asi", name: "ASI", decimals: 18 });
+    const { amount, asset } = await assets.getBalance(owner, asi);
 
-        console.log(`${fromAtomicAmount(amount, asset.getDecimals())} ${asset.getName()}`);
-    } catch (error) {
-        if (error instanceof BalanceUnavailableError) {
-            console.error(`No balance for ${error.address}: ${error.reason}`);
-            return;
-        }
-
-        throw error;
+    console.log(`${fromAtomicAmount(amount, asset.getDecimals())} ${asset.getName()}`);
+  } catch (error) {
+    if (error instanceof BalanceUnavailableError) {
+      console.error(`No balance for ${error.address}: ${error.reason}`);
+      return;
     }
+
+    throw error;
+  }
 }
 
 const assets = ApiServiceRegistry.getInstance().assets;

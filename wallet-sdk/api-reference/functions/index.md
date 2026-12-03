@@ -12,15 +12,15 @@ Every conversion takes `decimals` as a required argument. Pass the precision of 
 
 ```ts
 import {
-    buildUrl,
-    fromAtomicAmount,
-    fromAtomicAmountToNumber,
-    genRandomHex,
-    generateRandomId,
-    isSameAddress,
-    normalizeAddress,
-    parseAtomicAmount,
-    toExactAtomicAmount,
+  buildUrl,
+  fromAtomicAmount,
+  fromAtomicAmountToNumber,
+  genRandomHex,
+  generateRandomId,
+  isSameAddress,
+  normalizeAddress,
+  parseAtomicAmount,
+  toExactAtomicAmount,
 } from "@asichain/asi-wallet-sdk";
 ```
 
@@ -137,9 +137,9 @@ buildUrl(pathPrefix: string, params?: IUrlParams): string
 
 ```ts
 import {
-    fromAtomicAmount,
-    parseAtomicAmount,
-    toExactAtomicAmount,
+  fromAtomicAmount,
+  parseAtomicAmount,
+  toExactAtomicAmount,
 } from "@asichain/asi-wallet-sdk";
 
 const atomic = toExactAtomicAmount("1234.56789012", 18);

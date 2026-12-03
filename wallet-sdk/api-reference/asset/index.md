@@ -20,10 +20,10 @@ new Asset({ id, name, decimals, contractAddress }: IAssetOptions)
 
 ```ts
 interface IAssetOptions {
-    id: string;
-    name: string;
-    decimals?: number;
-    contractAddress?: string;
+  id: string;
+  name: string;
+  decimals?: number;
+  contractAddress?: string;
 }
 ```
 

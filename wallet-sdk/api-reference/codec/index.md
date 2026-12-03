@@ -8,15 +8,15 @@ These plain functions encode and decode Base16, Base58 and Base64 and do a few b
 
 ```ts
 import {
-    arrayBufferToBase64,
-    base64ToArrayBuffer,
-    bigIntToBuffer,
-    bufferToBigInt,
-    decodeBase16,
-    decodeBase58,
-    encodeBase16,
-    encodeBase58,
-    toUint8Array,
+  arrayBufferToBase64,
+  base64ToArrayBuffer,
+  bigIntToBuffer,
+  bufferToBigInt,
+  decodeBase16,
+  decodeBase58,
+  encodeBase16,
+  encodeBase58,
+  toUint8Array,
 } from "@asichain/asi-wallet-sdk";
 ```
 
