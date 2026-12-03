@@ -29,7 +29,7 @@ The proposer checks every `casper.heartbeat.check-interval` (3 seconds by defaul
 
 While the shard is stalled, every bonded validator proposes at most one empty recovery block per `stale-recovery-min-interval` until finalization resumes. That interval defaults to 1.5 times the check interval.
 
-The diagram has two gates. The synchrony constraint holds a validator back until it has seen blocks from validators holding at least the `synchrony-constraint-threshold` share of the other validators' stake since its own last block. The height constraint holds it back while its latest block is more than `height-constraint-threshold` blocks above the last finalized block.
+The diagram has two gates. The synchrony constraint holds a validator back until it has seen blocks from validators holding at least the `synchrony-constraint-threshold` share of the other validators' stake since its own last block. The height constraint holds it back while its most recent block is more than `height-constraint-threshold` blocks above the last finalized block.
 
 A validator waits at least `self-propose-cooldown` (3 seconds by default) between its own proposals.
 
