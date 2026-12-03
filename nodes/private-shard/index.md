@@ -87,7 +87,7 @@ cat genesis/bonds.txt genesis/wallets.txt
 
 ### Start a Single-Node Shard
 
-A single node creates its own genesis with `--standalone`. Run the block from the folder that contains the `genesis` directory. The tag of `NODE_IMAGE` comes from TestNet, so the shard runs the same node build.
+A single node creates its own genesis with `--standalone`. The tag of `NODE_IMAGE` comes from TestNet, so the shard runs the same node build.
 
 ```bash
 NODE_TAG="$(curl -s https://rpc.testnet.asichain.io/api/status | jq -r .version.node | sed -E 's/.*\(([^)]+)\)/\1/')"
