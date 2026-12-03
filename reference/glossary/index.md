@@ -97,7 +97,7 @@ The healthcheck is the Docker check that calls `/api/ready`. The node is ready (
 
 ## Image Digest
 
-A digest is the fixed fingerprint of one image build, `sha256:...`. An image pinned by digest cannot change, unlike a tag. See [Select the Image](/nodes/image/#select-the-image).
+A digest is the fixed fingerprint of one image build, `sha256:...`. An image pinned by digest cannot change, unlike a tag. See [Pull and Inspect](/reference/container-images/#pull-and-inspect).
 
 ## Indexer
 

@@ -48,7 +48,7 @@ The values of the network are already filled in. Replace only the value in angle
 - `PUBLIC_HOST` is the public IP address or DNS name at which other nodes reach this machine. On a home network, forward TCP `40400` and `40404` on the router to this machine.
 - To find your public IP address, run `curl -4 -s https://ifconfig.me`.
 - `NETWORK_ID`, `SHARD_NAME` and `BOOTSTRAP_URI` identify TestNet and its entry node.
-- `NODE_IMAGE` is the node build that TestNet itself reports in `/api/status`, so the command always selects the build the network runs.
+- `NODE_IMAGE` is the node build that TestNet reports in `/api/status`.
 
 ```bash
 NODE_TAG="$(curl -s https://rpc.testnet.asichain.io/api/status | jq -r .version.node | sed -E 's/.*\(([^)]+)\)/\1/')"

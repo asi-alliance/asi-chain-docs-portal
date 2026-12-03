@@ -27,7 +27,7 @@ Follow your transfers and deploys in the [explorer](/explorer/usage/).
 You want to take part in a network as an observer or a validator. You need a machine with Docker and enough CPU, memory and disk, and the [observer](/nodes/observer/#system-requirements) guide lists the exact requirements.
 
 - Start an [observer](/nodes/observer/), a node that follows the chain and answers read requests, or run a [validator](/nodes/validator/), a node that proposes and validates blocks. The validator guide covers the key, the node, the funding and the bond. The [glossary](/reference/glossary/) explains these terms.
-- Look up the image versions and their source revisions in the [container images](/reference/container-images/) catalog.
+- Look up the published images and the tag to use for each in the [container images](/reference/container-images/) catalog.
 - See [troubleshooting](/help/troubleshooting/) if a node does not connect or stays out of sync.
 
 The TestNet services and the bootstrap address are listed on [Network Endpoints](/reference/endpoints/).
