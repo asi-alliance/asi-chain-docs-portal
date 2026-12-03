@@ -50,11 +50,11 @@ Create a wallet account, copy its address and paste it into the faucet at [fauce
 
 ### Is There a Waiting Period Between Requests?
 
-No. You can ask again as soon as the earlier request has finished. See [Faucet](/faucet/usage/#rules) for the amount and the balance limit.
+There is no fixed waiting time. You can ask again as soon as the earlier request has finished. A second request while the first is still active is answered with 409. After the node refuses a request because its queue is full or busy, the faucet answers early retries with 503 and the remaining wait, so wait that long before you ask again. See [Faucet](/faucet/usage/#rules) for the amount and the balance limit.
 
 ### The Tokens Have Not Arrived. What Should I Do?
 
-The faucet page checks the transfer status every 30 seconds and stops after 15 minutes with the message `Polling stopped after 15 minutes.`. If nothing arrived by then, look the transfer up in the [explorer](/explorer/usage/) by the deploy ID that the faucet page shows before you ask again. If the first request is still pending, a second request resumes it and does not send more tokens. Once the first request is finalized or has failed, a new request sends another 100 ASI as long as your balance is below 20,000 ASI. See [The Tokens Have Not Arrived](/help/troubleshooting/#the-tokens-have-not-arrived).
+Look the transfer up in the [explorer](/explorer/usage/) by the deploy ID that the faucet page shows, and do not ask again until you have. [The Tokens Have Not Arrived](/help/troubleshooting/#the-tokens-have-not-arrived) explains what to do next.
 
 ## Explorer
 

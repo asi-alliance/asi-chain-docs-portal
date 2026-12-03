@@ -8,7 +8,7 @@ The Bridge API is a read-only HTTP API of the [bridge](/bridge/). It publishes t
 https://bridge.testnet.asichain.io/bridge-api/api/v2
 ```
 
-Every response is JSON in one envelope. A successful response has `"success": true` and the payload in `data`. An error has `"success": false` and an `error` object with a `code` and a `message`. Both carry `meta.timestamp` in milliseconds, except the answer to an unknown path.
+Every response is JSON in one envelope. A successful response has `"success": true` and the payload in `data`. An error has `"success": false` and an `error` object with a `code` and a `message`. Both carry `meta.timestamp` in milliseconds, except the answer to an unknown path. That answer has status 404 and the body `{"success":false,"error":{"code":"NOT_FOUND"}}`, with no `message` and no `meta`.
 
 | Path | Returns |
 |---|---|
