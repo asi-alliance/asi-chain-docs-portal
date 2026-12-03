@@ -1,6 +1,8 @@
 # Explorer Components
 
-The explorer at [github.com/asi-alliance/asi-chain-explorer](https://github.com/asi-alliance/asi-chain-explorer/tree/dev) is a React frontend served by nginx in its published image. It reads chain data from Hasura over GraphQL, so most of this page describes the indexer tables behind Hasura.
+The explorer at [github.com/asi-alliance/asi-chain-explorer](https://github.com/asi-alliance/asi-chain-explorer/tree/dev) is a React frontend. It reads chain data from Hasura over GraphQL, so most of this page describes the indexer tables behind Hasura.
+
+← [Back to Component Diagrams](/architecture/component-diagrams/)
 
 The frontend uses three connections.
 
@@ -8,22 +10,21 @@ The frontend uses three connections.
 - Live updates (new blocks, transfers and deployments) arrive as GraphQL subscriptions over WebSocket at `REACT_APP_GRAPHQL_WS_URL`.
 - The status page polls the indexer status endpoint through the web server of the explorer (`REACT_APP_INDEXER_API_URL`, `/api/indexer` by default).
 
-The source also contains a wallet balance lookup (`WalletSearch` and `walletService`) that would send a Rholang query to `REACT_APP_RCHAIN_NODE_URL` with `POST /api/explore-deploy`. No page of the explorer uses it, so the explorer does not call a node.
-
 The Python indexer extracts chain data and writes it to the database. Hasura adds relationships and permissions and serves GraphQL. Both run separately from the frontend container.
 
 ## Indexer Database
 
-The indexer writes the tables below to PostgreSQL, as defined by migrations 000 to 007 in [github.com/asi-alliance/asi-chain-indexer](https://github.com/asi-alliance/asi-chain-indexer/tree/dev/migrations). The figure shows how the tables relate, and the two tables below list their keys, relations and main columns.
+The indexer writes the tables below to PostgreSQL, as defined by migrations 000 to 008 in [github.com/asi-alliance/asi-chain-indexer](https://github.com/asi-alliance/asi-chain-indexer/tree/dev/migrations). The figure shows how the tables relate, and the two tables below list their keys, relations and main columns.
 
-Hasura serves every table except these four. The init script also publishes six views, including `native_transfer_lifecycle`, and three functions.
+Hasura serves every table except these five. Query the others through GraphQL. The init script also publishes seven views, including `native_transfer_lifecycle`, and three functions.
 
 - `native_transfer_calls`
 - `native_transfer_results`
 - `native_transfer_result_aliases`
 - `network_metrics_buckets`
+- `block_heights`, whose data the public `block_heights_view` serves
 
-The figure and the tables leave out the link table `native_transfer_result_aliases`, whose rows pair a `native_transfer_results` id with a `native_transfer_calls` id.
+The figure and the tables leave out `block_heights` and the link table `native_transfer_result_aliases`, whose rows pair a `native_transfer_results` id with a `native_transfer_calls` id.
 
 <Diagram name="explorer-tables" caption="The indexer tables as a star around blocks. Lines are foreign key relations, and six tables have none." />
 
@@ -69,7 +70,7 @@ The figure and the tables leave out the link table `native_transfer_result_alias
 
 The schema also follows these rules.
 
-Amounts in the smallest token unit are `NUMERIC(78,0)` and limited to the unsigned 256-bit range. These columns are:
+Amounts in [atomic units](/reference/glossary/#atomic-units), which this schema calls dust, are `NUMERIC(78,0)` and limited to the unsigned 256-bit range. These columns are:
 
 - `amount_dust`
 - `stake`
@@ -88,15 +89,6 @@ These tables carry a `token_decimals` column:
 - `validator_bonds`
 - `balance_states`
 - `native_transfer_calls`
-
-These tables have no foreign keys:
-
-- `validators`
-- `pending_deploys`
-- `epoch_transitions`
-- `network_stats`
-- `indexer_state`
-- `network_metrics_buckets`
 
 A `validators` row is linked to `validator_bonds` only by the public key value.
 

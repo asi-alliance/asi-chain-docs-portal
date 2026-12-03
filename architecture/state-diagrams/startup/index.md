@@ -12,7 +12,7 @@ The Rust node runs a fixed sequence of startup steps and then reaches the Runnin
 2. The transport server and the Kademlia discovery server start, followed by the gRPC and HTTP API servers. The node discovery loop and the clear-connections loop start next, so that they can help to find the first peer.
 3. Unless the node runs with `--standalone`, it polls once per second until it has at least one peer connection.
 4. The engine selected in step 1 runs its `init`, which is where the modes differ.
-5. If engine init fails, the node logs `engine initialization failed` and shuts down. There is no separate Failed state to recover from.
+5. If engine init fails, the node logs `engine initialization failed` and shuts down.
 
 ## Launch Modes
 
@@ -20,15 +20,17 @@ The Rust node runs a fixed sequence of startup steps and then reaches the Runnin
 
 | Mode | Condition | Path to Running |
 |------|-----------|-----------------|
-| Reconnect | The block store holds an approved block, which is any restart on existing data. | Builds Casper from local storage and goes to Running directly. |
+| Reconnect | The block store holds an approved block, which is any restart on existing data. | Without a bootstrap peer, or on the bootstrap node itself, goes to Running from the stored block. On any other node it moves to Initializing, asks a peer for its horizon and downloads state only if the stored block is below it. |
 | Ceremony master | No approved block. `ceremony-master-mode` is set, `genesis-validator-mode` is not. A standalone node starts in this mode. | Builds the genesis block, waits for approvals from the genesis validators (zero in standalone mode), and checks every 2 seconds for the approved block before going to Running. |
 | Genesis validator | No approved block and `genesis-validator-mode` is set. | Verifies and signs the candidate genesis block and then moves to Initializing, where it waits for the approved block like a joining node. |
 | Join | No approved block and neither ceremony mode is set. | Moves to Initializing (see below). |
 
-At launch the node logs one of these lines, in the order of the table:
+At launch the node logs one of these lines. The first three belong to Reconnect, and the others follow the order of the table:
 
 ```text
-Approved block found, reconnecting to existing network
+Approved block found, probing peer horizon before resuming
+Approved block found, the bootstrap is this node — resuming from the stored anchor
+Approved block found, no bootstrap configured — resuming as standalone
 Approved block not found, taking part in ceremony as ceremony master
 Approved block not found, taking part in ceremony as genesis validator
 Approved block not found, connecting to existing network
@@ -38,9 +40,7 @@ Approved block not found, connecting to existing network
 
 A node that joins an existing shard asks its peers for the approved block. If a peer has none yet and answers `NoApprovedBlockAvailable`, the node asks again after 10 seconds.
 
-Once it has the approved block, the node downloads the blocks and the state of the last finalized window from the bootstrap peer. Each request times out after 5 seconds, and the whole download has a 600-second deadline. Then it rebuilds the DAG, creates Casper and moves to Running.
-
-A restart on the same data directory takes the Reconnect path and does not download anything again.
+Once it has the approved block, the node downloads the blocks and the state of the last finalized window from the bootstrap peer. A node that restarts on existing data downloads them only if its stored block is below the horizon reported by the peer. Each request times out after 5 seconds, and the whole download has a 600-second deadline. Then it rebuilds the DAG, creates Casper and moves to Running.
 
 ## Check Readiness
 
@@ -61,11 +61,13 @@ A node that waits for the genesis ceremony stays in this state for the whole cer
 curl -s -o /dev/null -w "%{http_code}\n" http://localhost:40403/api/ready
 ```
 
+The command prints `200` when the node is Running and `503` before that.
+
 ## Common Issues
 
 ### No Peers
 
-The node connects out but never receives anything, or the peer count stays at 0.
+The node connects out but never receives anything, or `peers` in the `/api/status` answer stays at 0.
 
 - `--host` must be an address that the other nodes can reach, because peers dial it back during the handshake.
 - If the shard advertises private or Docker hostnames, start the joiner with `--allow-private-addresses`.
@@ -78,6 +80,8 @@ Search the log for the line that starts the state download.
 ```bash
 docker logs <container> 2>&1 | grep "request_approved_state"
 ```
+
+`<container>` is the name from `docker ps`.
 
 The line shows `min_height`, the lowest block of the imported window. If the node stays in Initializing, save the logs and ask the shard operator.
 

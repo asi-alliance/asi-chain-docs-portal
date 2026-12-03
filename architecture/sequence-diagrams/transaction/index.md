@@ -1,6 +1,6 @@
 # Transaction Flow
 
-This page follows a token transfer in the ASI Wallet through four phases, from the amount check to the finalized deploy. Each phase has a sequence diagram and a table of its messages.
+This page follows a token transfer in the ASI Wallet through four phases, from the amount check to the finalized deploy. Each phase has a sequence diagram and a table of its messages, fields or statuses.
 
 ← [Back to Sequence Diagrams](/architecture/sequence-diagrams/)
 
@@ -23,9 +23,9 @@ The wallet calls the SDK `Client`, and the SDK talks to the nodes behind `Valida
 
 | Messages | Step | Description |
 |----------|------|-------------|
-| 1-2 | User input | Recipient address and amount. The wallet does not send to `0x...` addresses |
+| 1-2 | User input | Recipient address and amount. The wallet accepts ASI:Chain addresses only and rejects Ethereum addresses that start with `0x` |
 | 3-5 | Password | Needed only while the signing session is closed. By default a session stays open for 15 minutes after unlocking |
-| 6 | Reserve | The amount held for the transfer is `amount + GasFee.MAX`, where `GasFee.MAX` is 250000 atomic units |
+| 6 | Reserve | The amount held for the transfer is `amount + phloLimit * phloPrice`. The wallet sends the SDK default limit of 500000 phlo and the minimum price of the node, so on TestNet it holds the amount plus 0.05 ASI |
 | 7-9 | Balance check | The SDK reads the balance as described in [Balance Query Flow](/architecture/sequence-diagrams/balance/). If the balance minus funds already reserved does not cover the new reserve, the transfer stops with an error before anything is signed |
 
 The private key is not kept in the Redux store. The SDK decrypts it only while the signing session is open.
@@ -36,10 +36,10 @@ The private key is not kept in the Redux store. The SDK decrypts it only while t
 
 | Field | Value |
 |-------|-------|
-| `term` | Rholang term that transfers `amount` from the account to the recipient. Scala nodes use `rho:rchain:asiVault`, Rust nodes use `rho:vault:system` |
+| `term` | Rholang term that transfers `amount` from the account to the recipient through the vault contract `rho:vault:system` |
 | `timestamp` | Current time in milliseconds |
-| `phloPrice` | 1 |
-| `phloLimit` | 500000 |
+| `phloPrice` | The minimum phlo price reported by the node (100000000000 on TestNet) |
+| `phloLimit` | 500000, or the node maximum if that is lower |
 | `validAfterBlockNumber` | Number of the newest block minus 1 |
 | `shardId` | `root` |
 
@@ -56,13 +56,15 @@ The result is a signed deploy: the serialized data, the public key of the deploy
 | 3 | Validate | The node checks the signature algorithm, the phlo price against its minimum price and the term |
 | 4 | Deploy ID | The node returns the signature of the deploy in hex. The wallet tracks the transfer by that signature |
 
-If the node refuses the deploy with a 4xx response, the reservation is released (messages 5 and 6). If the outcome is unknown, for example after a network error, the reservation stays, because the deploy may reach the network later.
+If the node refuses the deploy (a 4xx response, or a 503 because the pool is full or the validator is not bonded), the reservation is released (messages 5 and 6). If the outcome is unknown, for example after a network error, the reservation stays, because the deploy may reach the network later.
 
 The validator answers with one of these codes:
 
-- `400` for a malformed request or a bad term.
-- `409` for a duplicate deploy.
-- `422`, `500` or `502` for other failures.
+- `400` for a malformed request, a bad term or a price below the minimum.
+- `409` for a duplicate deploy, which the SDK treats as accepted.
+- `413` for a deploy that is too large.
+- `422` or `500` for execution failures.
+- `502` or `503` when a peer or the deploy pool is unavailable.
 
 ## Phase 4: Confirmation
 
@@ -76,18 +78,13 @@ The SDK maps every answer to a status.
 | `IncludedInBlock` | The deploy is in a block that is not finalized |
 | `Finalized` | The block is finalized. The transfer is confirmed |
 | `CheckingError` | The request failed. Polling goes on |
-| `Rejected`, `Expired`, `Failed` | A Rust node reports that the deploy was rejected, expired or failed. The watch ends with `DeployVerdictError` |
+| `Rejected`, `Expired`, `Failed` | The node reports that the deploy was rejected, expired or failed. The watch ends with `DeployVerdictError` |
 
-If the deploy is not finalized within 180 seconds, the watch ends with `DeployTimeoutError`. When it ends, the wallet invalidates the cached balance and history.
+The wallet polls the deploy every 5 seconds. If the deploy is not finalized within 180 seconds, the watch ends with `DeployTimeoutError`. When it ends, the wallet invalidates the cached balance and history.
 
-How the SDK decides that a deploy is finalized depends on the node:
+The SDK reads `finalizationState` from the answer of the read-only node and at the same time asks the validator for `GET /api/deploy-finalization-status/{sig}`. The first final status from either call ends the check. The verdicts `Rejected`, `Expired` and `Failed` come from the validator call.
 
-- For a Scala node the SDK reads the `faultTolerance` field of the answer and treats the deploy as finalized at 0.99 or above.
-- For a Rust node the SDK reads `finalizationState` from the same answer and at the same time asks the validator for `GET /api/deploy-finalization-status/{sig}`.
-
-The first final status from either answer ends the check.
-
-A Rust node returns the deploy as soon as a block it knows contains it. Until that block is finalized, the answer has `isFinalized: false`.
+The read-only node returns the deploy as soon as a block it knows contains it. Until that block is finalized, the answer has `isFinalized: false`.
 
 If no known block contains the deploy, the node answers `404 deploy_not_found`, and the SDK reports `CheckingError`.
 
@@ -96,9 +93,9 @@ If no known block contains the deploy, the node answers `404 deploy_not_found`, 
 | Error | When |
 |-------|------|
 | `BalanceUnavailableError` | The balance could not be read in phase 1 |
-| `DeploySubmissionRejectedError` | The validator refused the deploy with a 4xx response. The reservation is released |
+| `DeploySubmissionRejectedError` | The validator refused the deploy with a 4xx or 503 response. The reservation is released |
 | `ApiRequestError` | A request to a node failed |
-| `DeployVerdictError` | A Rust node reported the deploy as `Rejected`, `Expired` or `Failed` |
+| `DeployVerdictError` | The validator reported the deploy as `Rejected`, `Expired` or `Failed` |
 | `DeployTimeoutError` | The deploy was not finalized within the watch time |
 
 ## Deploying a Contract

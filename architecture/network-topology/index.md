@@ -8,18 +8,18 @@ Learn which role each node and service plays, which ports a node listens on by d
 |---|---|
 | Bootstrap peer | First contact for a joining node. Whether it takes part in the genesis ceremony depends on its configuration |
 | Validator | Proposes blocks according to its bonded stake and shard admission |
-| Observer | Follows chain state and serves queries without proposing blocks |
+| Read-only node ([observer](/reference/glossary/#observer)) | Follows chain state and serves queries without proposing blocks |
 | Indexer | Reads node APIs and stores derived chain data in PostgreSQL |
 | Hasura | Exposes approved database data through GraphQL |
-| Applications | Wallet, SDK, CLI and faucet send requests to a node API. The wallet and SDK read history through GraphQL. |
+| Applications | Wallet, SDK, Wallet CLI and faucet send requests to a node API. The wallet and SDK read history through GraphQL |
 
-The CLI uses GraphQL only for `history` and `export`.
+The Wallet CLI uses GraphQL only for `history` and `export`.
 
 A bootstrap peer is not automatically a bonded validator. After the first connection every node talks to its peers through discovery, so the bootstrap peer is not a hub for traffic.
 
-<Diagram name="network-topology" caption="Clients call the validator on ports 40403 and 40401, nodes reach each other on 40400 and 40404, and the indexer feeds Hasura through PostgreSQL." />
+<Diagram name="network-topology" caption="Clients call a node on its API ports (40403 HTTP and 40401 gRPC by default), nodes reach each other on 40400 and 40404, and the indexer feeds Hasura through PostgreSQL." />
 
-Applications and the indexer can talk to any node that exposes the API ports, including an observer. Balance queries (`/api/explore-deploy`) are accepted only by a read-only node or by a validator started with `--dev-mode`.
+Applications and the indexer can talk to any node that exposes the API ports, including a read-only node. Balance queries (`/api/explore-deploy`) are accepted only by a read-only node or by a validator started with `--dev-mode`.
 
 ## Ports and Access
 
@@ -42,7 +42,7 @@ Restrict them with a firewall or by setting `api-server.host`. The `/metrics` ro
 
 ## Firewall
 
-A node that other nodes must reach needs inbound P2P and discovery:
+These commands use `ufw` on Ubuntu and need sudo. A node that other nodes must reach needs inbound P2P and discovery:
 
 ```bash
 sudo ufw allow 40400/tcp
@@ -59,4 +59,11 @@ Open the API ports only when the node serves public clients, and prefer a gatewa
 sudo ufw allow 40403/tcp
 ```
 
-Leave 40402 and 40405 closed to the outside.
+Check the rules with `sudo ufw status`. Ports 40400/tcp and 40404/tcp must be listed as ALLOW.
+
+## Next Steps
+
+<CardGrid columns="2">
+<DocCard title="Node Image" href="/nodes/image/">Container ports, defaults and access boundaries</DocCard>
+<DocCard title="Run a Validator" href="/nodes/validator/">Create the key, start the node, fund it and submit the bond</DocCard>
+</CardGrid>

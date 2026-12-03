@@ -1,6 +1,6 @@
 # Sequence Diagrams
 
-These diagrams show the calls the ASI Wallet makes to ASI:Chain nodes when it sends tokens and when it reads a balance.
+These diagrams show the calls the ASI Wallet makes to ASI:Chain nodes when it sends tokens and when it reads a balance. [Wallet Components](/architecture/component-diagrams/wallet/#network-connections) lists each call and the address it uses.
 
 ← [Back to Architecture Overview](/architecture/)
 
@@ -22,10 +22,6 @@ How the wallet reads and shows the balance of an account.
 - Read-only query to the node
 - Funds reserved by pending operations
 - Atomic units and refresh interval
-
-## Quick Reference
-
-[Wallet Components](/architecture/component-diagrams/wallet/#network-connections) lists each call and the address it uses.
 
 ## Next Steps
 

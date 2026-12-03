@@ -1,6 +1,6 @@
 # Data Flow
 
-How chain data reaches the explorer and the wallet, and how a deploy (signed Rholang code sent to a node) moves from signature to finalization.
+This page shows how chain data reaches the explorer and the wallet, and how a [deploy](/reference/glossary/#deploy) moves from signature to finalization.
 
 ## Indexing Path
 
@@ -18,17 +18,17 @@ A deploy passes through separate states. Each one is visible through a different
 
 | State | What it means | Where to look |
 |---|---|---|
-| Pending | The node accepted the deploy and holds it in its local queue. Observers always answer with an empty list | `GET /api/pending-deploys` |
+| Pending | The node accepted the deploy and holds it in its local queue. [Observers](/reference/glossary/#observer) always answer with an empty list | `GET /api/pending-deploys` |
 | In a block | A validator included the deploy, executed its Rholang and signed the block | `GET /api/deploy/{deploy_id}` |
-| Finalized | The block that holds the deploy is finalized. Whether the deploy's effects were kept is reported per deploy | `GET /api/is-finalized/{hash}`, `GET /api/deploy-finalization-status/{sig}` |
+| Finalized | The block that holds the deploy is finalized. A finalized block can still drop the effects of one of its deploys, and `deploy-finalization-status` shows that per deploy | `GET /api/is-finalized/{hash}`, `GET /api/deploy-finalization-status/{sig}` |
 
-A validator creates a block when its proposer triggers and both the synchrony and the height constraints hold. By default the heartbeat proposer checks every 3 seconds. Peers that receive the block validate it before adding it to their DAG.
+A validator creates a block when its proposer triggers and both the synchrony and the height constraints hold. By default the heartbeat proposer checks every 3 seconds. Peers that receive the block validate it before adding it to their [DAG](/reference/glossary/#dag).
 
 A block can finalize while some of its deploys have their effects dropped during state merge. Poll `deploy-finalization-status` with the deploy signature rather than the block hash alone.
 
 `GET /api/deploy/{deploy_id}` returns 404 while no block known to the node contains the deploy, so a 404 right after submission does not mean the deploy was lost.
 
-A successful API response or an indexed row alone does not prove a successful, finalized token transfer. Handle amounts as exact raw integers (atomic units).
+A successful API response or an indexed row alone does not prove a successful, finalized token transfer.
 
 ## Node and GraphQL
 
@@ -45,4 +45,9 @@ Read these from the indexer through Hasura GraphQL:
 
 The wallet reads balances through the SDK from the node, and its history from GraphQL.
 
-Migrations, Hasura relationships, permissions and endpoint selection must match the indexer you run.
+## Next Steps
+
+<CardGrid columns="2">
+<DocCard title="Sequence Diagrams" href="/architecture/sequence-diagrams/">Interaction flows between the wallet and the nodes</DocCard>
+<DocCard title="Component Diagrams" href="/architecture/component-diagrams/">Node, explorer and wallet components</DocCard>
+</CardGrid>

@@ -2,19 +2,13 @@
 
 The maintained Rust source at [github.com/asi-alliance/asi-chain-rust-node](https://github.com/asi-alliance/asi-chain-rust-node/tree/dev) separates node services, consensus, contract execution, storage and networking into Rust crates.
 
+← [Back to Component Diagrams](/architecture/component-diagrams/)
+
 ## Components
 
 <Diagram name="node-components" caption="API calls enter the node crate, peer traffic goes through comm, and casper drives the Rholang interpreter and block storage." />
 
-The runtime binary is `/opt/docker/bin/node`. [Node Image](/nodes/image/) covers the entrypoint, defaults, ports and access boundaries.
-
-Native-token metadata is part of the shard and genesis configuration. The shard sets these flags:
-
-- `--native-token-name ASI`
-- `--native-token-symbol ASI`
-- `--native-token-decimals 18`
-
-The values are fixed in genesis, and a node restarted with other values stops. A node that joins a network needs the values of that network.
+[Node Image](/nodes/image/) covers the runtime binary, the entrypoint, defaults, ports, access boundaries and the native-token flags.
 
 ## API
 
@@ -28,6 +22,8 @@ These routes take `?view=full|summary`:
 
 - the block routes: `/api/block/{hash}`, `/api/last-finalized-block` and the `/api/blocks` routes
 - `/api/deploy/{deploy_id}`
+
+Single-item routes default to `full`, list routes to `summary`.
 
 | Endpoints | Purpose |
 |---|---|
@@ -52,7 +48,7 @@ The node also listens on other ports:
 
 ## Configuration
 
-The node reads HOCON. The embedded `defaults.conf` is the base. A file at `<data-dir>/f1r3fly.conf`, or the path given with `--config-file`, overrides it, and command-line flags override both.
+The node reads HOCON configuration files. The embedded `defaults.conf` is the base. A file at `<data-dir>/f1r3fly.conf`, or the path given with `--config-file`, overrides it, and command-line flags override both.
 
 - `network-id` defaults to `testnet` and must be the same on every node of a network.
 - The TLS key at `<data-dir>/node.key.pem` determines the node ID, so deleting the data directory gives the node a new identity.

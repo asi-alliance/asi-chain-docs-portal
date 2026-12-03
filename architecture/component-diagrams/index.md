@@ -1,6 +1,8 @@
 # Component Diagrams
 
-The table lists the five main components of ASI:Chain with the technology and the job of each. The pages below break the wallet, the explorer and the node into their parts, and the [architecture overview](/architecture/) shows how the components connect.
+← [Back to Architecture Overview](/architecture/)
+
+The table lists the main components of ASI:Chain with the technology and the job of each. The pages below break the wallet, the explorer and the node into their parts, and the [architecture overview](/architecture/) shows how the components connect.
 
 | Component | Technology | Responsibility |
 |---|---|---|

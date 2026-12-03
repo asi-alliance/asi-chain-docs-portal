@@ -10,8 +10,8 @@ A node in the Running state has one of two roles, and both use the same engine.
 
 | Role | `/api/status` | Behavior |
 |------|---------------|----------|
-| Validator | `isValidator: true` | Proposes blocks while it is bonded and in the active set, validates blocks from peers, serves the API. |
-| Read-only | `isValidator: false`, `isReadOnly: true` | Receives and validates blocks, keeps the DAG and serves queries. Does not propose. |
+| Validator | `isValidator: true` | Proposes blocks while it is bonded and in the active set, validates blocks from peers, serves the API |
+| Read-only | `isValidator: false`, `isReadOnly: true` | Receives and validates blocks, keeps the DAG and serves queries. Does not propose |
 
 `isValidator` reports only that the node has a validator key configured, not that it is bonded. A validator that is not yet bonded behaves like a read-only node. It skips proposing and picks up its bond without a restart once the bond takes effect at an epoch boundary.
 
@@ -25,9 +25,9 @@ The proposer checks every `casper.heartbeat.check-interval` (3 seconds by defaul
 
 - There are pending deploys.
 - New blocks from peers arrive. The proposer paces these proposals and skips them while the validator is too far ahead of the last finalized block.
-- The shard is stalled, which means the last finalized block is older than `max-lfb-age`. This setting is the maximum age of the last finalized block, 3 seconds by default.
+- The shard is stalled: the last finalized block is older than `max-lfb-age` (3 seconds by default).
 
-  Every bonded validator then proposes at most one empty recovery block per `stale-recovery-min-interval` until finalization resumes. That interval defaults to 1.5 times the check interval.
+While the shard is stalled, every bonded validator proposes at most one empty recovery block per `stale-recovery-min-interval` until finalization resumes. That interval defaults to 1.5 times the check interval.
 
 A validator waits at least `self-propose-cooldown` (3 seconds by default) between its own proposals.
 
@@ -39,18 +39,16 @@ A block from a peer passes these checks in order. A block that fails a check is 
 
 <Diagram name="block-validation" caption="The checks a block from a peer passes in order, and the points where it is rejected or buffered." />
 
-Voting is not a separate step. A validator endorses blocks by listing them in the justifications of its next block, and finalization is computed from the DAG by the clique oracle, so every node reaches it on its own.
+Voting is not a separate step. A validator endorses blocks by listing them in the justifications of its next block, and finalization is computed from the DAG by the clique [oracle](/reference/glossary/#oracle), so every node reaches it on its own.
 
 ## Connection Loss
 
-The node has no Disconnected or Reconnecting state. Two background loops keep the peer list current.
+Two background loops keep the peer list current.
 
-- The clear-connections loop checks peers every `cleanup-interval` (10 seconds).
-
-  It drops a peer after `heartbeat-failure-threshold` (3) failed checks in a row. A single success resets the count.
+- The clear-connections loop checks peers every `cleanup-interval` (10 seconds) and drops a peer after `heartbeat-failure-threshold` (3) failed checks in a row. A single success resets the count.
 - The node discovery loop looks up new peers through Kademlia, so a dropped peer can return when it answers again.
 
-Read the peer count and the last finalized block from the status endpoint.
+In the `/api/status` answer, `peers` is the peer count and `lastFinalizedBlockNumber` is the last finalized block.
 
 ```bash
 curl -s http://localhost:40403/api/status

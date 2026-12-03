@@ -6,7 +6,7 @@ The wallet reads a balance with a free read-only query to the node and then subt
 
 ## How a Balance Query Works
 
-A balance query is an exploratory deploy. The node runs a short Rholang term against the state of the last finalized block and returns the result. The query is not signed, is not written to a block and costs nothing. The node limits it: a query that runs out of phlogiston is rejected with `out_of_phlogistons`, and one that runs too long times out.
+A balance query is an [exploratory deploy](/reference/glossary/#exploratory-deploy). The node runs a short Rholang term against the state of the last finalized block and returns the result. The query is not signed, is not written to a block and costs nothing. The node limits it: a query that runs out of phlogiston is rejected with `out_of_phlogistons`, and one that runs too long times out.
 
 The query goes to the node behind `ReadOnlyURL` (see [Wallet Components](/architecture/component-diagrams/wallet/#network-connections)).
 
@@ -17,12 +17,12 @@ The query goes to the node behind `ReadOnlyURL` (see [Wallet Components](/archit
 | Messages | Step | Description |
 |----------|------|-------------|
 | 2 | Validate | An address that does not pass validation ends the flow with an error |
-| 3 | Term | The term depends on `nodeApiProfile` (see below) |
-| 4 | Request | The body is `{ "term": "..." }` for a Rust node. For a Scala node it is the bare term string |
+| 3 | Term | The SDK builds the term from the address (see below) |
+| 4 | Request | The body is `{ "term": "..." }` |
 | 6-7 | Result | The first expression of the reply is the balance. If the vault reports an error, the reply holds the error text instead |
 | 9 | Reserved funds | The wallet shows the available balance: the balance minus the amounts reserved by pending transfers and deploys of this account, never below zero |
 
-Because the node reads the last finalized block, a transfer that was just sent changes the balance only after it is finalized. The reservation covers that gap (see [Transaction Flow](/architecture/sequence-diagrams/transaction/)).
+Because the node reads the last finalized block, a transfer that was just sent changes the balance only after it is finalized. The wallet holds the amount of a pending transfer until it is finalized (see [Transaction Flow](/architecture/sequence-diagrams/transaction/)).
 
 ## Key Details
 
@@ -39,26 +39,7 @@ Convert amounts with `toExactAtomicAmount(amount, 18)`. See [SDK Functions](/wal
 
 ### Query Rholang
 
-The SDK builds the term from the address with the vault contract of the node. Scala nodes register it as `rho:rchain:asiVault`, Rust nodes as `rho:vault:system`.
-
-Scala profile:
-
-```rholang
-new return, rl(`rho:registry:lookup`), ASIVaultCh, vaultCh in {
-  rl!(`rho:rchain:asiVault`, *ASIVaultCh) |
-  for (@(_, ASIVault) <- ASIVaultCh) {
-    @ASIVault!("findOrCreate", "<address>", *vaultCh) |
-    for (@maybeVault <- vaultCh) {
-      match maybeVault {
-        (true, vault) => @vault!("balance", *return)
-        (false, err)  => return!(err)
-      }
-    }
-  }
-}
-```
-
-Rust profile:
+The SDK builds the term from the address with the vault contract `rho:vault:system` of the node.
 
 ```rholang
 new return, rl(`rho:registry:lookup`), systemVaultCh, vaultCh, balanceCh in {
@@ -82,11 +63,9 @@ new return, rl(`rho:registry:lookup`), systemVaultCh, vaultCh, balanceCh in {
 }
 ```
 
-A Rust node returns the balance as `ExprBigInt`, while a Scala node returns `ExprInt`. The SDK accepts both.
-
 ### Auto-Refresh
 
-While they are open, the Dashboard and Send pages refresh the balance every 30 seconds, and the Dashboard and History pages refresh the history at the same interval. Cached data that no open page uses is dropped after 30 seconds. After a transfer or a deploy the cache is invalidated twice: right after the deploy is submitted and again when the wallet stops watching it.
+While they are open, the Wallet and Send pages refresh the balance every 30 seconds, and the Wallet and Transactions pages refresh the history at the same interval. Cached data that no open page uses is dropped after 30 seconds. After a transfer or a deploy the cache is invalidated twice: right after the deploy is submitted and again when the wallet stops watching it.
 
 ## Next Steps
 

@@ -62,9 +62,9 @@ The SDK reads three addresses and a node profile for every network from its conf
 | `ValidatorURL` | Node that accepts signed deploys |
 | `ReadOnlyURL` | Node that answers balance queries and deploy status. There is no fallback to `ValidatorURL` |
 | `IndexerURL` | GraphQL endpoint with transaction history |
-| `nodeApiProfile` | `scala` or `rust`. It selects the Rholang terms, the request body of balance queries and how the SDK reads deploy finalization |
+| `nodeApiProfile` | Node profile, `rust` for the Rust node. It selects the Rholang terms, the request body of balance queries and how the SDK reads deploy finalization |
 
-The preinstalled network of the hosted wallet uses addresses that are built into the application. For the endpoints of TestNet, see [Network Endpoints](/reference/endpoints/).
+The wallet comes with TestNet preconfigured. Its addresses are listed on [Network Endpoints](/reference/endpoints/).
 
 Which call goes to which address:
 
@@ -74,9 +74,10 @@ Which call goes to which address:
 | Block number (before signing) | `GET /api/blocks` | `ReadOnlyURL` |
 | Send tokens or deploy code | `POST /api/deploy` | `ValidatorURL` |
 | Deploy status | `GET /api/deploy/{id}` | `ReadOnlyURL` |
+| Deploy verdict | `GET /api/deploy-finalization-status/{sig}` | `ValidatorURL` |
 | Transaction history | GraphQL query | `IndexerURL` |
 
-Balance queries run as exploratory deploys, and a node accepts them only if it is read-only or started in developer mode. A validator without developer mode answers `readonly_node_required`, so `ReadOnlyURL` has to point at a read-only node.
+Balance queries run as [exploratory deploys](/reference/glossary/#exploratory-deploy), and a node accepts them only if it is read-only or started in developer mode. A validator without developer mode answers `readonly_node_required`, so `ReadOnlyURL` has to point at a read-only node.
 
 ## Next Steps
 

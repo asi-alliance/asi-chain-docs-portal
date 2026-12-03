@@ -11,7 +11,7 @@ These pages show how the Rust node from [github.com/asi-alliance/asi-chain-rust-
 
 ## Lifecycle
 
-The node has no single state machine for startup. It runs a fixed sequence of steps, and the launch mode it picks after loading storage decides how it reaches the Running state.
+The node runs a fixed sequence of startup steps. The launch mode it picks after loading storage decides how it reaches the [Running state](/reference/glossary/#running-state).
 
 A node started with `--standalone` skips the wait for the first peer. Once the node is Running, `GET /api/ready` returns 200 and `GET /api/status` reports `"isReady": true`.
 
