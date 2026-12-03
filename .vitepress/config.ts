@@ -85,12 +85,6 @@ const sidebar = [
                   { text: 'Wallet', link: '/wallet-sdk/api-reference/wallet/' },
                   { text: 'Asset', link: '/wallet-sdk/api-reference/asset/' },
                   { text: 'BrowserStorage', link: '/wallet-sdk/api-reference/browser-storage/' },
-                ]
-              },
-              {
-                text: 'Error Handling',
-                collapsed: true,
-                items: [
                   { text: 'Error Types', link: '/wallet-sdk/api-reference/error-types/' },
                 ]
               },
