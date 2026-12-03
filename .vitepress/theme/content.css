@@ -482,7 +482,8 @@
     max-width: none;
   }
 
-  .vp-doc p > img:not(.console) {
+  /* A 548 px screenshot (the send confirmation dialog) keeps its own width, because 640 px would stretch it by 17 % and blur it. */
+  .vp-doc p > img:not(.console):not([width="548"]) {
     min-width: 640px;
     max-width: 720px;
   }
