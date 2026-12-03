@@ -16,19 +16,19 @@ import { Wallet, Account, Signer, SigningSession } from "@asichain/asi-wallet-sd
 
 ## Secrets
 
-Secrets never travel as plain options. Every factory and every call that needs a password takes a `SecretsProvider`, a closure that returns the secret when the SDK asks for it.
+Every factory and every call that needs a password takes a `SecretsProvider`, a wrapper around a function that returns the password and the secret only when the SDK asks for them.
 
 ```ts
 class SecretsProvider {
-  constructor(providerInterface: () => any)
-  getSecret(): any
+    constructor(providerInterface: () => any)
+    getSecret(): any
 }
 ```
 
 What the closure returns depends on the call:
 
 - `Wallet.createPk` returns `{ password, secret: { privateKey } }`.
-- `Wallet.createHD` returns `{ password, secret: { seed } }`, where `seed` is the recovery phrase.
+- `Wallet.createHD` returns `{ password, secret: { seed } }`, where `seed` is the mnemonic phrase.
 - A call that only checks or unlocks needs just `{ password }`.
 
 ## Methods
@@ -39,10 +39,10 @@ The constructor is private. A wallet comes from one of four static factories.
 
 ```ts
 class Wallet {
-  static createPk(accountOptions: TCreateAccountPayload, secretProvider: SecretsProvider): Promise<Wallet>
-  static createHD(options: ICreateHDWalletOptions, secretProvider: SecretsProvider): Promise<Wallet>
-  static importKeyfile({ walletType, encryptedSecret, accounts }: IImportKeyfileWalletPayload, passwordProvider: SecretsProvider): Promise<Wallet>
-  static restore(payload: IRestoreWalletPayload, passwordProvider: SecretsProvider): Promise<Wallet>
+    static createPk(accountOptions: TCreateAccountPayload, secretProvider: SecretsProvider): Promise<Wallet>
+    static createHD(options: ICreateHDWalletOptions, secretProvider: SecretsProvider): Promise<Wallet>
+    static importKeyfile({ walletType, encryptedSecret, accounts }: IImportKeyfileWalletPayload, passwordProvider: SecretsProvider): Promise<Wallet>
+    static restore(payload: IRestoreWalletPayload, passwordProvider: SecretsProvider): Promise<Wallet>
 }
 ```
 
@@ -55,14 +55,14 @@ class Wallet {
 
 ```ts
 interface ICreateHDWalletOptions {
-  pathOptions: TCreateHDPathWalletOptions // { index: number } | { customHDPath: Bip44Path }
-  accountOptions: TCreateAccountPayload
+    pathOptions: TCreateHDPathWalletOptions // { index: number } | { customHDPath: Bip44Path }
+    accountOptions: TCreateAccountPayload
 }
 
 interface IImportKeyfileWalletPayload {
-  walletType: WalletTypes
-  encryptedSecret: EncryptedData
-  accounts: TCreateAccountPayload[]
+    walletType: WalletTypes
+    encryptedSecret: EncryptedData
+    accounts: TCreateAccountPayload[]
 }
 ```
 
@@ -70,18 +70,18 @@ interface IImportKeyfileWalletPayload {
 
 ```ts
 class Wallet {
-  getId(): string
-  getType(): WalletTypes
-  getSigner(): Signer
-  getAccounts(): Account[]
-  getAccountsMap(): Map<string, Account>
-  getAccount(id: string): Account
-  runAccountOperation<TResult>(accountId: string, operation: (account: Account) => Promise<TResult>): Promise<TResult>
+    getId(): string
+    getType(): WalletTypes
+    getSigner(): Signer
+    getAccounts(): Account[]
+    getAccountsMap(): Map<string, Account>
+    getAccount(id: string): Account
+    runAccountOperation<TResult>(accountId: string, operation: (account: Account) => Promise<TResult>): Promise<TResult>
 }
 
 enum WalletTypes {
-  PRIVATE_KEY = 'private-key',
-  HD = 'hd',
+    PRIVATE_KEY = 'private-key',
+    HD = 'hd',
 }
 ```
 
@@ -96,15 +96,15 @@ A wallet delegates its signing session to its `Signer`.
 
 ```ts
 class Wallet {
-  isUnlocked(): boolean
-  unlock(passwordProvider: SecretsProvider, options?: ISigningSessionOptions): Promise<void>
-  lock(): void
-  isPasswordValid(passwordProvider: SecretsProvider): Promise<boolean>
+    isUnlocked(): boolean
+    unlock(passwordProvider: SecretsProvider, options?: ISigningSessionOptions): Promise<void>
+    lock(): void
+    isPasswordValid(passwordProvider: SecretsProvider): Promise<boolean>
 }
 
 interface ISigningSessionOptions {
-  autoLockMs?: number
-  onAutoLock?: () => void
+    autoLockMs?: number
+    onAutoLock?: () => void
 }
 ```
 
@@ -120,26 +120,24 @@ interface ISigningSessionOptions {
 
 ```ts
 class Wallet {
-  deriveAccount(payload: Omit<TCreateAccountPayload, "index">, passwordProvider: SecretsProvider): Promise<ICreatedAccountData>
-  addAccounts(accounts: Account[]): void
-  removeAccount(id: string): Account
-  updateAccount(id: string, payload: TEditableAccountOptions): void
+    deriveAccount(payload: Omit<TCreateAccountPayload, "index">, passwordProvider: SecretsProvider): Promise<ICreatedAccountData>
+    addAccounts(accounts: Account[]): void
+    removeAccount(id: string): Account
+    updateAccount(id: string, payload: TEditableAccountOptions): void
 }
 
 interface ICreatedAccountData {
-  accountId: string
-  account: Account
+    accountId: string
+    account: Account
 }
 ```
 
 - `deriveAccount` takes the next free derivation index. On a private-key wallet it throws `HDWalletOnlyOperationError`.
-- `removeAccount` works only on HD wallets. It throws:
-  - `AccountBusyError` while the account has an operation in flight.
-  - `LastAccountRemovalError` for the last account.
-
-  To drop a whole wallet use `Client.removeWallet`.
+- `removeAccount` works only on HD wallets. It throws `AccountBusyError` while the account has an operation in flight and `LastAccountRemovalError` for the last account.
 - `updateAccount` changes the account name, which is the only editable field (`TEditableAccountOptions` is `{ name? }`).
 - `addAccounts` adds several accounts at once and keeps them ordered by derivation index.
+
+To drop a whole wallet use `Client.removeWallet`.
 
 See [Error Types](/wallet-sdk/api-reference/error-types/) for the error classes.
 
@@ -149,19 +147,19 @@ Each call takes the account id first. `passwordProvider` is optional when the wa
 
 ```ts
 class Wallet {
-  transfer(accountId: string, payload: ITransferDetails, passwordProvider?: SecretsProvider): Promise<string>
-  deploy(accountId: string, payload: TDeployDetails, passwordProvider?: SecretsProvider): Promise<string>
-  signDeploy(accountId: string, payload: TDeployDetails, passwordProvider?: SecretsProvider): Promise<SignedResult>
-  signTransfer(accountId: string, payload: ITransferDetails, passwordProvider?: SecretsProvider): Promise<SignedResult>
+    transfer(accountId: string, payload: ITransferDetails, passwordProvider?: SecretsProvider): Promise<string>
+    deploy(accountId: string, payload: TDeployDetails, passwordProvider?: SecretsProvider): Promise<string>
+    signDeploy(accountId: string, payload: TDeployDetails, passwordProvider?: SecretsProvider, beforeSigning?: TBeforeDeploySigning): Promise<SignedResult>
+    signTransfer(accountId: string, payload: ITransferDetails, passwordProvider?: SecretsProvider, beforeSigning?: TBeforeDeploySigning): Promise<SignedResult>
 }
 
 interface ITransferDetails {
-  to: Address
-  amount: bigint
-  asset: Asset
-  phloLimit?: number
-  phloPrice?: number
-  shardId?: string
+    to: Address
+    amount: bigint
+    asset: Asset
+    phloLimit?: number
+    phloPrice?: PhloPrice
+    shardId?: string
 }
 ```
 
@@ -172,7 +170,9 @@ interface ITransferDetails {
 | `signTransfer` | Validates the recipient, signs the transfer and returns it without submitting. |
 | `signDeploy` | Signs the deploy and returns it without submitting. |
 
-`TDeployDetails` is `{ term, phloLimit?, phloPrice?, shardId? }` as accepted by `Client.signDeploy`. A `SignedResult` is described on the [SignerService](/wallet-sdk/api-reference/signer-service/) page.
+`PhloPrice` is `number | string | bigint`. `TDeployDetails` is `{ term, phloLimit?, phloPrice?, shardId? }` as accepted by `Client.signDeploy`.
+
+`TBeforeDeploySigning` is `(maxPhloCharge: bigint) => Promise<void>`. `signDeploy` and `signTransfer` call `beforeSigning` with the maximum phlo charge before they sign. If it rejects, the call rejects and nothing is signed. A `SignedResult` is described on the [SignerService](/wallet-sdk/api-reference/signer-service/) page.
 
 ## Related Classes
 
@@ -184,21 +184,21 @@ An `Account` is one address inside a wallet, together with its asset portfolio.
 
 ```ts
 class Account {
-  constructor({ id, name, index, portfolioOptions, address, publicKey }: IAccountOptions)
-  static create(accountOptions: TCreateAccountPayload, secretProvider: SecretsProvider): Promise<Account>
-  getId(): string
-  getName(): string
-  getIndex(): number | null
-  getAddress(): Address
-  getPublicKey(): Uint8Array
-  getFingerprint(): string
-  listAssets(): Asset[]
-  getAsset(id: Asset["id"]): Asset | null
-  registerAsset(asset: Asset): void
-  setPrimaryAsset(id: Asset["id"]): void
-  update(options: TEditableAccountOptions): void
-  getBalance(): Promise<IBalanceData>
-  getTransactionsHistory(networkId?: NetworkId, pagination?: Pagination): Promise<Transaction[]>
+    constructor({ id, name, index, portfolioOptions, address, publicKey }: IAccountOptions)
+    static create(accountOptions: TCreateAccountPayload, secretProvider: SecretsProvider): Promise<Account>
+    getId(): string
+    getName(): string
+    getIndex(): number | null
+    getAddress(): Address
+    getPublicKey(): Uint8Array
+    getFingerprint(): string
+    listAssets(): Asset[]
+    getAsset(id: Asset["id"]): Asset | null
+    registerAsset(asset: Asset): void
+    setPrimaryAsset(id: Asset["id"]): void
+    update(options: TEditableAccountOptions): void
+    getBalance(): Promise<IBalanceData>
+    getTransactionsHistory(networkId?: NetworkId, pagination?: Pagination): Promise<Transaction[]>
 }
 ```
 
@@ -216,16 +216,16 @@ The classes `HDSigner` and `PrivateKeySigner` implement it, and `Wallet.getSigne
 
 ```ts
 abstract class Signer {
-  getId(): string
-  getFingerprint(): string
-  getEncryptedSecret(): EncryptedData
-  getEncryptedDataKey(): EncryptedData
-  isUnlocked(): boolean
-  unlock(passwordProvider: SecretsProvider, options?: ISigningSessionOptions): Promise<void>
-  resolveDataKey(passwordProvider?: SecretsProvider): Promise<string>
-  lock(): void
-  isPasswordValid(passwordProvider: SecretsProvider): Promise<boolean>
-  abstract sign(payload: string, signingContext: TSigningContext): Promise<ISignedMessageResponse>
+    getId(): string
+    getFingerprint(): string
+    getEncryptedSecret(): EncryptedData
+    getEncryptedDataKey(): EncryptedData
+    isUnlocked(): boolean
+    unlock(passwordProvider: SecretsProvider, options?: ISigningSessionOptions): Promise<void>
+    resolveDataKey(passwordProvider?: SecretsProvider): Promise<string>
+    lock(): void
+    isPasswordValid(passwordProvider: SecretsProvider): Promise<boolean>
+    abstract sign(payload: string, signingContext: TSigningContext): Promise<ISignedMessageResponse>
 }
 
 type ISignedMessageResponse = { signature: Uint8Array; publicKey: Uint8Array }
@@ -246,19 +246,17 @@ A `SigningSession` is the in-memory session of one signer. A `Signer` creates it
 
 ```ts
 class SigningSession {
-  constructor(signerId: string)
-  isActive(): boolean
-  getSecret(): TDecryptedSecret | null
-  getDataKey(): string | null
-  getSessionGeneration(): number
-  release(): void
-  hold(currentGeneration: number, secrets: ISigningSessionSecrets, options?: ISigningSessionOptions): void
+    constructor(signerId: string)
+    isActive(): boolean
+    getSecret(): TDecryptedSecret | null
+    getDataKey(): string | null
+    getSessionGeneration(): number
+    release(): void
+    hold(currentGeneration: number, secrets: ISigningSessionSecrets, options?: ISigningSessionOptions): void
 }
 ```
 
-`release` always raises the generation counter and is safe to call twice.
-
-`unlock` reads the generation before it decrypts, and `hold` compares it afterwards. If the wallet was locked while the decryption was running, `hold` zeroes the fresh secret and throws `WalletOperationCancelledError`. So a slow unlock cannot reopen a wallet the user has just locked.
+`release` is safe to call twice. A slow `unlock` cannot reopen a wallet that was locked during the decryption: the session discards the fresh secret and throws `WalletOperationCancelledError`.
 
 ## Example
 
