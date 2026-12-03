@@ -16,7 +16,7 @@ The menu under the header has five sections: **Blocks**, **Transactions**, **Pen
 
 The search box in the header looks up blocks, heights, transactions and wallet addresses. Type a block number or hash, a deploy ID or transaction ID, or an address. The matches appear under the box in groups (**Height**, **Blocks** and **Transactions**), and each one shows its age. Move through them with the arrow keys, open one with Enter and close the list with Esc. **See all results** opens the full list.
 
-![The search box with the query 59685 and the matching height, block and transaction under it.](/images/explorer/search-results.webp){width=976 height=407}
+![The search box with the query 59685 and the matching height, block and transaction under it.](/images/explorer/search-results.webp){width=688 height=469}
 
 ### Wallet Address
 
@@ -24,7 +24,7 @@ When you type a wallet address, the box offers **View balance**. The address pag
 
 Under the balance, **Transfer history** lists the newest indexed transfers to and from the address with their height, sender, recipient, amount and a link to the transaction. The buttons **All transfers**, **Incoming** and **Outgoing** filter the list. The page names the last block that the history covers, and when the history is behind the balance, it warns that recent transfers may be missing. **Refresh** reloads the balance. If the balance is not there yet, check the **Pending** page and the indexer status on **Statistics**: the explorer shows a block only after the indexer has read it.
 
-![The wallet address page with the spendable balance in ASI and the start of the transfer history.](/images/explorer/address-page.webp){width=976 height=790}
+![The wallet address page with the spendable balance in ASI and the start of the transfer history.](/images/explorer/address-page.webp){width=688 height=882}
 
 ## Blocks
 
@@ -34,7 +34,7 @@ Under the cards, the **Finalized Blocks** table lists the newest blocks with the
 
 Blocks form a [DAG](/reference/glossary/#dag): a block can have several parents, so one height can hold several blocks. The table then shows the height once, with a note such as `3 blocks`, and one row for each block.
 
-![The Blocks page with the summary cards, Live Activity and the Finalized Blocks table.](/images/explorer/blocks-page.webp){width=976 height=1089}
+![The Blocks page with the summary cards, Live Activity and the Finalized Blocks table.](/images/explorer/blocks-page.webp){width=688 height=1583}
 
 ## Block Heights
 
@@ -67,7 +67,7 @@ The **Transactions** page lists deployments and token transfers on three tabs, *
 
 Click a row to open the transaction details. The header of that page has a button that downloads the transaction as JSON.
 
-![The Transactions page with the All Deploys, Contract Deploys and Transfers tabs and a list of deploys.](/images/explorer/transactions-page.webp){width=976 height=820}
+![The Transactions page with the All Deploys, Contract Deploys and Transfers tabs and a list of deploys.](/images/explorer/transactions-page.webp){width=688 height=803}
 
 ## Transaction Details
 
@@ -109,13 +109,13 @@ ASI has 18 decimal places. The explorer formats amounts using their recorded pre
 
 The **View History** button opens the **Validator History** page.
 
-![The Validators page with the consensus line, summary cards and the table of validators and their stakes.](/images/explorer/validators-page.webp){width=1232 height=650}
+![The Validators page with the consensus line, summary cards and the table of validators and their stakes.](/images/explorer/validators-page.webp){width=688 height=699}
 
 ### Validator History
 
 **Validator History** shows the validator set at any block. Type a block number into the **Block** field, which shows the range it accepts. If several blocks share the height, a **Block hash** list lets you pick one of them. The page then shows the height, the block time, the proposer and the number of active validators, and a table with each validator's stake and share, where the block proposer is marked. Total, average, minimum and maximum stake for that block are listed under the table.
 
-![The Validator History page for one block with its block hash list, proposer, validator count and stake table.](/images/explorer/validators-history.webp){width=976 height=900}
+![The Validator History page for one block with its block hash list, proposer, validator count and stake table.](/images/explorer/validators-history.webp){width=688 height=853}
 
 ## Statistics
 
@@ -129,7 +129,7 @@ The indexer is the service that reads blocks from the node and stores them in th
 - **Sync Progress** gives the progress in percent and how many blocks the indexer is behind the node.
 - **Last Indexed Block** gives its number and the time of the last update.
 
-![The Network Dashboard with the time range buttons, summary cards, indexer cards and two charts.](/images/explorer/statistics-page.webp){width=976 height=1110}
+![The Network Dashboard with the time range buttons, summary cards, indexer cards and two charts.](/images/explorer/statistics-page.webp){width=688 height=1962}
 
 ## Export
 

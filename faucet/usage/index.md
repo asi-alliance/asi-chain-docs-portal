@@ -26,7 +26,7 @@ Copy your address from **Receive** in the [ASI Wallet](/wallet/usage/#receive) a
 
 As soon as the address is valid, the page loads its balance and shows it under **Address Balance**, next to the **FAUCET** button. Above the button the page states the terms.
 
-![The faucet page with the empty Address and TX status check fields.](/images/faucet/faucet-form.webp){width=1000 height=300}
+![The faucet page with the empty Address and TX status check fields.](/images/faucet/faucet-form.webp){width=688 height=219}
 
 ### Request the Tokens
 
@@ -41,7 +41,7 @@ If the balance is equal to or above 20,000 ASI, the button stays disabled and th
 
 The **TX status check** section shows the current status and `Next check in`, the seconds left until the next automatic check. The page checks the status every 30 seconds. When the status is `Finalized`, the page reloads the balance, which now includes the new tokens.
 
-![The faucet with a filled address, the balance, the terms line, the FAUCET button and the TX status check field showing Finalized.](/images/faucet/faucet-status.webp){width=1000 height=460}
+![The faucet with a filled address, the balance, the terms line, the FAUCET button and the TX status check field showing Finalized.](/images/faucet/faucet-status.webp){width=688 height=456}
 
 If the transfer is not finalized after 15 minutes, the page stops checking and shows `Polling stopped after 15 minutes.` To start checking again, clear the field and paste the deploy ID back. The page also stops when the node returns an error status or when the status request fails.
 
