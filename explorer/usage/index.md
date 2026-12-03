@@ -16,7 +16,7 @@ The menu under the header has five sections: **Blocks**, **Transactions**, **Pen
 
 The search box in the header looks up blocks, heights, transactions and wallet addresses. Type a block number or hash, a deploy ID or transaction ID, or an address. The matches appear under the box in groups (**Height**, **Blocks** and **Transactions**), and each one shows its age. Move through them with the arrow keys, open one with Enter and close the list with Esc. **See all results** opens the full list.
 
-![The search box with the query 59685 and the matching height, block and transaction under it.](/images/explorer/search-results.webp){width=688 height=469}
+![The search box with a block number and the matching height, blocks and transaction under it.](/images/explorer/search-results.webp){width=688 height=469}
 
 ### Wallet Address
 
@@ -28,7 +28,7 @@ Under the balance, **Transfer history** lists the newest indexed transfers to an
 
 ## Blocks
 
-The **Blocks** page is the start page. The four cards at its top show the newest block number, the number of active validators, the average block time and the network status. Next to them, **Live Activity** lists new blocks, deployments and transfers as they arrive.
+The **Blocks** page is the start page. The four cards at its top show the newest block number, the number of active validators, the average block time and the network status. **Live Activity** lists new blocks, deployments and transfers as they arrive.
 
 Under the cards, the **Finalized Blocks** table lists the newest blocks with their height, abbreviated hash, abbreviated validator key, age and status. The search field above the table filters it by height or hash. The **Finalized only** checkbox, which is on by default, hides blocks that are not finalized yet. Without it, the **Status** column also shows **Unfinalized** blocks, and the legend under the checkbox explains the two states. **Clear filter** resets the table, and **← Previous** and **Next →** below it move through the pages.
 
@@ -101,6 +101,8 @@ The **Validators** page is titled **Active Validators**. A line under the title 
 - block of its **Latest Stake Snapshot**
 - status
 
+In a narrow window the table keeps the key, the stake, its share and the status, and **Details** under the key shows the proposed blocks, the first and last block where the validator appeared and the latest stake snapshot.
+
 Stakes are shown in full, without rounding.
 
 If some validators are not in the current bond set, the **Inactive Validators** section appears below the table and lists them. Their last recorded stake is not counted in the totals above.
@@ -119,7 +121,7 @@ The **View History** button opens the **Validator History** page.
 
 ## Statistics
 
-The **Statistics** page is titled **Network Dashboard**. The buttons in the top right set the time range to 1h, 6h, 1d or 7d, and 1d is selected by default.
+The **Statistics** page is titled **Network Dashboard**. The buttons in the top right set the time range to 1h, 6h, 1d, 7d or 30d, and 1d is selected by default.
 
 The cards show the newest block, the average block time, transactions per second, the active validators out of all validators and the consensus state. Below them, the **Performance Metrics** chart plots block time and transactions per second over the chosen range, and the **Network Activity** chart plots deployments and transfers.
 
