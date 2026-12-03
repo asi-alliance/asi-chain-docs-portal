@@ -42,9 +42,9 @@ curl -s https://rpc.testnet.asichain.io/validator/api/status
 | [Deploy](/reference/glossary/#deploy) lifespan | 300 blocks |
 | [Epoch](/reference/glossary/#epoch) length | 10 blocks, `GET /api/epoch` returns it |
 | [Bootstrap URI](/reference/glossary/#bootstrap-uri) | `rnode://4cadd9886def799dae30129419dd9fbd15da5dad@bootstrap.p2p.testnet.asichain.io?protocol=40400&discovery=40404` |
-| Node image | See [Container Images](/reference/container-images/) |
+| Node image | See [Select the Image](/nodes/image/#select-the-image) |
 
-The fees are explained on [Token Amounts](/reference/token-amounts/#fees), and the node image command is on [Container Images](/reference/container-images/).
+The fees are explained on [Token Amounts](/reference/token-amounts/#fees), and the command that selects the node image is in [Select the Image](/nodes/image/#select-the-image).
 
 ## Wallet and SDK Roles
 
