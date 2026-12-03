@@ -12,8 +12,8 @@ The wallet shows the recovery phrase once, when the wallet is created. Anyone wh
 
 The first time you open the wallet it shows the **Welcome** screen with **Create your first wallet**. The **Account Type** switch chooses between an HD wallet and a private key wallet. An HD wallet is built from one 12- or 24-word recovery phrase and can hold any number of accounts. A private key wallet is built from a single key and holds exactly one account.
 
-![The Welcome screen with the Create your first wallet card, the Account Type switch and a hint about wallet types.](/images/wallet/accounts-create.light.webp){.light-only width=753 height=701}
-![The Welcome screen with the Create your first wallet card, the Account Type switch and a hint about wallet types.](/images/wallet/accounts-create.dark.webp){.dark-only width=753 height=701}
+![The Welcome screen with the Create your first wallet card, the Account Type switch and a hint about wallet types.](/images/wallet/accounts-create.light.webp){.light-only width=688 height=707}
+![The Welcome screen with the Create your first wallet card, the Account Type switch and a hint about wallet types.](/images/wallet/accounts-create.dark.webp){.dark-only width=688 height=707}
 
 Leave **Account Type** on **HD wallet** unless you need a single private key. To create an HD wallet, follow these steps.
 
@@ -57,8 +57,8 @@ Open **Receive** and click **Copy ASI Address**, then request tokens from the AS
 
 The **Wallet** page is the dashboard. It shows the selected account, its balance to four decimal places and its ASI address, with **Send** and **Receive** buttons below. The header shows the same account with a shortened address and its balance. Under the account, the network selector shows the network, **ASI Chain Testnet**, and the status next to it reads **Connected** while the wallet reaches the node.
 
-![The Wallet page with the selected account, its balance and address, and the Send and Receive buttons.](/images/wallet/dashboard.light.webp){.light-only width=900 height=592}
-![The Wallet page with the selected account, its balance and address, and the Send and Receive buttons.](/images/wallet/dashboard.dark.webp){.dark-only width=900 height=592}
+![The Wallet page with the selected account, its balance and address, and the Send and Receive buttons.](/images/wallet/dashboard.light.webp){.light-only width=688 height=576}
+![The Wallet page with the selected account, its balance and address, and the Send and Receive buttons.](/images/wallet/dashboard.dark.webp){.dark-only width=688 height=576}
 
 The menu has the pages **Wallet**, **Send**, **Receive**, **Accounts**, **Transactions**, **Deploy**, **Network Settings** and **Bridge**.
 
@@ -146,8 +146,8 @@ Each row shows:
 - the amount
 - the **Details** column, which holds the deploy ID with a copy button
 
-![The Transactions page with the account selector and rows of the types Send, Deploy and Receive.](/images/wallet/history.light.webp){.light-only width=1024 height=398}
-![The Transactions page with the account selector and rows of the types Send, Deploy and Receive.](/images/wallet/history.dark.webp){.dark-only width=1024 height=398}
+![The Transactions page with the account selector and rows of the types Send and Receive.](/images/wallet/history.light.webp){.light-only width=688 height=250}
+![The Transactions page with the account selector and rows of the types Send and Receive.](/images/wallet/history.dark.webp){.dark-only width=688 height=250}
 
 The column headers open filters: a time range (the last hour up to the last 180 days, or custom dates), the type, the status, the sender, the recipient and an amount range. **Clear Filter** removes them all.
 
@@ -175,8 +175,8 @@ new stdout(`rho:io:stdout`), deployerId(`rho:rchain:deployerId`) in {
 
 The sample prints its first line to the node's log, so that line does not appear in the wallet.
 
-![The Deploy Rholang Contract page in Lite mode with the Phlo Limit and Phlo Price fields, the Load Example button and the Rholang code field.](/images/wallet/deploy-page.light.webp){.light-only width=900 height=928}
-![The Deploy Rholang Contract page in Lite mode with the Phlo Limit and Phlo Price fields, the Load Example button and the Rholang code field.](/images/wallet/deploy-page.dark.webp){.dark-only width=900 height=928}
+![The Deploy Rholang Contract page in Lite mode with the Phlo Limit and Phlo Price fields, the Load Example button and the Rholang code field.](/images/wallet/deploy-page.light.webp){.light-only width=688 height=1028}
+![The Deploy Rholang Contract page in Lite mode with the Phlo Limit and Phlo Price fields, the Load Example button and the Rholang code field.](/images/wallet/deploy-page.dark.webp){.dark-only width=688 height=1028}
 
 **Deploy** and **Explore** first open a confirmation dialog.
 
@@ -204,8 +204,8 @@ After a deploy, Pro mode shows a status panel above the console with the title *
 
 **Accounts** shows the wallet and its accounts.
 
-![The Your Wallet section with the Main account and its Savings sub-account, each with its balance and address, above the import and export buttons.](/images/wallet/accounts-list.light.webp){.light-only width=900 height=1031}
-![The Your Wallet section with the Main account and its Savings sub-account, each with its balance and address, above the import and export buttons.](/images/wallet/accounts-list.dark.webp){.dark-only width=900 height=1031}
+![The Your Wallet section with the Main account and its Savings sub-account, each with its balance and address, above the import and export buttons.](/images/wallet/accounts-list.light.webp){.light-only width=688 height=1135}
+![The Your Wallet section with the Main account and its Savings sub-account, each with its balance and address, above the import and export buttons.](/images/wallet/accounts-list.dark.webp){.dark-only width=688 height=1135}
 
 - **Refresh Balances** reloads the balances.
 - The **Edit** button next to an account name renames the account.
