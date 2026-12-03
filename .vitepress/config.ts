@@ -196,7 +196,7 @@ export default defineConfig({
           { component: 'LinkMenu', props: { groups: [
             { text: 'Node', items: [
               { text: 'Rust Node', link: 'https://github.com/asi-alliance/asi-chain-rust-node', icon: 'server' },
-              { text: 'ASI Client', link: 'https://github.com/asi-alliance/asi-chain-client', icon: 'terminal' },
+              { text: 'ASI client', link: 'https://github.com/asi-alliance/asi-chain-client', icon: 'terminal' },
               { text: 'Indexer', link: 'https://github.com/asi-alliance/asi-chain-indexer', icon: 'database' },
             ] },
             { text: 'Wallet', items: [
@@ -220,7 +220,7 @@ export default defineConfig({
 
     footer: {
       message: 'ASI:Chain TestNet',
-      copyright: 'Test tokens have no real value. For testing purposes only.'
+      copyright: 'Test tokens have no real value.'
     },
 
     outline: [2, 3],
@@ -302,17 +302,17 @@ export default defineConfig({
     ['meta', { name: 'theme-color', content: '#1B1F21', media: '(prefers-color-scheme: dark)' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:locale', content: 'en' }],
-    ['meta', { property: 'og:title', content: 'ASI:Chain Documentation' }],
+    ['meta', { property: 'og:title', content: 'ASI:Chain Docs' }],
     ['meta', { property: 'og:site_name', content: 'ASI:Chain Docs' }],
     ['meta', { property: 'og:url', content: 'https://docs.asichain.io/' }],
     ['meta', { property: 'og:description', content: 'Use the wallet, get test tokens, run a node and build on ASI:Chain' }],
-    ['meta', { property: 'og:image', content: 'https://docs.asichain.io/logo-light.svg' }],
+    ['meta', { property: 'og:image', content: 'https://docs.asichain.io/icon-512x512.png' }],
     ['meta', { property: 'og:image:width', content: '512' }],
     ['meta', { property: 'og:image:height', content: '512' }],
-    ['meta', { property: 'og:image:type', content: 'image/svg+xml' }],
-    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-    ['meta', { name: 'twitter:title', content: 'ASI:Chain Documentation' }],
+    ['meta', { property: 'og:image:type', content: 'image/png' }],
+    ['meta', { name: 'twitter:card', content: 'summary' }],
+    ['meta', { name: 'twitter:title', content: 'ASI:Chain Docs' }],
     ['meta', { name: 'twitter:description', content: 'Use the wallet, get test tokens, run a node and build on ASI:Chain' }],
-    ['meta', { name: 'twitter:image', content: 'https://docs.asichain.io/logo-light.svg' }],
+    ['meta', { name: 'twitter:image', content: 'https://docs.asichain.io/icon-512x512.png' }],
   ]
 })

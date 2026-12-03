@@ -55,10 +55,10 @@ const { theme } = useData();
 
 const about: Record<string, string> = {
     "/quick-start/": "What ASI:Chain is and how to get your first test tokens",
-    "/use/": "Create an account, get test tokens and follow transfers",
+    "/use/": "Create an account, get test tokens, follow transfers and use the bridge",
     "/nodes/": "Run a Rust observer or validator from the published images",
     "/build/": "Build apps and scripts with the Wallet SDK or CLI",
-    "/reference/": "Endpoints, container images and links to the source",
+    "/reference/": "Addresses, the Bridge API, container images, token amounts, links and terms",
     "/help/": "Answers to common questions and troubleshooting steps",
 };
 
