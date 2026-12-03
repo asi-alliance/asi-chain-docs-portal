@@ -211,17 +211,17 @@ These errors come from the deploy submission and from the verdict that the node 
 
 | Class and Code | Status | Extra fields |
 |---|---|---|
-| `DeployAdmissionRefusedError`<br>`DEPLOY_ADMISSION_REFUSED` | 503 | `admissionCode`, `retryable`, `retryAfterMs` |
-| `DeployRefusedError`<br>`DEPLOY_TOO_LARGE` | 413 | `rejectionCode`, `retryable`, `retryAfterMs` |
-| `DeployRefusedError`<br>`DEPLOY_EXPIRED` | 400 | `rejectionCode`, `retryable`, `retryAfterMs` |
-| `DeployRefusedError`<br>`DEPLOY_WINDOW_INVALID` | 400 | `rejectionCode`, `retryable`, `retryAfterMs` |
-| `DeployRefusedError`<br>`VALIDATOR_NOT_BONDED` | 503 | `rejectionCode`, `retryable`, `retryAfterMs` |
+| `DeployAdmissionRefusedError`<br>`DEPLOY_ADMISSION_REFUSED` | 503 | `admissionCode`, `retryable` |
+| `DeployRefusedError`<br>`DEPLOY_TOO_LARGE` | 413 | `rejectionCode`, `retryable` |
+| `DeployRefusedError`<br>`DEPLOY_EXPIRED` | 400 | `rejectionCode`, `retryable` |
+| `DeployRefusedError`<br>`DEPLOY_WINDOW_INVALID` | 400 | `rejectionCode`, `retryable` |
+| `DeployRefusedError`<br>`VALIDATOR_NOT_BONDED` | 503 | `rejectionCode`, `retryable` |
 | `DeployQueueRefusedError`<br>`DEPLOY_QUEUE_FULL` | 503 | `queueCode`, `queueCause`, `retryable`, `retryAfterMs` |
 | `DeployQueueRefusedError`<br>`DEPLOY_QUEUE_UNAVAILABLE` | 503 | `queueCode`, `retryable`, `retryAfterMs` |
 | `DeployVerdictError`<br>`DEPLOY_VERDICT_REJECTED`, `DEPLOY_VERDICT_EXPIRED` or `DEPLOY_VERDICT_FAILED` | 422 | `deployId`, `state`, `detail` |
 | `DeploySubmissionUnknownError`<br>`API_REQUEST_FAILED` | 502 | `deployId`, `source`, `operation`, `reason` |
 
-- `DeployRefusalError` is the shared parent of the admission, rejection and queue classes. It extends `DeploySubmissionRejectedError` and adds `deployId`, `retryable: boolean` and `retryAfterMs: number | undefined`, so one `instanceof` check covers every refusal that the node reported with a code. The `deployId`, `retryable` and `retryAfterMs` fields in the table come from it.
+- `DeployRefusalError` is the shared parent of the admission, rejection and queue classes. It extends `DeploySubmissionRejectedError` and adds `deployId`, `retryable: boolean` and `retryAfterMs: number | undefined`, so one `instanceof` check covers every refusal that the node reported with a code. The `deployId` and `retryable` fields in the table come from it. `retryAfterMs` is set only by `DeployQueueRefusedError`, so it is always `undefined` on the other two classes.
 - `DeployAdmissionRefusedError` is thrown when the node answers 503 with `deploy_pool_busy` or `deploy_admission_busy`. The value is in `admissionCode`. The error is always retryable.
 - `DeployRefusedError` maps `rejectionCode` to the error code: `deploy_too_large` to `DEPLOY_TOO_LARGE`, `deploy_expired` to `DEPLOY_EXPIRED`, `invalid_deploy_window` to `DEPLOY_WINDOW_INVALID` and `validator_not_bonded` to `VALIDATOR_NOT_BONDED`. Only `invalid_deploy_window` is retryable.
 - `DeployQueueRefusedError` is thrown on a 503 with `deploy_queue_full`, `node_unavailable` or `deploy_queue_stopped` in `queueCode`. `deploy_queue_full` gives `DEPLOY_QUEUE_FULL`, and it is retryable only when `queueCause` is `deployer_share`. The other two give `DEPLOY_QUEUE_UNAVAILABLE`, which is retryable. `queueCause` is one of `validator`, `validator_idle`, `shard`, `storage` and `deployer_share`. `retryAfterMs` comes from the `Retry-After` header of the answer, when it has one.

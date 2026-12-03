@@ -36,7 +36,7 @@ ASI Chain Testnet is built into the wallet. It is not listed on this page and ca
 - **Read-only URL** is where the wallet sends read queries, such as balances, deploy status and blocks. There is no fallback to the validator URL, so enter the same address again if one node serves both.
 - **Indexer URL** is the GraphQL endpoint the wallet reads transaction history from. The field cannot be left empty, and without a working indexer the Transactions page has no history to show. If you have no indexer of your own, you can enter the TestNet indexer address from [Network Endpoints](/reference/endpoints/). The history then shows TestNet data, not your node's.
 
-**Explorer URL** and **Faucet URL**, in the optional **Service URLs** block, are links to your own explorer and faucet. When you fill them in, the menu shows **Explorer** and **Faucet** entries for this network.
+The optional **Service URLs** block has three fields. **Bridge Backend URL** is the address of the Bridge backend for this network. **Explorer URL** and **Faucet URL** are links to your own explorer and faucet. When you fill in the last two, the menu shows **Explorer** and **Faucet** entries for this network.
 
 Each URL must use `http` or `https` and contain a host. Do not add a path such as `/api`, because the wallet appends `/api/...` to the address itself. The **Direct Links** block under the fields lists the filled URLs as links, so you can open each one in a new tab.
 

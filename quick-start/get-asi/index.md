@@ -12,7 +12,7 @@ TestNet ASI exists for testing only and cannot be exchanged for real currency.
 
 ### Create a Wallet
 
-Open [wallet.testnet.asichain.io](https://wallet.testnet.asichain.io) and click **Create Wallet**. Enter an account name and keep 12 words. Click **Show**, write the recovery phrase down and click **I've Saved My Phrase**. Set a password and click **Continue**. The phrase is the only way to restore the wallet.
+Open [wallet.testnet.asichain.io](https://wallet.testnet.asichain.io) and click **Create Wallet**. Enter an account name and keep the recovery phrase length at 12 words, the default. The other choice is 24 words. Click **Show**, write the recovery phrase down and click **I've Saved My Phrase**. Set a password and click **Continue**. The phrase is the only way to restore the wallet.
 
 Already have a wallet? See [Create a Wallet](/wallet/usage/#create-a-wallet) for the import options.
 

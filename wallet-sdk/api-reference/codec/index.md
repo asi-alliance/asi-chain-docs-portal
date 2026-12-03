@@ -2,7 +2,7 @@
 
 [Source](https://github.com/asi-alliance/asi-chain-wallet-sdk/blob/dev/src/utils/codec/index.ts)
 
-These plain functions encode and decode Base16, Base58 and Base64, and convert bytes to and from `bigint`. All of them are exported from the package root.
+These plain functions encode and decode Base16, Base58 and Base64, convert bytes to and from `bigint`, and turn a value into a `Uint8Array` with `toUint8Array`. All of them are exported from the package root.
 
 ## Import
 
