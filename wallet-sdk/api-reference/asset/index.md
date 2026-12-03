@@ -31,7 +31,7 @@ interface IAssetOptions {
 |-------|------|-------------|
 | `id` | `string` | Unique asset identifier. |
 | `name` | `string` | Human-readable asset name. |
-| `decimals` | `number` | Optional. Number of decimal places. Defaults to `NATIVE_TOKEN_DECIMALS_AMOUNT`. For ASI pass `18`. |
+| `decimals` | `number` | Optional. Number of decimal places. Defaults to `NATIVE_TOKEN_DECIMALS_AMOUNT` (`8`). For ASI pass `18`. |
 | `contractAddress` | `string` | Optional. Address of the token contract. `getContractAddress()` returns `null` when it is not set. |
 
 ## Methods
@@ -64,13 +64,15 @@ getContractAddress(): string | null
 
 ## Default Asset
 
-`DEFAULT_ASSET` is the `Asset` that `Client.getBalance` and `Client.transfer` use.
+`Client.getBalance` and `Client.transfer` use an `Asset` with the same `id` and `name` as `DEFAULT_ASSET` and the `nativeTokenDecimals` of the current network.
 
-An `Account` also takes it as its primary asset unless another one is given. Its fields are:
+An `Account` also takes `DEFAULT_ASSET` as its primary asset unless another one is given. The fields of `DEFAULT_ASSET` are:
 
 - `name`, which is `"ASI"`
 - `id`, which is random and generated when the SDK loads
-- `decimals`, which is the default `NATIVE_TOKEN_DECIMALS_AMOUNT`
+- `decimals`, which is the default `NATIVE_TOKEN_DECIMALS_AMOUNT` (`8`)
+
+ASI has 18 decimal places, so `DEFAULT_ASSET` does not describe ASI exactly. To read a balance with `AssetsService.getBalance`, create your own `Asset` with `decimals: 18`.
 
 An `Asset` for ASI with 18 decimal places is created like this:
 
