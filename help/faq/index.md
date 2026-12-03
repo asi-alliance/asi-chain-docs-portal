@@ -14,7 +14,7 @@ Start at [Get Started](/quick-start/). It has one path for using the network, on
 
 ### What Does an ASI Address Look Like?
 
-It starts with `1111`. The faucet form accepts addresses of 50 to 54 characters.
+It starts with `1111`. Copy it from the wallet.
 
 ## Wallet and Keys
 
@@ -50,15 +50,11 @@ Create a wallet account, copy its address and paste it into the faucet at [fauce
 
 ### Is There a Waiting Period Between Requests?
 
-No. The faucet has no waiting period between requests. Each request sends 100 ASI.
-
-The faucet refuses an address when its balance is 20,000 ASI or more. The page then shows this message:
-
-`Your balance must be below 20,000 ASI to claim tokens.`
+No. You can ask again as soon as the earlier request has finished. See [Faucet](/faucet/usage/#rules) for the amount and the balance limit.
 
 ### The Tokens Have Not Arrived. What Should I Do?
 
-The faucet page checks the transfer status every 30 seconds and stops after 15 minutes with the message `Polling stopped after 15 minutes.`. If nothing arrived by then, look the transfer up in the [explorer](/explorer/usage/) by the deploy ID that the faucet page shows before you ask again. A second request sends another 100 ASI as long as your balance is below 20,000 ASI.
+The faucet page checks the transfer status every 30 seconds and stops after 15 minutes with the message `Polling stopped after 15 minutes.`. If nothing arrived by then, look the transfer up in the [explorer](/explorer/usage/) by the deploy ID that the faucet page shows before you ask again. If the first request is still pending, a second request resumes it and does not send more tokens. Once the first request is finalized or has failed, a new request sends another 100 ASI as long as your balance is below 20,000 ASI. See [The Tokens Have Not Arrived](/help/troubleshooting/#the-tokens-have-not-arrived).
 
 ## Explorer
 
@@ -66,9 +62,9 @@ The faucet page checks the transfer status every 30 seconds and stops after 15 m
 
 Blocks, transactions, validators and network statistics. See [ASI Block Explorer](/explorer/usage/).
 
-### Does the Explorer Run the Indexer?
+### Where Does the Explorer Get Its Data?
 
-No. The explorer reads data that a separate indexer prepares. See [Technical Architecture](/architecture/).
+From a separate [indexer](/reference/glossary/#indexer). See [Technical Architecture](/architecture/).
 
 ## Nodes
 
@@ -82,11 +78,11 @@ A validator and an observer need at least 4 CPU cores, 16 GB of memory and a 500
 
 ### Which Container Registry Should I Use?
 
-`public.ecr.aws/l2u2v4a8/asi-chain/`. [Container Images](/reference/container-images/) lists the node, indexer, explorer, wallet, faucet, Wallet CLI and ASI client images with the tag to use for each, and shows how to read the node build that TestNet runs.
+`public.ecr.aws/l2u2v4a8/asi-chain/`. [Container Images](/reference/container-images/) lists the node, indexer, explorer, wallet, faucet, faucet API, Wallet CLI and ASI client images with the tag to use for each, and shows how to read the node build that TestNet runs.
 
 ### Where Do I Find a Node Address?
 
-The TestNet addresses and the bootstrap address are on [Network Endpoints](/reference/endpoints/). Host port mappings can differ from the container defaults.
+The TestNet addresses and the bootstrap address are on [Network Endpoints](/reference/endpoints/).
 
 ### Which Ports Must Be Reachable?
 
@@ -94,7 +90,7 @@ Peers connect over TCP on `40400` and `40404`. Clients need access to the extern
 
 ### Does an Observer Reject Writes?
 
-Yes. A node started without a validator key runs in read-only mode. It does not propose blocks, but it answers queries. It rejects deploys with this message:
+Yes. An [observer](/reference/glossary/#observer) is a node that starts without a validator key and runs in read-only mode. It does not propose blocks, but it answers queries. It rejects deploys with this message:
 
 `Deploy was rejected because node is running in read-only mode.`
 
@@ -104,19 +100,19 @@ Yes. A node started without a validator key runs in read-only mode. It does not 
 
 ### What Amount Does the Wallet CLI Expect?
 
-An integer in atomic units. With ASI's 18 decimal places, `1000000000000000000` is one ASI. See [Token Amounts](/reference/token-amounts/). Keep the exact integer, and if a transfer ends with an unknown result, check its deploy ID before sending again. See [Wallet CLI](/cli/usage/).
+An integer in atomic units. With ASI's 18 decimal places, `1000000000000000000` is one ASI. See [Token Amounts](/reference/token-amounts/). Keep the exact integer. See [Wallet CLI](/cli/usage/).
 
 ## Bridge
 
-### How Do I Move ASI to Ethereum Sepolia?
+### What Does the Bridge Do?
 
-The bridge moves ASI between ASI:Chain TestNet and Ethereum Sepolia. See [Bridge](/bridge/).
+The bridge moves ASI between ASI:Chain TestNet and Ethereum Sepolia. The [Bridge](/bridge/) page explains how a transfer runs and which limits apply.
 
 ## More Help
 
 ### Where Can I Ask a Question or Report a Problem?
 
-For wallet, faucet and node problems, start with [Troubleshooting](/help/troubleshooting/). For anything else, open an issue in the repository of the component:
+For wallet, faucet and node problems, start with [Troubleshooting](/help/troubleshooting/). Use the feedback form, the round button in the bottom right corner of a page, for questions and bug reports. You can also open an issue in the repository of the component:
 
 - [github.com/asi-alliance/asi-chain-wallet](https://github.com/asi-alliance/asi-chain-wallet) for the wallet
 - [github.com/asi-alliance/asi-chain-explorer](https://github.com/asi-alliance/asi-chain-explorer) for the explorer

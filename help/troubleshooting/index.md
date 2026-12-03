@@ -1,12 +1,12 @@
 # Troubleshooting
 
-Find your symptom below and work through its checks. For the wallet and the faucet, start with the first two sections. For a node, check the image build, the source revision, the configuration and the host port mappings first.
+Find your symptom below and work through its checks. For the wallet and the faucet, start with the first two sections. Each section for a node starts with the commands that show the state of your container.
 
 ## Wallet Does Not Show the Balance
 
 ### Refresh and Look Up
 
-The wallet is at [wallet.testnet.asichain.io](https://wallet.testnet.asichain.io). It asks for the wallet password to unlock, and again to sign a transaction when more than 15 minutes have passed since you unlocked it.
+The wallet is at [wallet.testnet.asichain.io](https://wallet.testnet.asichain.io).
 
 - Open **Accounts** and click **Refresh Balances**. The wallet also polls account data every 30 seconds.
 - If you expect tokens from a faucet or a transfer, paste the deploy ID or your address into the search box of [explorer.testnet.asichain.io](https://explorer.testnet.asichain.io) before you assume that it failed. If the transaction is there and finalized, the balance appears after the next refresh. If it is not there after 15 minutes, request the tokens again.
@@ -18,15 +18,19 @@ See [ASI Wallet](/wallet/usage/) for the screens.
 
 ### The Faucet Refuses My Address
 
-Each request sends 100 ASI.
-
-The faucet refuses an address when its balance is 20,000 ASI or more. The page then shows this message:
+The faucet refuses an address whose balance is 20,000 ASI or more. The page then shows this message:
 
 ```text
 Your balance must be below 20,000 ASI to claim tokens.
 ```
 
-See [Faucet](/faucet/usage/) for how the page checks a request and what each status means. Do not send a second request until you have checked the first.
+See [Faucet](/faucet/usage/) for how the page checks a request and what each status means.
+
+### The Tokens Have Not Arrived
+
+The faucet page checks the transfer status every 30 seconds and stops after 15 minutes with the message `Polling stopped after 15 minutes.`. Look the transfer up in the [explorer](/explorer/usage/) by the deploy ID that the faucet page shows before you ask again.
+
+If the first request is still pending, a second request resumes it and does not send more tokens. Once the first request is finalized or has failed, a new request sends another 100 ASI as long as your balance is below 20,000 ASI.
 
 ### A Transfer Failed
 
@@ -42,7 +46,7 @@ A transfer can fail for several reasons.
 
 ### Requirements
 
-Use an image from [Container Images](/reference/container-images/) and pass `--platform linux/amd64`, because the images exist for that platform only. Check Docker connectivity and disk capacity. Do not substitute another build for a missing ARM image.
+Use an image from [Container Images](/reference/container-images/) and pass `--platform linux/amd64`, because the images exist for that platform only. Run `docker pull <image>` and read the first error line. Do not substitute another build for a missing ARM image.
 
 ### Inspect the Container
 
@@ -64,7 +68,7 @@ The first lines of the log usually name the cause. The most common messages are 
 - `Could not decrypt PEM file` means that the password does not match the key file.
 - `malformedframing` with the same option means the file is not an encrypted PEM key. The hex file written by the ASI client is not accepted there. Convert it as in [Convert the Key](/nodes/validator/#convert-the-key).
 
-Keep keys and TLS private material out of shared diagnostics.
+After the fix, `docker logs --tail 20 "$NODE"` shows `Making a transition to Running state`. Keep keys and TLS private material out of shared diagnostics.
 
 ## No Peer Connection
 
@@ -96,8 +100,6 @@ Check these in order.
 
 A restarted node reconnects only through its configured bootstrap node. If the bootstrap node is down, the log stays on `Waiting for first connection...`.
 
-TCP connectivity alone does not establish the correct shard, synchronization or finalization.
-
 ## API Unavailable
 
 ### Probe the API
@@ -112,7 +114,7 @@ docker inspect "$NODE" --format '{{.State.Health.Status}}'
 
 ### Reading the Result
 
-The route returns `{"ready":true}` with HTTP 200 when the node is up, and `{"ready":false}` with HTTP 503 while it starts or has no peers. A `503` means the node answered. A refused or timed-out connection is a transport failure. Public gateways may omit this route.
+The route returns `{"ready":true}` with HTTP 200 when the node is up, and `{"ready":false}` with HTTP 503 while it starts or has no peers. A `503` means the node answered. A refused or timed-out connection is a transport failure.
 
 The image healthcheck calls `/api/ready` on container port `40403` every 30 seconds, with a 120-second start period.
 
@@ -120,15 +122,13 @@ A joining node reports `unhealthy` until it has a peer and reaches the Running s
 
 It also reports `unhealthy` after you move the HTTP port with `--api-port-http`, even if the node works.
 
-Keep internal gRPC `40402`, admin HTTP `40405` and `/metrics` private. Do not disable TLS or expose privileged listeners as a diagnostic shortcut.
+Keep internal gRPC `40402`, admin HTTP `40405` and `/metrics` private.
 
 ## Slow Sync or Restart
 
 ### Expected Behavior
 
 A joining node takes the last finalized state and the recent blocks from its peers and does not download the whole history. It is ready when the log shows `Making a transition to Running state` and `/api/status` reports `isReady: true` with a growing `lastFinalizedBlockNumber`.
-
-Compare peer progress, readiness and canonical finalization separately.
 
 ### Recovery
 
@@ -138,14 +138,14 @@ Do not delete the data directory of a node that peers already know. The node ide
 
 ### Wait for the Epoch
 
-After a successful bond, `validator-status` reports `BONDED` and `NOT ACTIVE`. A bond becomes active only at the next epoch boundary, so this is the normal state between the bond and the boundary. The epoch length is fixed at genesis, and `GET /api/epoch` returns it.
-
 The commands use the variables and the `client` function from [Run a Validator](/nodes/validator/#set-the-variables).
+
+After a successful bond, `validator-status` reports `BONDED` and `NOT ACTIVE`. A bond becomes active only at the next epoch boundary, so this is the normal state between the bond and the boundary. The epoch length is fixed at genesis, and `GET /api/epoch` returns it.
 
 To estimate the wait, read the blocks left in the epoch and the block rate:
 
 - Take `blocksUntilNextEpoch` from `/api/epoch`.
-- Ignore `quarantineLength` in the same response, which is a local setting of the node.
+- Ignore `quarantineLength` in the same response. It is the delay before a withdrawn stake is released and does not change when a bond activates.
 
 ```bash
 curl -s "$OBSERVER_HTTP/api/epoch"
@@ -154,7 +154,7 @@ sleep 60
 curl -s "$OBSERVER_HTTP/api/status" | grep -o '"lastFinalizedBlockNumber":[0-9-]*'
 ```
 
-Divide `blocksUntilNextEpoch` by the number of blocks that finalized in the minute to get the wait in minutes. See [Wait for Activation](/nodes/validator/#wait-for-activation).
+Divide `blocksUntilNextEpoch` by the number of blocks that finalized in the minute to get the wait in minutes. See [Wait for Activation](/nodes/validator/#wait-for-activation). When `validator-status` reports `ACTIVE`, the bond is done.
 
 ### Check the Bond Deploy
 
@@ -179,7 +179,7 @@ If the bond is recorded and the validator stays `NOT ACTIVE` after the boundary,
 
 ## Report a Problem
 
-Open an issue in the affected [public component repository](/reference/links/). Include the image tag, the public source revision, a sanitized error and reproduction steps. Do not include keys, real environment files, credentials or internal endpoints.
+Use the feedback form, the round button in the bottom right corner of a page, or open an issue in the affected [public component repository](/reference/links/#source-code). Include the image tag of your node (the tag in brackets in `version.node` of `/api/status`), a sanitized error and the steps to reproduce it. Do not include keys, real environment files or credentials.
 
 ## Next Steps
 

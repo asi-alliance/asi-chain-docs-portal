@@ -36,7 +36,7 @@ The pages of this portal describe the `dev` branch of each repository. The defau
 
 ## Report a Problem
 
-Open an issue on the Issues tab of the affected repository from the Source Code table. Describe how to reproduce the problem, and leave out keys and `.env` values.
+Use the feedback form, the round button in the bottom right corner of a page, or open an issue on the Issues tab of the affected repository from the Source Code table. Describe how to reproduce the problem, and leave out keys and `.env` values.
 
 ## Next Steps
 
