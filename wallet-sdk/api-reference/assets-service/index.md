@@ -2,7 +2,7 @@
 
 [Source](https://github.com/asi-alliance/asi-chain-wallet-sdk/blob/dev/src/services/AssetsService/index.ts)
 
-`AssetsService` reads the balance of an address through an exploratory deploy (see [Balance Query Flow](/architecture/sequence-diagrams/balance/)). The service has one method. Transfers are not part of it: they go through [`Client`](/wallet-sdk/api-reference/client/), which signs and submits them.
+`AssetsService` reads the balance of an address through an [exploratory deploy](/reference/glossary/#exploratory-deploy) (see [Balance Query Flow](/architecture/sequence-diagrams/balance/)). The service has one method. Transfers are not part of it: they go through [`Client`](/wallet-sdk/api-reference/client/), which signs and submits them.
 
 The package exports the class as `AssetsService`. You rarely build it yourself, because `ApiServiceRegistry.getInstance().assets` holds an instance.
 
@@ -71,6 +71,7 @@ The method does not return `0n` on failure, so a zero in `amount` is a real zero
 
 ```ts
 import {
+    ApiServiceRegistry,
     Asset,
     BalanceUnavailableError,
     fromAtomicAmount,
@@ -96,4 +97,9 @@ export async function printBalance(
         throw error;
     }
 }
+
+const assets = ApiServiceRegistry.getInstance().assets;
+
+// owner is any valid Address
+printBalance(assets, owner).catch(console.error); // 12.5 ASI
 ```

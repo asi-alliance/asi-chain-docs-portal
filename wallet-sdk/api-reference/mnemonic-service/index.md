@@ -99,7 +99,10 @@ Returns `string` with the mnemonic.
 ### mnemonicToSeed()
 
 ```ts
-static mnemonicToSeed(mnemonic: string | string[], passphrase?: string): Promise<Uint8Array>
+static mnemonicToSeed(
+  mnemonic: string | string[],
+  passphrase?: string
+): Promise<Uint8Array>
 ```
 
 Converts a mnemonic to a 64-byte BIP-39 seed. [`KeyDerivation.mnemonicToSeed`](/wallet-sdk/api-reference/key-derivation/#mnemonictoseed) gives the same result.

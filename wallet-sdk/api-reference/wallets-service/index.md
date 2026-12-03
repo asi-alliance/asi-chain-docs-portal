@@ -2,7 +2,7 @@
 
 [Source](https://github.com/asi-alliance/asi-chain-wallet-sdk/blob/dev/src/services/Wallets/index.ts)
 
-`Wallets` creates wallet metadata and derives addresses. Inside the SDK the class is declared as `WalletsService`, and all four methods are `static`.
+`Wallets` creates wallet metadata and derives addresses. All four methods are `static`.
 
 ::: tip Low-Level API
 These helpers return plain key material and keep nothing in storage. Applications normally create and store wallets through [`Client`](/wallet-sdk/api-reference/client/) and use this class only to derive an address or a key pair on its own.
@@ -19,10 +19,10 @@ import { Wallets } from '@asichain/asi-wallet-sdk';
 ### createWallet()
 
 ```ts
-createWallet(privateKey?: Uint8Array, options?: CreateWalletOptions): WalletMeta
+static createWallet(privateKey?: Uint8Array, options?: CreateWalletOptions): WalletMeta
 ```
 
-Creates wallet metadata from an existing or randomly generated secp256k1 private key. If `privateKey` is omitted, the method generates a new key pair.
+Creates wallet metadata from an existing or randomly generated secp256k1 [private key](/reference/glossary/#private-key). If `privateKey` is omitted, the method generates a new key pair.
 
 | Name | Type | Description |
 |------|------|-------------|
@@ -38,7 +38,10 @@ Returns `WalletMeta` with these fields:
 ### createFirstWalletWithMnemonic()
 
 ```ts
-createFirstWalletWithMnemonic(mnemonic?: string, index?: number): Promise<WalletMeta>
+static createFirstWalletWithMnemonic(
+  mnemonic?: string,
+  index?: number
+): Promise<WalletMeta>
 ```
 
 Builds a wallet from a BIP-39 mnemonic phrase using BIP-44 hierarchical derivation. If `mnemonic` is omitted, a new mnemonic is generated. The returned `WalletMeta` always includes the mnemonic. The function trims it but does not lowercase it or collapse repeated spaces, so pass input from a user through `Mnemonic.normalizeMnemonic` first.
@@ -53,14 +56,14 @@ Returns `Promise<WalletMeta>` with these fields:
 - `address`
 - `publicKey`
 - `privateKey`
-- the normalized `mnemonic`
+- the `mnemonic`, trimmed
 
 Throws `Error("WalletsService.createFirstWalletWithMnemonic: Recovery mnemonic is missing or invalid")` if the provided mnemonic fails BIP-39 validation.
 
 ### deriveAddressFromPrivateKey()
 
 ```ts
-deriveAddressFromPrivateKey(privateKey: Uint8Array): Address
+static deriveAddressFromPrivateKey(privateKey: Uint8Array): Address
 ```
 
 Derives a blockchain address from a private key by first computing the public key.
@@ -74,7 +77,7 @@ Returns `Address`, a Base58-encoded address with the chain prefix and checksum.
 ### deriveAddressFromPublicKey()
 
 ```ts
-deriveAddressFromPublicKey(publicKey: Uint8Array): Address
+static deriveAddressFromPublicKey(publicKey: Uint8Array): Address
 ```
 
 Derives an address from a public key: applies keccak256 hashing, prepends the chain prefix, computes a blake2b checksum, and encodes the result with Base58.

@@ -4,7 +4,7 @@
 
 These functions convert amounts between human-readable values and atomic integers. A few small helpers come with them. All of them are plain functions exported from the package root.
 
-An atomic amount is a `bigint` count of the smallest token unit. ASI uses 18 decimal places, so one ASI is `1_000_000_000_000_000_000` atomic units.
+An [atomic amount](/reference/glossary/#atomic-units) is a `bigint` count of the smallest token unit. ASI uses 18 decimal places, so one ASI is `1_000_000_000_000_000_000` atomic units.
 
 Every conversion takes `decimals` as a required argument. Pass the precision of the network or asset. For ASI it is `18`.
 
@@ -131,7 +131,7 @@ isSameAddress(address: string | undefined, other: string | undefined): boolean
 buildUrl(pathPrefix: string, params?: IUrlParams): string
 ```
 
-`buildUrl` replaces `:name` segments of `pathPrefix` with the values from `params.path` (URL-encoded) and appends `params.query` as a query string. Query values that are `undefined` or `null` are skipped.
+`buildUrl` replaces `:name` segments of `pathPrefix` with the values from `params.path` (URL-encoded) and appends `params.query` as a query string. Query values that are `undefined` or `null` are skipped. `params.pathSegments` appends encoded segments to the path, skipping empty ones.
 
 ## Example
 

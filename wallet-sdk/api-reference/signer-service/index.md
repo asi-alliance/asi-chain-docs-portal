@@ -2,7 +2,7 @@
 
 [Source](https://github.com/asi-alliance/asi-chain-wallet-sdk/blob/dev/src/services/Signer/index.ts)
 
-`SignerService` serializes deploy data into the bytes that get signed. It has two methods and does not sign anything itself.
+`SignerService` serializes [deploy](/reference/glossary/#deploy) data into the bytes that get signed. It has two methods and does not sign anything itself.
 
 ## Import
 
@@ -25,7 +25,7 @@ Encodes a deploy as protobuf bytes with `BinaryWriter`. It writes these fields:
 - `phloPrice`, field 7
 - `phloLimit`, field 8
 - `validAfterBlockNumber`, field 10
-- `shardId`, field 11
+- `shardId` (the [shard](/reference/glossary/#shard) name), field 11
 
 An omitted `shardId`, like any empty or zero value, is left out of the bytes.
 

@@ -99,7 +99,7 @@ close(): Promise<void>
 insert(tableName: string, record: ITableRecord): Promise<void>
 ```
 
-`insert` and `insertMany` add new records. A record with an existing `id` makes the transaction fail with `StorageOperationError`.
+`insert` and `insertMany` add new records. A record with an existing `id` makes the transaction fail with [`StorageOperationError`](/wallet-sdk/api-reference/error-types/).
 
 ### insertMany()
 

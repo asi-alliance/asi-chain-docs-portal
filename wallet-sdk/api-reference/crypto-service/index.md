@@ -40,7 +40,7 @@ Decrypts an `EncryptedData` object.
 | Name | Type | Description |
 |------|------|-------------|
 | `payload` | `EncryptedData` | Object produced by `encryptWithPassword`. |
-| `passphrase` | `string` | Password used for encryption. |
+| `passphrase` | `string` | The password that was passed as `password` to `encryptWithPassword`. |
 
 Returns `Promise<string>` with the plaintext.
 
@@ -109,7 +109,7 @@ The result depends on the wallet type:
 
 Returns `Promise<IHDSecret | IPrivateKeyCredentials>`.
 
-Throws the errors of `decryptWithPassword`, and `CorruptedDataError` if the decrypted text is not a valid wallet secret. An invalid `rootHDPath` throws an `Error` from `Bip44Path.parse`.
+Throws `UnsupportedEncryptionVersionError`, `CorruptedDataError`, `InvalidPasswordError` or `KeyDerivationError` like `decryptWithPassword`, and `CorruptedDataError` also if the decrypted text is not a valid wallet secret. An invalid `rootHDPath` throws an `Error` from `Bip44Path.parse`.
 
 ## Types
 
