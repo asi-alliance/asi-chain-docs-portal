@@ -101,7 +101,7 @@ The **Validators** page is titled **Active Validators**. A line under the title 
 - block of its **Latest Stake Snapshot**
 - status
 
-In a narrow window the table keeps the key, the stake, its share and the status, and **Details** under the key shows the proposed blocks, the first and last block where the validator appeared and the latest stake snapshot.
+In a narrow window the table keeps the key, the stake, its share and the status, and **Details** under the key shows the proposed blocks, the first and last block where the validator appeared and its **Latest stake snapshot**.
 
 Stakes are shown in full, without rounding.
 
