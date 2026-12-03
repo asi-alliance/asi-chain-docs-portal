@@ -7,7 +7,7 @@ Use the TypeScript SDK `@asichain/asi-wallet-sdk` to manage wallets, read balanc
 - `Client` is the single entry point for wallets, networks, balances, transfers and events. See the [Client](/wallet-sdk/api-reference/client/) page.
 - Wallets are HD wallets (BIP-39 mnemonic, BIP-44 paths) or private-key wallets, and HD accounts are derived on demand.
 - A wallet that is open in memory is not necessarily unlocked. An unlocked wallet holds its decrypted secret for a fixed time, 15 minutes by default, and then locks itself. A wallet managed by `Client` never hands out its private key.
-- Secrets are encrypted with PBKDF2 and AES-GCM. Storage is IndexedDB in the browser and `node-persist` in Node.js, with a versioned schema and migrations.
+- Secrets are stored encrypted, in IndexedDB in the browser and with `node-persist` in Node.js.
 - Each network has a validator URL, a read-only URL, an indexer URL and a node API profile. Networks can be added, switched and removed while the client runs.
 - A transfer reserves its funds before the deploy is sent, so the available balance stays correct while the deploy is pending.
 - A whole wallet can be exported to a password-protected keyfile and imported back, with a preview before anything is written.
@@ -46,8 +46,6 @@ export const networksConfig: TNetworksConfig = {
         nodeApiProfile: NodeApiProfile.RUST,
     },
 };
-
-console.log(Object.keys(networksConfig));
 ```
 
 `Client.create` rejects an invalid URL, so copy the three addresses exactly as shown.
@@ -56,7 +54,7 @@ console.log(Object.keys(networksConfig));
 
 ### Create a Wallet
 
-The example below points at a local node address and never sends a request. It creates an HD wallet, reopens it from storage by its signer id, locks it and removes it. The comments in the code explain when the wallet is locked.
+The example below points at a local node address and never sends a request. It creates an HD wallet, reopens it from storage by its signer id, locks it and removes it.
 
 The example prints this, with your own address:
 
@@ -117,7 +115,7 @@ await client.close();
 
 ### Read a Balance
 
-To read the balance of an address on TestNet, create a client with the `networksConfig` from [Configure Networks](#configure-networks). Get ASI for the address from the [faucet](/faucet/usage/) first.
+To read the balance of an address on TestNet, create a client with the `networksConfig` from [Configure Networks](#configure-networks). Save that `networksConfig` block as `networks.ts` and the code below as `balance.mts` in the same directory. Get ASI for the address from the [faucet](/faucet/usage/) first.
 
 ```ts
 import { Client, fromAtomicAmount } from "@asichain/asi-wallet-sdk";
@@ -129,9 +127,7 @@ console.log("Balance:", fromAtomicAmount(balance, 18));
 await client.close();
 ```
 
-Save the `networksConfig` example above as `networks.ts` next to this file.
-
-### Check Balance and Transfer
+### Send a Transfer
 
 A transfer needs a compatible node and an account with funds, so this example is a function that you call yourself. `transfer` returns the deploy id at once, and the `subscribe` callbacks follow the deploy until the node confirms it. Amounts are `bigint` values in atomic units, the smallest unit of ASI (see [Token Amounts](/reference/token-amounts/)). ASI has 18 decimal places, so the example passes `18` to the conversion functions.
 
@@ -183,7 +179,7 @@ export async function sendTen(
 }
 ```
 
-Call it with the ids of the wallet and the account that you created, for example `sendTen(client, wallet.getId(), account.getId(), "<recipient-address>", "wallet-password")`. The sending account needs ASI from the [faucet](/faucet/usage/).
+Call it with the ids of the wallet and the account that you created, for example `sendTen(client, wallet.getId(), account.getId(), "<recipient-address>", "wallet-password")`. The sending account needs ASI from the [faucet](/faucet/usage/). The call prints `Deploy id:` and, once the node confirms the deploy, `Confirmed`.
 
 ### Use the Low-Level Primitives
 

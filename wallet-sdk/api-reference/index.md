@@ -1,6 +1,6 @@
 # Wallet SDK API Reference
 
-Each page below describes one module of `@asichain/asi-wallet-sdk`. Start with `Client`. The services are low-level primitives that `Client` builds on, and you rarely call them directly. The [Wallet SDK](/wallet-sdk/overview/#find-a-module) page describes the four layers. The source code is at [github.com/asi-alliance/asi-chain-wallet-sdk](https://github.com/asi-alliance/asi-chain-wallet-sdk).
+Each page below describes one module of `@asichain/asi-wallet-sdk`. Start with `Client`. The services are low-level primitives that `Client` builds on, and you rarely call them directly. The [Wallet SDK](/wallet-sdk/overview/#find-a-module) page describes the four layers. The source code is at [github.com/asi-alliance/asi-chain-wallet-sdk](https://github.com/asi-alliance/asi-chain-wallet-sdk). The package exports more types and helpers than these pages cover, and their signatures are in the typings of the package.
 
 ## Client
 
@@ -25,10 +25,7 @@ Each page below describes one module of `@asichain/asi-wallet-sdk`. Start with `
 | [Wallet](/wallet-sdk/api-reference/wallet/) | A wallet with its accounts and its signing session |
 | [Asset](/wallet-sdk/api-reference/asset/) | Token model with an identifier, a name and decimal precision |
 | [BrowserStorage](/wallet-sdk/api-reference/browser-storage/) | IndexedDB storage behind a table interface |
-
-## Error Handling
-
-[Error Types](/wallet-sdk/api-reference/error-types/) describes `CustomError`, its error codes and the typed errors that the SDK throws.
+| [CustomError](/wallet-sdk/api-reference/error-types/) | Base class of the typed SDK errors, with their error codes |
 
 ## Utilities
 
