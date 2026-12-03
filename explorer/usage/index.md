@@ -10,7 +10,7 @@ New blocks appear without reloading the page. A green check icon in the header s
 
 ## Navigation
 
-The menu under the header has five sections: **Blocks**, **Transactions**, **Pending**, **Validators** and **Statistics**. The search box in the header works on every page, and the shortcut `Ctrl K` puts the cursor in it.
+The menu under the header has five sections: **Blocks**, **Transactions**, **Pending**, **Validators** and **Statistics**. The search box in the header works on every page, and the shortcut `Ctrl K` (`⌘K` on a Mac) opens the search.
 
 ## Search
 
@@ -32,7 +32,7 @@ The **Blocks** page is the start page. The four cards at its top show the newest
 
 Under the cards, the **Finalized Blocks** table lists the newest blocks with their height, abbreviated hash, abbreviated validator key, age and status. The search field above the table filters it by height or hash. The **Finalized only** checkbox, which is on by default, hides blocks that are not finalized yet. Without it, the **Status** column also shows **Unfinalized** blocks, and the legend under the checkbox explains the two states. **Clear filter** resets the table, and **← Previous** and **Next →** below it move through the pages.
 
-The blocks form a [DAG](/reference/glossary/#dag) (a directed acyclic graph, where a block can have several parents), so one height can hold several blocks. The table then shows the height once, with a note such as `3 blocks`, and one row for each block.
+Blocks form a [DAG](/reference/glossary/#dag): a block can have several parents, so one height can hold several blocks. The table then shows the height once, with a note such as `3 blocks`, and one row for each block.
 
 ![The Blocks page with the summary cards, Live Activity and the Finalized Blocks table.](/images/explorer/blocks-page.webp){width=976 height=1089}
 
@@ -75,9 +75,7 @@ The details page has four tabs: **Overview**, **Code**, **Transfers** and **Bloc
 
 - **Overview** shows the deployer, type and timestamp. Under **Execution Details** it lists the **Transaction Fee** in ASI, which is the phlo cost times the phlo price, followed by the phlo cost, phlo price, phlo limit and the block after which the deploy is valid. **Blockchain Information** gives the height and hash of the block that contains the transaction, and a transfer deploy also gets a **Transfer Summary**.
 - **Code** shows the deployed [Rholang](/reference/glossary/#rholang) source.
-- **Transfers** lists the transfers made by that deployment. When the deployment started or completed native transfer calls, the tab also has a **Native Transfer Calls** block with the columns **Call**, **From**, **To**, **Requested Amount**, **Status** and **Completion**.
-
-  A call is **Pending**, **Completed**, **Rejected** or **Coalesced**.
+- **Transfers** lists the transfers made by that deployment. When the deployment started or completed native transfer calls, the tab also has a **Native Transfer Calls** block with the columns **Call**, **From**, **To**, **Requested Amount**, **Status** and **Completion**. A call is **Pending**, **Completed**, **Rejected** or **Coalesced**.
 - **Block Info** repeats the data of the block that holds the deploy, with a **View Full Block** link.
 
 ## Pending
@@ -151,6 +149,5 @@ The explorer does not read the node directly. The indexer reads blocks from the 
 <DocCard title="Faucet" href="/faucet/usage/">Request tokens at faucet.testnet.asichain.io</DocCard>
 <DocCard title="Data Flow" href="/architecture/data-flow/">The path from the node to the explorer</DocCard>
 <DocCard title="What Is ASI:Chain" href="/overview/">The components of the network</DocCard>
+<DocCard title="Explorer Source" href="https://github.com/asi-alliance/asi-chain-explorer/tree/dev">github.com/asi-alliance/asi-chain-explorer</DocCard>
 </CardGrid>
-
-The explorer source is at [github.com/asi-alliance/asi-chain-explorer](https://github.com/asi-alliance/asi-chain-explorer).
