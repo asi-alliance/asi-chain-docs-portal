@@ -17,7 +17,7 @@ A deploy pays for its work in phlo ([definition](/reference/glossary/#phlo)). Th
 
 ## Faucet Amount
 
-The TestNet faucet sends 100 ASI (`100000000000000000000` atomic units) per request. It refuses an address whose balance is 20,000 ASI or more. See [Faucet](/faucet/usage/).
+The TestNet faucet sends 100 ASI (`100000000000000000000` atomic units) per request. It refuses an address whose balance is 20,000 ASI or more. `GET https://faucet.testnet.asichain.io/api/config` returns both values. See [Faucet](/faucet/usage/).
 
 ## Convert ASI and Atomic Units
 

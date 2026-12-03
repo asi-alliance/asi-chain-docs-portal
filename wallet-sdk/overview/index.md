@@ -82,7 +82,7 @@ const networksConfig: TNetworksConfig = {
     Local: {
         ValidatorURL: "http://localhost:40403",
         ReadOnlyURL: "http://localhost:40403",
-        IndexerURL: "http://localhost:8080",
+        IndexerURL: "http://localhost:8080/v1/graphql",
         nodeApiProfile: NodeApiProfile.RUST,
     },
 };

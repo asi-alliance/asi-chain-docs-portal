@@ -138,7 +138,7 @@ Do not delete the data directory of a node that peers already know. The node ide
 
 ### Wait for the Epoch
 
-After a successful bond, `validator-status` reports `BONDED` and `NOT ACTIVE`. A bond becomes active only at the next epoch boundary, so this is the normal state between the bond and the boundary. The epoch length is fixed at genesis. On ASI:Chain TestNet it is 10 blocks, so the wait is short, while a shard with the default epoch of 10,000 blocks needs hours.
+After a successful bond, `validator-status` reports `BONDED` and `NOT ACTIVE`. A bond becomes active only at the next epoch boundary, so this is the normal state between the bond and the boundary. The epoch length is fixed at genesis, and `GET /api/epoch` returns it.
 
 The commands use the variables and the `client` function from [Run a Validator](/nodes/validator/#set-the-variables).
 

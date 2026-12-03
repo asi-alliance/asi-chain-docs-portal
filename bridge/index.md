@@ -21,7 +21,7 @@ The bridge has two routes, from ASI:Chain to Ethereum Sepolia and from Ethereum 
 
 ## How a Transfer Works
 
-A transfer has three stages, and you start only the first one. The Bridge API identifies a transfer by its message GUID, which the lock produces.
+A transfer has three stages, and you start only the first one. The Bridge API identifies a transfer by its [message GUID](/reference/glossary/#message-guid), which the lock produces.
 
 1. You lock the amount on the source network. The funds go into the bridge vault of that network, and the lock records the recipient address on the other side.
 2. The [oracles](/reference/glossary/#oracle) watch the source network. After the lock is final there, they confirm it. The bridge accepts a transfer when two of its three oracles have confirmed it.
@@ -33,7 +33,7 @@ The payout is not instant, because the oracles confirm only a lock that is final
 
 These limits apply to every transfer.
 
-- The size of one transfer is capped, and the cap depends on the destination network. It is the `maxSharedAmount` field of that network's entry in `applications` in the `/config` response. The value in `/config` is 1000 ASI for transfers to ASI:Chain and to Ethereum Sepolia. An amount above the cap is refused with the error `Destination amount limit exceeded`.
+- The size of one transfer is capped, and the cap depends on the destination network. It is the `maxSharedAmount` field of that network's entry in `applications` in the `/config` response. An amount above the cap is refused with the error `Destination amount limit exceeded`.
 - The smallest amount is one atomic unit, 10^-18 ASI. The bridge takes no fee out of the amount, so the recipient receives exactly what you locked.
 
 A payout needs funds in the vault of the destination network. The `/liquidity` response shows how much each vault holds. The Bridge API does not check this when it quotes a transfer, so another transfer can use up the funds before yours is paid out.

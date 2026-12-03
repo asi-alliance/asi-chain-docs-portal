@@ -15,9 +15,9 @@ The namespace is `public.ecr.aws/l2u2v4a8/asi-chain/`, and all listed images are
 | Faucet frontend | `faucet` | `dev` | [asi-chain-faucet](https://github.com/asi-alliance/asi-chain-faucet/tree/dev) |
 | Faucet API | `faucet-api` | `dev` | [asi-chain-faucet](https://github.com/asi-alliance/asi-chain-faucet/tree/dev) |
 | Wallet CLI | `wallet-cli` | `dev` | [asi-chain-wallet-cli](https://github.com/asi-alliance/asi-chain-wallet-cli/tree/dev) |
-| ASI client | `client` | `dev` | [asi-chain-client](https://github.com/asi-alliance/asi-chain-client/tree/dev) |
+| ASI client | `client` | `dev` | [asi-chain-client](https://github.com/asi-alliance/asi-chain-client/tree/rust-dev) |
 
-The `dev` and `pre-dev` tags move with every build of the repository. Each image also has tags with the build date and the source commit, which the ECR gallery lists. The ECR Public gallery at [gallery.ecr.aws/l2u2v4a8](https://gallery.ecr.aws/l2u2v4a8) shows all tags of every image.
+The `dev` and `pre-dev` tags move with every build. The Source column shows where to find the code, and the `org.opencontainers.image.source` and `org.opencontainers.image.revision` labels of an image give the exact repository and commit of that build. The ECR Public gallery at [gallery.ecr.aws/l2u2v4a8](https://gallery.ecr.aws/l2u2v4a8) shows all tags of every image.
 
 ## Node Build of TestNet
 
@@ -80,7 +80,7 @@ The frontend images substitute endpoint URLs at startup. Supply the image-specif
 | `NODE_HOSTS`, `NODE_GRPC_PORTS`, `NODE_HTTP_PORTS` | Nodes that receive the transfers, as lists of equal length |
 | `OBSERVER_HOST`, `OBSERVER_GRPC_PORT`, `OBSERVER_HTTP_PORT` | Read-only node that answers balance queries |
 | `FAUCET_TOKEN_DECIMALS` | Decimal places of the token, from 0 to 18. Set `18` for ASI |
-| `FAUCET_AMOUNT` | Amount of one payout in atomic units, for example `1000000000000000000` for 1 ASI |
+| `FAUCET_AMOUNT` | Amount of one payout in whole ASI, for example `100` for 100 ASI |
 | `FAUCET_MAX_BALANCE` | Eligibility limit in whole ASI. A request is refused when the balance of the address is equal to or above it |
 
 `GET /config` of the faucet API returns the values that the process uses.

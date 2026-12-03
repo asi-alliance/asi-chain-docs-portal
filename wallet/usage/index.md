@@ -76,7 +76,7 @@ Pick the **Account** to send from.
 
 ### Enter the Recipient
 
-Enter the **Recipient Address**. You can type it, paste it, paste an image of a QR code from the clipboard, or scan a QR code with the camera (**Scan recipient QR code**).
+Enter the **Recipient Address**. You can type it, paste it, paste an image of a QR code from the clipboard, or scan a QR code with the camera (**Scan recipient QR code**). For a first transfer you can create a second account and send to its address.
 
 ### Enter the Amount
 
@@ -107,7 +107,7 @@ The wallet shows **Transaction pending**, then **Transaction completed**. The tr
 
 After **Confirm & Send** the wallet signs the transfer without asking for the password again, as long as 15 minutes have not passed since you unlocked it. Once 15 minutes have passed, the wallet asks for the password before it signs. After signing, the wallet shows one of these messages:
 
-- **Transaction pending** with the deploy ID, until the transfer is finalized.
+- **Transaction pending** until the transfer is finalized. Every message shows the **Deploy ID**, which you can look up in the [explorer](/explorer/usage/).
 - **Transaction completed** once it is finalized.
 - **Transaction not completed** with the reason, when the transfer fails.
 - **Confirmation unavailable** when the wallet cannot read the status. The transfer may complete anyway, so check **Transactions** later.

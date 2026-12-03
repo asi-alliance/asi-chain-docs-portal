@@ -2,7 +2,7 @@
 
 The explorer shows blocks, transactions, validators and network statistics for ASI:Chain TestNet. Open it at [explorer.testnet.asichain.io](https://explorer.testnet.asichain.io).
 
-To check a faucet or wallet transfer, paste its deploy ID or your address into the search box.
+To check a faucet or wallet transfer, paste its [deploy ID](/reference/glossary/#deploy-id) or your address into the search box.
 
 ::: tip Live Updates
 New blocks appear without reloading the page. A green check icon in the header shows that the live connection is up.

@@ -19,7 +19,7 @@ You need Docker, OpenSSL 3 and jq, plus:
 - A public IP address or DNS name of this machine.
 - TCP ports `40400` and `40404` open to the internet.
 - ASI for the stake and the fees, as Fund the Validator explains.
-- The gRPC address of a bonded validator, which the ASI:Chain team gives to admitted validators.
+- The gRPC address of a [bonded validator](/reference/glossary/#bonded-validator), which the ASI:Chain team gives to admitted validators.
 - A machine that meets the [system requirements](#system-requirements).
 
 ## System Requirements
