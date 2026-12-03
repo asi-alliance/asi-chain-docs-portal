@@ -329,7 +329,7 @@ interface IDeployWatchOptions {
 }
 ```
 
-`intervalMs` defaults to 5000 and `timeoutMs` to 180000. When the time is up, `onError` receives a `DeployTimeoutError`, and the deploy may still be processed.
+`intervalMs` defaults to 5000 and `timeoutMs` to 180000. When the time is up, `onError` receives a `DeployTimeoutError`, and the deploy may be processed later.
 
 `onConfirmed` receives `IDeployConfirmedResult`, and `onStatus` receives `IDeployStatusResult` on every poll:
 
