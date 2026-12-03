@@ -20,13 +20,13 @@ Client.create(options: ICreateClientOptions): Promise<Client>
 
 ```ts
 interface ICreateClientOptions {
-    networksConfig: TNetworksConfig;
-    defaultNetwork?: NetworkName;
-    storageOptions?: IStorageFabricOptions;
-    eventDispatcher?: IClientEventDispatcher;
-    onListenerError?: TClientEventListenerErrorHandler;
-    flags?: ICreateClientFlags;
-    security?: ISessionPolicy;
+  networksConfig: TNetworksConfig;
+  defaultNetwork?: NetworkName;
+  storageOptions?: IStorageFabricOptions;
+  eventDispatcher?: IClientEventDispatcher;
+  onListenerError?: TClientEventListenerErrorHandler;
+  flags?: ICreateClientFlags;
+  security?: ISessionPolicy;
 }
 ```
 
@@ -48,8 +48,8 @@ interface ICreateClientOptions {
 
 ```ts
 interface ISessionPolicy {
-    autoLockMs?: number;
-    requirePassword?: RequirePassword;
+  autoLockMs?: number;
+  requirePassword?: RequirePassword;
 }
 ```
 
@@ -60,32 +60,32 @@ With `requirePassword: "every-signature"` no session is held, every signature ne
 
 ```ts
 import {
-    Client,
-    NodeApiProfile,
-    RequirePassword,
+  Client,
+  NodeApiProfile,
+  RequirePassword,
 } from "@asichain/asi-wallet-sdk";
 
 export function createClient(
-    validatorUrl: string,
-    readOnlyUrl: string,
-    indexerUrl: string,
+  validatorUrl: string,
+  readOnlyUrl: string,
+  indexerUrl: string,
 ): Promise<Client> {
-    return Client.create({
-        networksConfig: {
-            TestNet: {
-                ValidatorURL: validatorUrl,
-                ReadOnlyURL: readOnlyUrl,
-                IndexerURL: indexerUrl,
-                nodeApiProfile: NodeApiProfile.RUST,
-            },
-        },
-        defaultNetwork: "TestNet",
-        security: {
-            autoLockMs: 5 * 60 * 1000,
-            requirePassword: RequirePassword.ONCE_PER_SESSION,
-        },
-        onListenerError: (name, error) => console.error(name, error),
-    });
+  return Client.create({
+    networksConfig: {
+      TestNet: {
+        ValidatorURL: validatorUrl,
+        ReadOnlyURL: readOnlyUrl,
+        IndexerURL: indexerUrl,
+        nodeApiProfile: NodeApiProfile.RUST,
+      },
+    },
+    defaultNetwork: "TestNet",
+    security: {
+      autoLockMs: 5 * 60 * 1000,
+      requirePassword: RequirePassword.ONCE_PER_SESSION,
+    },
+    onListenerError: (name, error) => console.error(name, error),
+  });
 }
 ```
 
@@ -106,16 +106,16 @@ getWalletManager(): WalletManager
 
 ```ts
 interface ICreateHDWalletPayload {
-    mnemonic: string;
-    accountName: string;
-    index?: number;
+  mnemonic: string;
+  accountName: string;
+  index?: number;
 }
 ```
 
 ```ts
 interface ICreatePrivateKeyWalletPayload {
-    privateKey: Uint8Array;
-    accountName: string;
+  privateKey: Uint8Array;
+  accountName: string;
 }
 ```
 
@@ -176,31 +176,31 @@ hasNetworkReservations(networkId?: NetworkId): boolean
 
 ```ts
 interface INetworkConfig {
-    ValidatorURL: string;
-    ReadOnlyURL: string;
-    IndexerURL: string;
-    nodeApiProfile: NodeApiProfile;
-    shardId?: string;
-    nativeTokenDecimals?: number;
-    BridgeBackendURL?: string;
-    ExplorerURL?: string;
-    FaucetURL?: string;
+  ValidatorURL: string;
+  ReadOnlyURL: string;
+  IndexerURL: string;
+  nodeApiProfile: NodeApiProfile;
+  shardId?: string;
+  nativeTokenDecimals?: number;
+  BridgeBackendURL?: string;
+  ExplorerURL?: string;
+  FaucetURL?: string;
 }
 ```
 
 ```ts
 interface INetworkRecord {
-    id: NetworkId;
-    name: NetworkName;
-    config: INetworkConfig;
-    isDefault: boolean;
+  id: NetworkId;
+  name: NetworkName;
+  config: INetworkConfig;
+  isDefault: boolean;
 }
 ```
 
 ```ts
 interface INetworkUpdate {
-    name?: NetworkName;
-    config?: Partial<INetworkConfig>;
+  name?: NetworkName;
+  config?: Partial<INetworkConfig>;
 }
 ```
 
@@ -221,21 +221,21 @@ Every change to the list or the selection emits one `networksChanged` event with
 import { Client, ClientEvent, NodeApiProfile } from "@asichain/asi-wallet-sdk";
 
 export async function addStaging(client: Client, validatorUrl: string, indexerUrl: string): Promise<void> {
-    const unsubscribe = client
-        .getEventBus()
-        .on(ClientEvent.NETWORKS_CHANGED, ({ networks, selectedNetwork }) => {
-            console.log(networks.length, "networks, selected:", selectedNetwork.name);
-        });
-
-    const staging = await client.addNetwork("Staging", {
-        ValidatorURL: validatorUrl,
-        ReadOnlyURL: validatorUrl,
-        IndexerURL: indexerUrl,
-        nodeApiProfile: NodeApiProfile.RUST,
+  const unsubscribe = client
+    .getEventBus()
+    .on(ClientEvent.NETWORKS_CHANGED, ({ networks, selectedNetwork }) => {
+      console.log(networks.length, "networks, selected:", selectedNetwork.name);
     });
-    client.setNetwork(staging.id);
 
-    unsubscribe();
+  const staging = await client.addNetwork("Staging", {
+    ValidatorURL: validatorUrl,
+    ReadOnlyURL: validatorUrl,
+    IndexerURL: indexerUrl,
+    nodeApiProfile: NodeApiProfile.RUST,
+  });
+  client.setNetwork(staging.id);
+
+  unsubscribe();
 }
 ```
 
@@ -272,49 +272,49 @@ watchDeploy(deployId: string, callbacks?: IDeployWatchCallbacks, options?: IDepl
 
 ```ts
 interface ITransferRequest {
-    walletId: string;
-    accountId: string;
-    to: Address;
-    amount: bigint;
-    shardId?: string;
+  walletId: string;
+  accountId: string;
+  to: Address;
+  amount: bigint;
+  shardId?: string;
 }
 ```
 
 ```ts
 interface IDeployRequest {
-    walletId: string;
-    accountId: string;
-    term: string;
-    phloLimit?: number;
-    phloPrice?: PhloPrice;
-    shardId?: string;
+  walletId: string;
+  accountId: string;
+  term: string;
+  phloLimit?: number;
+  phloPrice?: PhloPrice;
+  shardId?: string;
 }
 ```
 
 ```ts
 interface ISignDeployRequest {
-    walletId: string;
-    accountId: string;
-    term: string;
-    phloLimit?: number;
-    phloPrice?: PhloPrice;
-    shardId?: string;
+  walletId: string;
+  accountId: string;
+  term: string;
+  phloLimit?: number;
+  phloPrice?: PhloPrice;
+  shardId?: string;
 }
 ```
 
 ```ts
 interface IReservedOperationResult {
-    deployId: string;
-    subscribe: (callbacks: IDeployWatchCallbacks) => () => void;
+  deployId: string;
+  subscribe: (callbacks: IDeployWatchCallbacks) => () => void;
 }
 ```
 
 ```ts
 interface IDeployWatchCallbacks {
-    onConfirmed?: (result: IDeployConfirmedResult) => void;
-    onError?: (error: Error) => void;
-    onStatus?: (status: IDeployStatusResult, deployId: string) => void;
-    onVerdict?: (error: DeployVerdictError) => void;
+  onConfirmed?: (result: IDeployConfirmedResult) => void;
+  onError?: (error: Error) => void;
+  onStatus?: (status: IDeployStatusResult, deployId: string) => void;
+  onVerdict?: (error: DeployVerdictError) => void;
 }
 ```
 
@@ -324,8 +324,8 @@ interface IDeployWatchCallbacks {
 
 ```ts
 interface IDeployWatchOptions {
-    intervalMs?: number;
-    timeoutMs?: number;
+  intervalMs?: number;
+  timeoutMs?: number;
 }
 ```
 
@@ -335,25 +335,25 @@ interface IDeployWatchOptions {
 
 ```ts
 interface IDeployConfirmedResult {
-    deployId: string;
-    blockHash?: string;
+  deployId: string;
+  blockHash?: string;
 }
 
 type IDeployStatusResult =
-    | { status: DeployStatus.DEPLOYING | DeployStatus.INCLUDED_IN_BLOCK | DeployStatus.FINALIZED }
-    | { status: DeployStatus.CHECK_ERROR; errorMessage: string }
-    | { status: DeployStatus.REJECTED | DeployStatus.EXPIRED | DeployStatus.FAILED; detail?: string };
+  | { status: DeployStatus.DEPLOYING | DeployStatus.INCLUDED_IN_BLOCK | DeployStatus.FINALIZED }
+  | { status: DeployStatus.CHECK_ERROR; errorMessage: string }
+  | { status: DeployStatus.REJECTED | DeployStatus.EXPIRED | DeployStatus.FAILED; detail?: string };
 ```
 
 ```ts
 enum DeployStatus {
-    DEPLOYING = "Deploying",
-    INCLUDED_IN_BLOCK = "IncludedInBlock",
-    FINALIZED = "Finalized",
-    CHECK_ERROR = "CheckingError",
-    REJECTED = "Rejected",
-    EXPIRED = "Expired",
-    FAILED = "Failed",
+  DEPLOYING = "Deploying",
+  INCLUDED_IN_BLOCK = "IncludedInBlock",
+  FINALIZED = "Finalized",
+  CHECK_ERROR = "CheckingError",
+  REJECTED = "Rejected",
+  EXPIRED = "Expired",
+  FAILED = "Failed",
 }
 ```
 
@@ -388,11 +388,11 @@ A `phloLimit` above the maximum of the node and a `phloPrice` below its minimum 
 import { Client } from "@asichain/asi-wallet-sdk";
 
 export async function signOnly(client: Client, walletId: string, accountId: string, password: string): Promise<string> {
-    const signed = await client.signDeploy(
-        { walletId, accountId, term: "new x in { Nil }" },
-        password,
-    );
-    return signed.signature;
+  const signed = await client.signDeploy(
+    { walletId, accountId, term: "new x in { Nil }" },
+    password,
+  );
+  return signed.signature;
 }
 ```
 
@@ -420,16 +420,16 @@ A request is `{ walletId, accountId }` plus either a transfer or a deploy descri
 
 ```ts
 interface ITransferReservationMeta {
-    kind: "transfer";
-    to: Address;
-    amount: bigint;
+  kind: "transfer";
+  to: Address;
+  amount: bigint;
 }
 ```
 
 ```ts
 interface IDeployReservationMeta {
-    kind: "deploy";
-    term?: string;
+  kind: "deploy";
+  term?: string;
 }
 ```
 
@@ -452,8 +452,8 @@ getTransactionsHistory(walletId: string, accountId: string, options?: ITransacti
 
 ```ts
 interface ITransactionsHistoryOptions {
-    sources?: THistorySource[];
-    pagination?: Pagination;
+  sources?: THistorySource[];
+  pagination?: Pagination;
 }
 ```
 
@@ -482,7 +482,7 @@ importKeyfileAccounts(source: unknown, password: string, options?: IImportWallet
 
 ```ts
 interface IImportWalletKeyfileOptions {
-    accountIndexes?: number[];
+  accountIndexes?: number[];
 }
 ```
 
@@ -506,19 +506,19 @@ The SDK does not apply those limits when you create or rename an account.
 import { Client, KeyfileImportAccountStatus } from "@asichain/asi-wallet-sdk";
 
 export async function restoreKeyfile(client: Client, keyfile: unknown, password: string): Promise<void> {
-    const preview = await client.previewWalletKeyfileImport(keyfile, password);
+  const preview = await client.previewWalletKeyfileImport(keyfile, password);
 
-    if (preview.existingSignerId) {
-        // The secret is stored already, so import only the new accounts.
-        const accountIndexes = preview.accounts.flatMap((account) =>
-            account.status === KeyfileImportAccountStatus.NEW && account.index !== null
-                ? [account.index]
-                : [],
-        );
-        await client.importKeyfileAccounts(keyfile, password, { accountIndexes });
-    } else {
-        await client.importWalletKeyfile(keyfile, password);
-    }
+  if (preview.existingSignerId) {
+    // The secret is stored already, so import only the new accounts.
+    const accountIndexes = preview.accounts.flatMap((account) =>
+      account.status === KeyfileImportAccountStatus.NEW && account.index !== null
+        ? [account.index]
+        : [],
+    );
+    await client.importKeyfileAccounts(keyfile, password, { accountIndexes });
+  } else {
+    await client.importWalletKeyfile(keyfile, password);
+  }
 }
 ```
 

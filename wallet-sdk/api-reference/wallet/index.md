@@ -20,8 +20,8 @@ Every factory and every call that needs a password takes a `SecretsProvider`, a 
 
 ```ts
 class SecretsProvider {
-    constructor(providerInterface: () => any)
-    getSecret(): any
+  constructor(providerInterface: () => any)
+  getSecret(): any
 }
 ```
 
@@ -39,10 +39,10 @@ The constructor is private. A wallet comes from one of four static factories.
 
 ```ts
 class Wallet {
-    static createPk(accountOptions: TCreateAccountPayload, secretProvider: SecretsProvider): Promise<Wallet>
-    static createHD(options: ICreateHDWalletOptions, secretProvider: SecretsProvider): Promise<Wallet>
-    static importKeyfile({ walletType, encryptedSecret, accounts }: IImportKeyfileWalletPayload, passwordProvider: SecretsProvider): Promise<Wallet>
-    static restore(payload: IRestoreWalletPayload, passwordProvider: SecretsProvider): Promise<Wallet>
+  static createPk(accountOptions: TCreateAccountPayload, secretProvider: SecretsProvider): Promise<Wallet>
+  static createHD(options: ICreateHDWalletOptions, secretProvider: SecretsProvider): Promise<Wallet>
+  static importKeyfile({ walletType, encryptedSecret, accounts }: IImportKeyfileWalletPayload, passwordProvider: SecretsProvider): Promise<Wallet>
+  static restore(payload: IRestoreWalletPayload, passwordProvider: SecretsProvider): Promise<Wallet>
 }
 ```
 
@@ -55,14 +55,14 @@ class Wallet {
 
 ```ts
 interface ICreateHDWalletOptions {
-    pathOptions: TCreateHDPathWalletOptions // { index: number } | { customHDPath: Bip44Path }
-    accountOptions: TCreateAccountPayload
+  pathOptions: TCreateHDPathWalletOptions // { index: number } | { customHDPath: Bip44Path }
+  accountOptions: TCreateAccountPayload
 }
 
 interface IImportKeyfileWalletPayload {
-    walletType: WalletTypes
-    encryptedSecret: EncryptedData
-    accounts: TCreateAccountPayload[]
+  walletType: WalletTypes
+  encryptedSecret: EncryptedData
+  accounts: TCreateAccountPayload[]
 }
 ```
 
@@ -70,18 +70,18 @@ interface IImportKeyfileWalletPayload {
 
 ```ts
 class Wallet {
-    getId(): string
-    getType(): WalletTypes
-    getSigner(): Signer
-    getAccounts(): Account[]
-    getAccountsMap(): Map<string, Account>
-    getAccount(id: string): Account
-    runAccountOperation<TResult>(accountId: string, operation: (account: Account) => Promise<TResult>): Promise<TResult>
+  getId(): string
+  getType(): WalletTypes
+  getSigner(): Signer
+  getAccounts(): Account[]
+  getAccountsMap(): Map<string, Account>
+  getAccount(id: string): Account
+  runAccountOperation<TResult>(accountId: string, operation: (account: Account) => Promise<TResult>): Promise<TResult>
 }
 
 enum WalletTypes {
-    PRIVATE_KEY = 'private-key',
-    HD = 'hd',
+  PRIVATE_KEY = 'private-key',
+  HD = 'hd',
 }
 ```
 
@@ -96,15 +96,15 @@ A wallet delegates its signing session to its `Signer`.
 
 ```ts
 class Wallet {
-    isUnlocked(): boolean
-    unlock(passwordProvider: SecretsProvider, options?: ISigningSessionOptions): Promise<void>
-    lock(): void
-    isPasswordValid(passwordProvider: SecretsProvider): Promise<boolean>
+  isUnlocked(): boolean
+  unlock(passwordProvider: SecretsProvider, options?: ISigningSessionOptions): Promise<void>
+  lock(): void
+  isPasswordValid(passwordProvider: SecretsProvider): Promise<boolean>
 }
 
 interface ISigningSessionOptions {
-    autoLockMs?: number
-    onAutoLock?: () => void
+  autoLockMs?: number
+  onAutoLock?: () => void
 }
 ```
 
@@ -120,15 +120,15 @@ interface ISigningSessionOptions {
 
 ```ts
 class Wallet {
-    deriveAccount(payload: Omit<TCreateAccountPayload, "index">, passwordProvider: SecretsProvider): Promise<ICreatedAccountData>
-    addAccounts(accounts: Account[]): void
-    removeAccount(id: string): Account
-    updateAccount(id: string, payload: TEditableAccountOptions): void
+  deriveAccount(payload: Omit<TCreateAccountPayload, "index">, passwordProvider: SecretsProvider): Promise<ICreatedAccountData>
+  addAccounts(accounts: Account[]): void
+  removeAccount(id: string): Account
+  updateAccount(id: string, payload: TEditableAccountOptions): void
 }
 
 interface ICreatedAccountData {
-    accountId: string
-    account: Account
+  accountId: string
+  account: Account
 }
 ```
 
@@ -147,19 +147,19 @@ Each call takes the account id first. `passwordProvider` is optional when the wa
 
 ```ts
 class Wallet {
-    transfer(accountId: string, payload: ITransferDetails, passwordProvider?: SecretsProvider): Promise<string>
-    deploy(accountId: string, payload: TDeployDetails, passwordProvider?: SecretsProvider): Promise<string>
-    signDeploy(accountId: string, payload: TDeployDetails, passwordProvider?: SecretsProvider, beforeSigning?: TBeforeDeploySigning): Promise<SignedResult>
-    signTransfer(accountId: string, payload: ITransferDetails, passwordProvider?: SecretsProvider, beforeSigning?: TBeforeDeploySigning): Promise<SignedResult>
+  transfer(accountId: string, payload: ITransferDetails, passwordProvider?: SecretsProvider): Promise<string>
+  deploy(accountId: string, payload: TDeployDetails, passwordProvider?: SecretsProvider): Promise<string>
+  signDeploy(accountId: string, payload: TDeployDetails, passwordProvider?: SecretsProvider, beforeSigning?: TBeforeDeploySigning): Promise<SignedResult>
+  signTransfer(accountId: string, payload: ITransferDetails, passwordProvider?: SecretsProvider, beforeSigning?: TBeforeDeploySigning): Promise<SignedResult>
 }
 
 interface ITransferDetails {
-    to: Address
-    amount: bigint
-    asset: Asset
-    phloLimit?: number
-    phloPrice?: PhloPrice
-    shardId?: string
+  to: Address
+  amount: bigint
+  asset: Asset
+  phloLimit?: number
+  phloPrice?: PhloPrice
+  shardId?: string
 }
 ```
 
@@ -184,21 +184,21 @@ An `Account` is one address inside a wallet, together with its asset portfolio.
 
 ```ts
 class Account {
-    constructor({ id, name, index, portfolioOptions, address, publicKey }: IAccountOptions)
-    static create(accountOptions: TCreateAccountPayload, secretProvider: SecretsProvider): Promise<Account>
-    getId(): string
-    getName(): string
-    getIndex(): number | null
-    getAddress(): Address
-    getPublicKey(): Uint8Array
-    getFingerprint(): string
-    listAssets(): Asset[]
-    getAsset(id: Asset["id"]): Asset | null
-    registerAsset(asset: Asset): void
-    setPrimaryAsset(id: Asset["id"]): void
-    update(options: TEditableAccountOptions): void
-    getBalance(): Promise<IBalanceData>
-    getTransactionsHistory(networkId?: NetworkId, pagination?: Pagination): Promise<Transaction[]>
+  constructor({ id, name, index, portfolioOptions, address, publicKey }: IAccountOptions)
+  static create(accountOptions: TCreateAccountPayload, secretProvider: SecretsProvider): Promise<Account>
+  getId(): string
+  getName(): string
+  getIndex(): number | null
+  getAddress(): Address
+  getPublicKey(): Uint8Array
+  getFingerprint(): string
+  listAssets(): Asset[]
+  getAsset(id: Asset["id"]): Asset | null
+  registerAsset(asset: Asset): void
+  setPrimaryAsset(id: Asset["id"]): void
+  update(options: TEditableAccountOptions): void
+  getBalance(): Promise<IBalanceData>
+  getTransactionsHistory(networkId?: NetworkId, pagination?: Pagination): Promise<Transaction[]>
 }
 ```
 
@@ -216,16 +216,16 @@ The classes `HDSigner` and `PrivateKeySigner` implement it, and `Wallet.getSigne
 
 ```ts
 abstract class Signer {
-    getId(): string
-    getFingerprint(): string
-    getEncryptedSecret(): EncryptedData
-    getEncryptedDataKey(): EncryptedData
-    isUnlocked(): boolean
-    unlock(passwordProvider: SecretsProvider, options?: ISigningSessionOptions): Promise<void>
-    resolveDataKey(passwordProvider?: SecretsProvider): Promise<string>
-    lock(): void
-    isPasswordValid(passwordProvider: SecretsProvider): Promise<boolean>
-    abstract sign(payload: string, signingContext: TSigningContext): Promise<ISignedMessageResponse>
+  getId(): string
+  getFingerprint(): string
+  getEncryptedSecret(): EncryptedData
+  getEncryptedDataKey(): EncryptedData
+  isUnlocked(): boolean
+  unlock(passwordProvider: SecretsProvider, options?: ISigningSessionOptions): Promise<void>
+  resolveDataKey(passwordProvider?: SecretsProvider): Promise<string>
+  lock(): void
+  isPasswordValid(passwordProvider: SecretsProvider): Promise<boolean>
+  abstract sign(payload: string, signingContext: TSigningContext): Promise<ISignedMessageResponse>
 }
 
 type ISignedMessageResponse = { signature: Uint8Array; publicKey: Uint8Array }
@@ -246,13 +246,13 @@ A `SigningSession` is the in-memory session of one signer. A `Signer` creates it
 
 ```ts
 class SigningSession {
-    constructor(signerId: string)
-    isActive(): boolean
-    getSecret(): TDecryptedSecret | null
-    getDataKey(): string | null
-    getSessionGeneration(): number
-    release(): void
-    hold(currentGeneration: number, secrets: ISigningSessionSecrets, options?: ISigningSessionOptions): void
+  constructor(signerId: string)
+  isActive(): boolean
+  getSecret(): TDecryptedSecret | null
+  getDataKey(): string | null
+  getSessionGeneration(): number
+  release(): void
+  hold(currentGeneration: number, secrets: ISigningSessionSecrets, options?: ISigningSessionOptions): void
 }
 ```
 
@@ -266,8 +266,8 @@ import { KeysManager, Mnemonic, SecretsProvider, Wallet, WalletTypes } from "@as
 const keyPair = KeysManager.generateKeyPair();
 const privateKey = keyPair.privateKey;
 const provider = new SecretsProvider(() => ({
-    password: "example-password",
-    secret: { privateKey },
+  password: "example-password",
+  secret: { privateKey },
 }));
 
 const wallet = await Wallet.createPk({ name: "Main" }, provider);
@@ -277,12 +277,12 @@ console.log(wallet.getType() === WalletTypes.PRIVATE_KEY);
 console.log(account.getName(), account.getAddress().startsWith("1111"));
 
 const hdProvider = new SecretsProvider(() => ({
-    password: "example-password",
-    secret: { seed: Mnemonic.generateMnemonic() },
+  password: "example-password",
+  secret: { seed: Mnemonic.generateMnemonic() },
 }));
 const hd = await Wallet.createHD(
-    { pathOptions: { index: 0 }, accountOptions: { name: "Account 1" } },
-    hdProvider,
+  { pathOptions: { index: 0 }, accountOptions: { name: "Account 1" } },
+  hdProvider,
 );
 const derived = await hd.deriveAccount({ name: "Account 2" }, hdProvider);
 console.log(hd.getAccounts().length, derived.account.getIndex());

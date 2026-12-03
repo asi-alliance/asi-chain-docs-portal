@@ -41,12 +41,12 @@ TestNet runs Rust nodes, so use `NodeApiProfile.RUST`. Deploys go to the validat
 import { NodeApiProfile, type TNetworksConfig } from "@asichain/asi-wallet-sdk";
 
 export const networksConfig: TNetworksConfig = {
-    TestNet: {
-        ValidatorURL: "https://rpc.testnet.asichain.io/validator",
-        ReadOnlyURL: "https://rpc.testnet.asichain.io",
-        IndexerURL: "https://explorer.testnet.asichain.io/v1/graphql",
-        nodeApiProfile: NodeApiProfile.RUST,
-    },
+  TestNet: {
+    ValidatorURL: "https://rpc.testnet.asichain.io/validator",
+    ReadOnlyURL: "https://rpc.testnet.asichain.io",
+    IndexerURL: "https://explorer.testnet.asichain.io/v1/graphql",
+    nodeApiProfile: NodeApiProfile.RUST,
+  },
 };
 ```
 
@@ -71,32 +71,32 @@ import { mkdtemp } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
-    Client,
-    MnemonicStrength,
-    NodeApiProfile,
-    type TNetworksConfig,
+  Client,
+  MnemonicStrength,
+  NodeApiProfile,
+  type TNetworksConfig,
 } from "@asichain/asi-wallet-sdk";
 
 // A local node URL keeps the example offline.
 const networksConfig: TNetworksConfig = {
-    Local: {
-        ValidatorURL: "http://localhost:40403",
-        ReadOnlyURL: "http://localhost:40403",
-        IndexerURL: "http://localhost:8080/v1/graphql",
-        nodeApiProfile: NodeApiProfile.RUST,
-    },
+  Local: {
+    ValidatorURL: "http://localhost:40403",
+    ReadOnlyURL: "http://localhost:40403",
+    IndexerURL: "http://localhost:8080/v1/graphql",
+    nodeApiProfile: NodeApiProfile.RUST,
+  },
 };
 
 const client = await Client.create({
-    networksConfig,
-    defaultNetwork: "Local",
-    storageOptions: { nodeStorageDir: await mkdtemp(join(tmpdir(), "asi-")) },
+  networksConfig,
+  defaultNetwork: "Local",
+  storageOptions: { nodeStorageDir: await mkdtemp(join(tmpdir(), "asi-")) },
 });
 
 const mnemonic = client.generateMnemonic(MnemonicStrength.TWELVE_WORDS);
 const wallet = await client.createHDWallet(
-    { mnemonic, accountName: "Account 1" },
-    "wallet-password",
+  { mnemonic, accountName: "Account 1" },
+  "wallet-password",
 );
 const [account] = wallet.getAccounts();
 console.log("Address:", account.getAddress());
@@ -135,49 +135,49 @@ A transfer needs a compatible node and an account with funds, so this example is
 
 ```ts
 import {
-    Client,
-    fromAtomicAmount,
-    isAddress,
-    toExactAtomicAmount,
+  Client,
+  fromAtomicAmount,
+  isAddress,
+  toExactAtomicAmount,
 } from "@asichain/asi-wallet-sdk";
 
 export async function sendTen(
-    client: Client,
-    walletId: string,
-    accountId: string,
-    recipient: string,
-    password: string,
+  client: Client,
+  walletId: string,
+  accountId: string,
+  recipient: string,
+  password: string,
 ): Promise<void> {
-    if (!isAddress(recipient)) {
-        throw new Error("Not an ASI Chain address");
-    }
+  if (!isAddress(recipient)) {
+    throw new Error("Not an ASI Chain address");
+  }
 
-    const account = client.getAccount(walletId, accountId);
-    const balance = await client.getBalance(account.getAddress());
-    const available = await client.getAvailableBalance(walletId, accountId);
-    console.log(
-        `Balance ${fromAtomicAmount(balance, 18)}, available ${fromAtomicAmount(available, 18)}`,
-    );
+  const account = client.getAccount(walletId, accountId);
+  const balance = await client.getBalance(account.getAddress());
+  const available = await client.getAvailableBalance(walletId, accountId);
+  console.log(
+    `Balance ${fromAtomicAmount(balance, 18)}, available ${fromAtomicAmount(available, 18)}`,
+  );
 
-    const { deployId, subscribe } = await client.transfer(
-        {
-            walletId,
-            accountId,
-            to: recipient,
-            amount: toExactAtomicAmount("10", 18),
-        },
-        password,
-    );
-    console.log("Deploy id:", deployId);
+  const { deployId, subscribe } = await client.transfer(
+    {
+      walletId,
+      accountId,
+      to: recipient,
+      amount: toExactAtomicAmount("10", 18),
+    },
+    password,
+  );
+  console.log("Deploy id:", deployId);
 
-    const unsubscribe = subscribe({
-        onStatus: (status) => console.log("Status:", status.status),
-        onConfirmed: () => {
-            console.log("Confirmed");
-            unsubscribe();
-        },
-        onError: (error) => console.error(error.message),
-    });
+  const unsubscribe = subscribe({
+    onStatus: (status) => console.log("Status:", status.status),
+    onConfirmed: () => {
+      console.log("Confirmed");
+      unsubscribe();
+    },
+    onError: (error) => console.error(error.message),
+  });
 }
 ```
 
