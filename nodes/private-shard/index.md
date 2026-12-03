@@ -349,6 +349,8 @@ Then add `-e F1R3NODE_VALIDATOR_PASSWORD` to `docker run`, and pass these option
 --validator-public-key "$GENESIS_PUBLIC_KEY" --validator-private-key-path /var/lib/rnode/f1r3fly.key
 ```
 
+The password stays in the container environment, so `docker inspect` shows it to anyone with access to Docker on the host.
+
 :::
 
 ## Use the Shard
