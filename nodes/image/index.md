@@ -1,10 +1,10 @@
 # Node Image
 
-The image contains the maintained Rust implementation of [CBC Casper](/reference/glossary/#cbc-casper), [Rholang](/reference/glossary/#rholang) and [RSpace++](/reference/glossary/#rspace). Run it in your own [private shard](/nodes/private-shard/) or join ASI:Chain TestNet as a [validator](/nodes/validator/) or an [observer](/nodes/observer/).
+Select the node image and look up its settings and default ports. The image runs an [observer](/nodes/observer/) or a [validator](/nodes/validator/) of ASI:Chain TestNet, or a node of your own [private shard](/nodes/private-shard/).
 
 ## Select the Image
 
-A node that joins TestNet must run the same build as the network, because other builds can reject its blocks. The tags of `node-rust` hold the build date and the source commit, and no general tag points to the build of TestNet. The node of TestNet reports its own build in `/api/status`, and the guides on this site read the image tag from there.
+A node that joins TestNet must run the same build as the network, because other builds can reject its blocks. The tags of `node-rust` hold the build date and the source commit, and no general tag points to the build of TestNet. The node of TestNet reports its own build in `/api/status`, and the guides on this site read the image tag from there. The command needs Docker, `curl` and `jq`.
 
 ```bash
 NODE_TAG="$(curl -s https://rpc.testnet.asichain.io/api/status | jq -r .version.node | sed -E 's/.*\(([^)]+)\)/\1/')"
@@ -16,9 +16,9 @@ docker run --rm --platform linux/amd64 --network none "$NODE_IMAGE" --version
 docker run --rm --platform linux/amd64 --network none "$NODE_IMAGE" run --help
 ```
 
-The image is published under `public.ecr.aws/l2u2v4a8/asi-chain/node-rust`, and the [catalog](/reference/container-images/) lists the images of the other components. The command needs `curl` and `jq`. A node that is already running does not change when a new build appears. Remove the container and start it again with the image that the command selects.
+The image is published under `public.ecr.aws/l2u2v4a8/asi-chain/node-rust`, and the [catalog](/reference/container-images/) lists the images of the other components. A node that is already running does not change when a new build appears. Remove the container and start it again with the image that the command selects.
 
-The commands inspect the image without starting a network. `--version` prints the node version. If `docker pull` fails, check that Docker is running. The `org.opencontainers.image.revision` label holds the source commit. The image is published for `linux/amd64` only, so keep `--platform` on Apple silicon and other ARM hosts.
+`echo` prints the image name, `docker image inspect` prints the labels, and `--version` prints the node version. None of the commands starts a network. The `org.opencontainers.image.revision` label holds the source commit. The image is published for `linux/amd64` only, so keep `--platform` on Apple silicon and other ARM hosts.
 
 ## Runtime and Configuration
 
@@ -34,11 +34,11 @@ The [Dockerfile](https://github.com/asi-alliance/asi-chain-rust-node/blob/dev/no
 | Runtime user | `daemon` (uid 1) |
 | Docker data directory | `/var/lib/rnode/` |
 | Healthcheck | `curl -fsS 127.0.0.1:40403/api/ready`, every 30 s, the first 120 s are a grace period |
-| Configuration | Built-in HOCON defaults, then the override file, then command-line flags |
+| Configuration | Built-in defaults, then `/var/lib/rnode/f1r3fly.conf` if it exists, then command-line flags |
 
 The entrypoint always adds `--profile=docker`, so do not pass `--profile` yourself.
 
-This matters when you copy flags from a command written for another node. A second `--profile` after `run` fails with the first error below, and before `run` with the second:
+A second `--profile` after `run` fails with the first error below, and before `run` with the second:
 
 ```text
 unexpected argument '--profile' found
@@ -50,15 +50,15 @@ The built-in defaults are in [defaults.conf](https://github.com/asi-alliance/asi
 - The node reads `/var/lib/rnode/f1r3fly.conf` when it exists.
 - `run --config-file /path/to/node.conf` selects a file explicitly and takes priority.
 
-The upstream [shard overrides](https://github.com/asi-alliance/asi-chain-rust-node/blob/dev/docker/conf/default.conf) show the structure. Do not use the development keys and genesis files from that directory to join another network.
+The upstream [shard overrides](https://github.com/asi-alliance/asi-chain-rust-node/blob/dev/docker/conf/default.conf) show the structure. Do not use the development keys in `docker/certs` and the genesis files in `docker/genesis` to join another network.
 
 :::
 
 ## Network Settings
 
-- `--network-id` sets the network ID, `testnet` by default, while TestNet uses `ASItestnet`. All nodes must match. A node with another ID gets no peers, and its connections close with `Wrong network id`.
-- `--host` sets the public address that other nodes use to reach this one. By default the node guesses it from the public IP. If the address is wrong, the node connects out but receives nothing, and `peers` stays at 0.
-- `--bootstrap` names the bootstrap peer as `rnode://<node-id>@<host>?protocol=40400&discovery=40404` and has no default. The node ID is the `address` field of the peer's `GET /api/status`.
+- `--network-id` sets the network ID. The default is `testnet`, and TestNet uses `ASItestnet`. All nodes of a network must use the same value, or connections close with `Wrong network id` and the node gets no peers.
+- `--host` sets the public address that other nodes use to reach this one. By default the node guesses it from its public IP. A wrong address leaves `peers` at 0.
+- `--bootstrap` names the bootstrap peer as `rnode://<node-id>@<host>?protocol=40400&discovery=40404` and has no default. The `address` field of the peer's `GET /api/status` is this value in full.
 - `--shard-name` sets the shard name, `root` by default.
 - `--native-token-name`, `--native-token-symbol` and `--native-token-decimals` set the native token. They are fixed at genesis, and a node restarted with other values stops. For ASI pass these values on every node of the shard:
 
@@ -66,9 +66,8 @@ The upstream [shard overrides](https://github.com/asi-alliance/asi-chain-rust-no
   --native-token-name ASI --native-token-symbol ASI --native-token-decimals 18
   ```
 
-Add `--allow-private-addresses` when peers use container or private addresses.
-
-Add `--no-upnp` when you forward ports by hand.
+- `--allow-private-addresses` lets the node connect to peers at container or private addresses.
+- `--no-upnp` turns off automatic port forwarding, for example when you forward ports by hand.
 
 ## Default Container Ports
 
@@ -86,18 +85,13 @@ The image declares `EXPOSE` only for `40400` to `40404`. The node also listens o
 - `docker run -P` does not publish `40405`.
 - An explicit `-p 40405:40405` does.
 
-On TestNet open only `40400` and `40404`. The guides publish `40403` on `127.0.0.1`.
-
-Host mappings are independent of container defaults.
-
-- Binding `40403` publicly exposes all enabled routes on that listener unless a gateway filters them.
-- Do not open the entire `40400:40405` range or copy all development mappings to a public host.
+On TestNet open `40400` and `40404` to the internet and publish `40403` on `127.0.0.1` only, as the [Run an Observer](/nodes/observer/) and [Run a Validator](/nodes/validator/) guides do. Do not open the whole `40400:40405` range or copy all development mappings to a public host. Port `40403` serves all enabled API routes, so put a gateway in front of it if programs on other machines need it.
 
 ## Next Steps
 
 <CardGrid columns="2">
 <DocCard title="Run an Observer" href="/nodes/observer/">Follow TestNet and read chain data</DocCard>
-<DocCard title="Run a Validator" href="/nodes/validator/">Create the key, start the node, fund it and submit the bond</DocCard>
-<DocCard title="Set Up a Private Shard" href="/nodes/private-shard/">Run a node with your own genesis</DocCard>
+<DocCard title="Run a Validator" href="/nodes/validator/">Create the key, start the node and submit the bond. Needs admission by the ASI:Chain team and 1001 ASI</DocCard>
+<DocCard title="Set Up a Private Shard" href="/nodes/private-shard/">Start your own test network on one machine, not connected to TestNet</DocCard>
 <DocCard title="Container Images" href="/reference/container-images/">The published images and where to find their tags</DocCard>
 </CardGrid>
