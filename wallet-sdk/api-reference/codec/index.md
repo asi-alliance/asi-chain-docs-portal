@@ -2,7 +2,7 @@
 
 [Source](https://github.com/asi-alliance/asi-chain-wallet-sdk/blob/dev/src/utils/codec/index.ts)
 
-These plain functions encode and decode Base16, Base58 and Base64 and do a few byte conversions. All of them are exported from the package root.
+These plain functions encode and decode Base16, Base58 and Base64, and convert bytes to and from `bigint`. All of them are exported from the package root.
 
 ## Import
 
@@ -29,6 +29,8 @@ encodeBase58(hex: string): string
 ```
 
 Converts a hex string to a Base58-encoded string.
+
+It takes hex text, not bytes. Use `encodeBase16` first if you have a `Uint8Array`.
 
 | Name | Type | Description |
 |------|------|-------------|

@@ -107,6 +107,8 @@ insert(tableName: string, record: ITableRecord): Promise<void>
 insertMany(tableName: string, records: ITableRecord[]): Promise<void>
 ```
 
+`insertMany` adds the records in one transaction, with the same rules as `insert`.
+
 ### getById()
 
 ```ts
@@ -150,6 +152,8 @@ delete(tableName: string, id: string | number): Promise<void>
 ```ts
 deleteMany(tableName: string, ids: (string | number)[]): Promise<void>
 ```
+
+`deleteMany` removes several records by key, with the same rules as `delete`.
 
 ### clearTable()
 
@@ -225,6 +229,6 @@ async function main(): Promise<void> {
 }
 
 if (typeof indexedDB !== "undefined") {
-  await main();
+  main().catch(console.error);
 }
 ```
