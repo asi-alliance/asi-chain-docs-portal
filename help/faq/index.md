@@ -50,7 +50,7 @@ Create a wallet account, copy its address and paste it into the faucet at [fauce
 
 ### Is There a Waiting Period Between Requests?
 
-There is no fixed waiting time. You can ask again as soon as the earlier request has finished. A second request while the first is still active is answered with 409. After the node refuses a request because its queue is full or busy, the faucet answers early retries with 503 and the remaining wait, so wait that long before you ask again. See [Faucet](/faucet/usage/#rules) for the amount and the balance limit.
+There is no fixed waiting time. While your earlier request is pending, a new request resumes it, returns the same deploy ID and sends no more tokens. Once that transfer is finalized or has failed, a new request sends 100 ASI again. If the faucet is still handling another request for the same address, it answers 409, so try again a few seconds later. After the node refuses a request because its queue is full, the faucet answers early retries with 503 and the remaining wait, so wait that long before you ask again. See [Faucet](/faucet/usage/#rules) for the amount and the balance limit.
 
 ### The Tokens Have Not Arrived. What Should I Do?
 
@@ -78,7 +78,7 @@ A validator and an observer need at least 4 CPU cores, 16 GB of memory and a 500
 
 ### Which Container Registry Should I Use?
 
-`public.ecr.aws/l2u2v4a8/asi-chain/`. [Container Images](/reference/container-images/) lists the node, indexer, explorer, wallet, faucet, faucet API, Wallet CLI and ASI client images with the tag to use for each, and shows how to read the node build that TestNet runs.
+`public.ecr.aws/l2u2v4a8/asi-chain/`. [Container Images](/reference/container-images/) lists the node, indexer, explorer, wallet, faucet, faucet API, Wallet CLI and ASI client images with the tag to use for each. [Select the Image](/nodes/image/#select-the-image) shows how to read the node build that TestNet runs.
 
 ### Where Do I Find a Node Address?
 

@@ -28,7 +28,7 @@ See [Faucet](/faucet/usage/) for how the page checks a request and what each sta
 
 ### The Tokens Have Not Arrived
 
-The faucet page checks the transfer status every 30 seconds and stops after 15 minutes with the message `Polling stopped after 15 minutes.`. Look the transfer up in the [explorer](/explorer/usage/) by the deploy ID that the faucet page shows before you ask again.
+The faucet page checks the transfer status every 30 seconds and stops after 15 minutes with the message `Polling stopped after 15 minutes.` Look the transfer up in the [explorer](/explorer/usage/) by the deploy ID that the faucet page shows before you ask again.
 
 If the first request is still pending, a second request resumes it and does not send more tokens. Once the first request is finalized or has failed, a new request sends another 100 ASI as long as your balance is below 20,000 ASI.
 
