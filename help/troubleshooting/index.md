@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Find your symptom below and work through its checks. For the wallet and the faucet, start with the first two sections. Each section for a node starts with the commands that show the state of your container.
+Find your symptom below and work through its checks. For the wallet and the faucet, start with the first two sections. For a node, open the section that matches what you see.
 
 ## Wallet Does Not Show the Balance
 
