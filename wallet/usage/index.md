@@ -68,6 +68,10 @@ The menu also has **Explorer** and **Faucet**, which open the block explorer and
 
 Open **Send** to transfer ASI.
 
+::: warning A Transfer Cannot Be Reversed
+Check the recipient address and the amount before you confirm, because the wallet cannot take a sent transfer back.
+:::
+
 <Steps>
 
 ### Pick the Account
@@ -80,7 +84,7 @@ Enter the **Recipient Address**. You can type it, paste it, paste an image of a 
 
 ### Enter the Amount
 
-Enter the **Amount**, or click **Max** to send the balance minus the commission (the network fee).
+Enter the **Amount**, or click **Max** to send the balance minus the commission (the network fee, paid in [phlo](/reference/glossary/#phlo)).
 
 ASI uses 18 decimal places. See [Token Amounts](/reference/token-amounts/).
 
@@ -103,7 +107,7 @@ The wallet shows **Transaction pending**, then **Transaction completed**. The tr
 ![The Send ASI page with the account selector, the balance and the Recipient Address field.](/images/wallet/send-page.light.webp){.light-only width=648 height=631}
 ![The Send ASI page with the account selector, the balance and the Recipient Address field.](/images/wallet/send-page.dark.webp){.dark-only width=648 height=631}
 
-**Confirm Transaction** shows the sending account and address, the recipient, the amount, the commission and the total cost. The commission is shown as a range, and the total cost uses its upper end. A transfer cannot be reversed.
+**Confirm Transaction** shows the sending account and address, the recipient, the amount, the commission and the total cost. The commission is shown as a range, and the total cost uses its upper end.
 
 After **Confirm & Send** the wallet signs the transfer without asking for the password again, as long as 15 minutes have not passed since you unlocked it. Once 15 minutes have passed, the wallet asks for the password before it signs. After signing, the wallet shows one of these messages:
 
@@ -140,7 +144,7 @@ Each row shows:
 - the status, **Pending**, **Completed** or **Failed**
 - the sender (**From**) and the recipient (**To**)
 - the amount
-- a **Details** value
+- the **Details** column, which holds the deploy ID with a copy button
 
 ![The Transactions page with the account selector and rows of the types Send, Deploy and Receive.](/images/wallet/history.light.webp){.light-only width=1024 height=398}
 ![The Transactions page with the account selector and rows of the types Send, Deploy and Receive.](/images/wallet/history.dark.webp){.dark-only width=1024 height=398}
@@ -178,7 +182,7 @@ The sample prints its first line to the node's log, so that line does not appear
 
 For a deploy it shows the account, the length of the code, the phlo limit and price, the **Maximum Fee** in ASI and the code itself. The maximum fee is the phlo limit times the phlo price, 2 ASI with the defaults, and the deploy is charged only for the phlo it uses. The dialog also warns that the deployment will consume gas (its word for phlo) and cannot be reversed. **Deploy Contract** signs and sends the deploy and, like a transfer, asks for the wallet password only when more than 15 minutes have passed since you unlocked the wallet.
 
-The page then shows **Deploy sent! Waiting for confirmation...** with the **Status**, first `Deploying` and then `IncludedInBlock`, and a **Copy hash** button for the deploy ID. When the deploy is final, the page reads **Deploy submitted successfully!**
+The page then shows **Deploy sent! Waiting for confirmation...** with the **Status**: `Sent`, then `Deploying` and `IncludedInBlock`, and a **Copy hash** button for the deploy ID. When the deploy is final, the page reads **Deploy submitted successfully!**
 
 ![The Confirm Deployment dialog with the account, code length, phlo limit and price, and maximum fee.](/images/wallet/deploy-confirmation.light.webp){.light-only width=648 height=823}
 ![The Confirm Deployment dialog with the account, code length, phlo limit and price, and maximum fee.](/images/wallet/deploy-confirmation.dark.webp){.dark-only width=648 height=823}
@@ -192,7 +196,7 @@ Pro mode replaces the single field with an editor.
 - The **Console** under the editor prints the result of **Explore** and **Deploy**.
 - **Import Workspace** and **Export Workspace** load and save the whole file tree.
 
-The **Phlo Limit** and the **Load Example**, **Deploy**, **Explore** and **Clear** buttons work as in Lite mode. Unlike in Lite mode, you can edit the **Phlo Price**. It must be a whole number not below the validator minimum, otherwise the field reports `Enter a whole Phlo Price of at least <minimum>.`
+The **Phlo Limit** and the **Load Example**, **Deploy**, **Explore** and **Clear** buttons work as in Lite mode. Unlike in Lite mode, you can edit the **Phlo Price**. It must be a whole number not below the validator minimum, otherwise the field reports `Phlo price must not be less than the node minimum <minimum>`.
 
 After a deploy, Pro mode shows a status panel above the console with the title **Deploy pending**, **Deploy sent**, **Deploy finalized**, **Deploy not completed** or **Deploy status unknown**. The **Close deploy status** button hides it.
 
@@ -211,18 +215,13 @@ After a deploy, Pro mode shows a status panel above the console with the title *
 
 The account selector in the header switches the active account on every page.
 
-The **Delete Wallet** icon in the header removes the wallet and all its accounts from this browser. Restoring it needs the recovery phrase or the private key, so make sure you have it before you delete the wallet.
+::: warning Delete Wallet Removes the Keys
+The **Delete Wallet** icon in the header removes the wallet and all its accounts from this browser. You can restore them only with the recovery phrase or the private key, so make sure you have it before you delete the wallet.
+:::
 
 ## Network Settings
 
-TestNet is built into the wallet, so it does not appear on this page and cannot be edited. **Network Settings** is for networks of your own. The form **Custom Network Configuration** takes:
-
-- a **Network Name**
-- a **Node API Profile**, the node type the network runs
-- the **Native token decimals**, the number of decimal places of the network's token (0 to 18, and 18 by default)
-- the **Validator URL**, **Read-only URL** and **Indexer URL**
-
-All three addresses are required, and **Save Custom Network** reports every field that is empty or invalid. Saved networks are listed under **Existing Custom Networks**.
+TestNet is built into the wallet, so it does not appear on this page and cannot be edited. **Network Settings** is for networks of your own, for example a local node. The form is **Custom Network Configuration**.
 
 ![The Network Settings page with the Custom Network Configuration form.](/images/wallet/settings-network.light.webp){.light-only width=648 height=1179}
 ![The Network Settings page with the Custom Network Configuration form.](/images/wallet/settings-network.dark.webp){.dark-only width=648 height=1179}
