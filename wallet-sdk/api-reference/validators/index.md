@@ -174,7 +174,7 @@ validateDeployPayload(
 ): { isValid: boolean; error?: string }
 ```
 
-`validateDeployPayload` requires:
+`validateDeployPayload` checks a [deploy](/reference/glossary/#deploy) and requires:
 
 - a non-empty `term`
 - a positive safe integer for `phloLimit`, when it is set

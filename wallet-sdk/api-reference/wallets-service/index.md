@@ -66,7 +66,7 @@ Throws `Error("WalletsService.createFirstWalletWithMnemonic: Recovery mnemonic i
 static deriveAddressFromPrivateKey(privateKey: Uint8Array): Address
 ```
 
-Derives a blockchain address from a private key by first computing the public key.
+Derives a blockchain address from a private key by first computing the [public key](/reference/glossary/#public-key).
 
 | Name | Type | Description |
 |------|------|-------------|

@@ -64,7 +64,7 @@ Returns `KeyPair` as `{ privateKey, publicKey }`.
 static getPublicKeyFromPrivateKey(privateKey: Uint8Array): Uint8Array
 ```
 
-Derives the public key from a private key.
+Derives the [public key](/reference/glossary/#public-key) from a private key.
 
 | Name | Type | Description |
 |------|------|-------------|

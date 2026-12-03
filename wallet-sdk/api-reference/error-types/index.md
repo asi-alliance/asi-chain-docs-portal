@@ -201,7 +201,7 @@ A well-formed keyfile with a wrong password gives `InvalidKeyfilePasswordError`,
 - `OperationsSuspendedError` is thrown while `clearPersistence` or `removeWallet` runs. The operation can be retried after that call finishes.
 - `NetworkBusyError` is thrown when a network is switched, updated or removed while it still has an operation in flight.
 - `DeploySubmissionRejectedError` extends `ApiRequestError` and means the node refused the deploy. The deploy will not land and its reservation is released. A bare 4xx answer gives this class itself, and `isRejectedByServer(error)` applies the same rule. When the node names the reason, the error is one of its subclasses (see Deploy Errors).
-- Any other submission failure, or an unexpected acceptance response, is a `DeploySubmissionUnknownError`. It extends `ApiRequestError`, keeps the code `API_REQUEST_FAILED`, carries the `deployId`, and the deploy may still have been accepted.
+- Any other submission failure, or an unexpected acceptance response, is a `DeploySubmissionUnknownError`. It extends `ApiRequestError`, keeps the code `API_REQUEST_FAILED`, carries the `deployId`, and the deploy may have been accepted.
 - `DeployTimeoutError` means the deploy was not finalized within `DEPLOY_STATUS_POLLING_TIMEOUT` (see [Constants](/wallet-sdk/api-reference/constants/#timeouts)). It may still be processed by the network.
 - `BalanceUnavailableError` means the balance could not be read, which is not the same as a zero balance.
 
