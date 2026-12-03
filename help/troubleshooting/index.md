@@ -1,22 +1,58 @@
 # Troubleshooting
 
-Find your symptom below and work through its checks. For the wallet and the faucet, start with the first two sections. For a node, open the section that matches what you see.
+Find your symptom below, check it and apply the fix. For the wallet and the faucet, open the first group. For a node, open the second one.
 
-## Wallet Does Not Show the Balance
+<TopicColumns>
 
-### Refresh and Look Up
+<TopicIndex title="Wallet and faucet">
+
+- [Wallet Does Not Show the Balance](#wallet-does-not-show-the-balance)
+- [The Faucet Refuses My Address](#the-faucet-refuses-my-address)
+- [The Tokens Have Not Arrived](#the-tokens-have-not-arrived)
+- [A Transfer Failed](#a-transfer-failed)
+
+</TopicIndex>
+
+<TopicIndex title="Node">
+
+- [Image Pull or Startup Fails](#image-pull-or-startup-fails)
+- [No Peer Connection](#no-peer-connection)
+- [API Unavailable](#api-unavailable)
+- [Slow Sync or Restart](#slow-sync-or-restart)
+- [Bond Does Not Activate](#bond-does-not-activate)
+
+</TopicIndex>
+
+</TopicColumns>
+
+## Wallet and Faucet {#faucet-and-transactions}
+
+<Panel>
+
+### Wallet Does Not Show the Balance
+
+#### Check
 
 The wallet is at [wallet.testnet.asichain.io](https://wallet.testnet.asichain.io).
 
-- Open **Accounts** and click **Refresh Balances**. The wallet also polls account data every 30 seconds.
-- If you expect tokens from a faucet or a transfer, paste the deploy ID or your address into the search box of [explorer.testnet.asichain.io](https://explorer.testnet.asichain.io) before you assume that it failed. If the transaction is there and finalized, the balance appears after the next refresh. If it is not there after 15 minutes, request the tokens again.
-- If the wallet cannot reach the network, open Network Settings. The built-in TestNet entry cannot be edited, and your own network is added with the Custom Network form described on [Custom Network Connection](/wallet/custom-network/).
+1. Open **Accounts** and click **Refresh Balances**. The wallet also polls account data every 30 seconds.
+2. If you expect tokens from a faucet or a transfer, paste the deploy ID or your address into the search box of [explorer.testnet.asichain.io](https://explorer.testnet.asichain.io) before you assume that it failed.
+3. If the wallet cannot reach the network, open Network Settings.
+
+#### Fix
+
+- If the transaction is there and finalized, the balance appears after the next refresh. If it is not there after 15 minutes, request the tokens again.
+- The built-in TestNet entry cannot be edited, and your own network is added with the Custom Network form described on [Custom Network Connection](/wallet/custom-network/).
 
 See [ASI Wallet](/wallet/usage/) for the screens.
 
-## Faucet and Transactions
+</Panel>
+
+<Panel>
 
 ### The Faucet Refuses My Address
+
+#### Check
 
 The faucet refuses an address whose balance is 20,000 ASI or more. The page then shows this message:
 
@@ -24,15 +60,31 @@ The faucet refuses an address whose balance is 20,000 ASI or more. The page then
 Your balance must be below 20,000 ASI to claim tokens.
 ```
 
-See [Faucet](/faucet/usage/) for how the page checks a request and what each status means.
+#### Fix
+
+Request the tokens for an address whose balance is below 20,000 ASI. See [Faucet](/faucet/usage/) for how the page checks a request and what each status means.
+
+</Panel>
+
+<Panel>
 
 ### The Tokens Have Not Arrived
 
+#### Check
+
 The faucet page checks the transfer status every 30 seconds and stops after 15 minutes with the message `Polling stopped after 15 minutes.` Look the transfer up in the [explorer](/explorer/usage/) by the deploy ID that the faucet page shows before you ask again.
+
+#### Fix
 
 If the first request is still pending, a second request resumes it and does not send more tokens. Once the first request is finalized or has failed, a new request sends another 100 ASI as long as your balance is below 20,000 ASI.
 
+</Panel>
+
+<Panel>
+
 ### A Transfer Failed
+
+#### Check
 
 A transfer can fail for several reasons.
 
@@ -40,26 +92,41 @@ A transfer can fail for several reasons.
   - The wallet warns with `Insufficient balance to cover the estimated fee.`
   - A deploy that runs out of funds after it was accepted fails inside its block with `Deploy payment failed: Insufficient funds`.
 - The recipient address is not a valid ASI address. Addresses start with `1111`.
-- The result is pending. Keep the original deploy ID and check it in the explorer before you send again. A timeout is not proof that the payment failed.
+- The result is pending.
 
-## Image Pull or Startup Fails
+#### Fix
 
-### Requirements
+For the first two causes, fund the sender or correct the address before you send again. If the result is pending, keep the original deploy ID and check it in the explorer before you send again. A timeout is not proof that the payment failed.
 
-Use an image from [Container Images](/reference/container-images/) and pass `--platform linux/amd64`, because the images exist for that platform only. Run `docker pull <image>` and read the first error line. Do not substitute another build for a missing ARM image.
+</Panel>
 
-### Inspect the Container
+## Node
 
-Inspect your own container. Replace `observer` with the name that you gave your container in `docker run --name`:
+<Panel>
 
-```bash
-NODE=observer  # the name of your container
-docker inspect "$NODE" --format '{{.Config.Image}}'
-docker port "$NODE"
-docker logs --tail 100 "$NODE"
-```
+### Image Pull or Startup Fails
 
-The first lines of the log usually name the cause. The most common messages are listed below with their fixes.
+#### Check
+
+Use an image from [Container Images](/reference/container-images/) and pass `--platform linux/amd64`, because the images exist for that platform only.
+
+1. Run `docker pull <image>` and read the first error line.
+2. Inspect your own container. Replace `observer` with the name that you gave your container in `docker run --name`:
+
+   ```bash
+   NODE=observer  # the name of your container
+   docker inspect "$NODE" --format '{{.Config.Image}}'
+   docker port "$NODE"
+   docker logs --tail 100 "$NODE"
+   ```
+
+3. Read the first lines of the log. They usually name the cause.
+
+#### Fix
+
+Do not substitute another build for a missing ARM image.
+
+The most common messages are listed below with their fixes.
 
 - `The data dir must be a directory and have read and write permissions` means the volume belongs to `root`. Change its owner to `daemon` (uid 1) with the `chown` command from [Run an Observer](/nodes/observer/#start-the-observer).
 - `unexpected argument '--profile' found` or `the argument '--profile <PROFILE>' cannot be used multiple times` means you passed your own `--profile`. The image entrypoint already adds `--profile=docker`, so remove yours.
@@ -70,9 +137,13 @@ The first lines of the log usually name the cause. The most common messages are 
 
 After the fix, `docker logs --tail 20 "$NODE"` shows `Making a transition to Running state`. Keep keys and TLS private material out of shared diagnostics.
 
-## No Peer Connection
+</Panel>
 
-### Read the Peer Count
+<Panel>
+
+### No Peer Connection
+
+#### Check
 
 Read the peer count and the node's own view of the network:
 
@@ -80,9 +151,7 @@ Read the peer count and the node's own view of the network:
 curl -s http://127.0.0.1:40403/api/status
 ```
 
-A node that has not connected reports `"peers": 0` and `"isReady": false`, and the log repeats `Waiting for first connection...`.
-
-### Likely Causes
+A node that has not connected reports `"peers": 0` and `"isReady": false`, and the log repeats `Waiting for first connection...`. A restarted node reconnects only through its configured bootstrap node. If the bootstrap node is down, the log stays on `Waiting for first connection...`.
 
 Check these in order.
 
@@ -91,18 +160,22 @@ Check these in order.
 3. `--network-id` equals the `networkId` that the bootstrap node reports. On ASI:Chain TestNet it is `ASItestnet`, and the default `testnet` fits only a shard that you start yourself. A node with another network ID gets no peers, and its connections close with `Wrong network id`.
 4. `--shard-name` equals the `shardId` that the bootstrap node reports. The default is `root`. With another name the node gets a peer but does not become ready, and `lastFinalizedBlockNumber` stays at `-1`.
 5. `--host` is an address that the other nodes can reach. A joining node must be reachable as well as able to connect out, because the bootstrap node answers the handshake on the advertised address.
-
-   - Add `--allow-private-addresses` if the shard uses private or container addresses.
-   - Add `--no-upnp` if you forward the ports by hand.
 6. TCP `40400` and TCP `40404` are open for peers. Discovery on `40404` uses TCP. Do not open the API and admin ports to fix P2P connectivity.
 
-### Notes
+#### Fix
 
-A restarted node reconnects only through its configured bootstrap node. If the bootstrap node is down, the log stays on `Waiting for first connection...`.
+Correct the first setting in the list that does not match. For `--host`:
 
-## API Unavailable
+- Add `--allow-private-addresses` if the shard uses private or container addresses.
+- Add `--no-upnp` if you forward the ports by hand.
 
-### Probe the API
+</Panel>
+
+<Panel>
+
+### API Unavailable
+
+#### Check
 
 Compare the endpoint with the host port mapping and the gateway base path. HTTP may use a different host port from the container default `40403`.
 
@@ -112,11 +185,11 @@ curl -s -w ' HTTP %{http_code}\n' http://127.0.0.1:40403/api/ready
 docker inspect "$NODE" --format '{{.State.Health.Status}}'
 ```
 
-### Reading the Result
-
 The route returns `{"ready":true}` with HTTP 200 when the node is up, and `{"ready":false}` with HTTP 503 while it starts or has no peers. A `503` means the node answered. A refused or timed-out connection is a transport failure.
 
 The image healthcheck calls `/api/ready` on container port `40403` every 30 seconds, with a 120-second start period.
+
+#### Fix
 
 A joining node reports `unhealthy` until it has a peer and reaches the Running state.
 
@@ -124,19 +197,27 @@ It also reports `unhealthy` after you move the HTTP port with `--api-port-http`,
 
 Keep internal gRPC `40402`, admin HTTP `40405` and `/metrics` private.
 
-## Slow Sync or Restart
+</Panel>
 
-### Expected Behavior
+<Panel>
 
-A joining node takes the last finalized state and the recent blocks from its peers and does not download the whole history. It is ready when the log shows `Making a transition to Running state` and `/api/status` reports `isReady: true` with a growing `lastFinalizedBlockNumber`.
+### Slow Sync or Restart
 
-### Recovery
+#### Check
+
+This is normal behavior and needs no fix. A joining node takes the last finalized state and the recent blocks from its peers and does not download the whole history. It is ready when the log shows `Making a transition to Running state` and `/api/status` reports `isReady: true` with a growing `lastFinalizedBlockNumber`.
+
+#### Fix
 
 Do not delete the data directory of a node that peers already know. The node identity is the TLS certificate in that directory, so a new directory produces a new identity and a full re-join, while peers keep the old identity in their routing tables. Back up state and private inputs before any recovery, and do not run Docker-wide prune commands as a troubleshooting step.
 
-## Bond Does Not Activate
+</Panel>
 
-### Wait for the Epoch
+<Panel>
+
+### Bond Does Not Activate
+
+#### Check
 
 The commands use the variables and the `client` function from [Run a Validator](/nodes/validator/#set-the-variables).
 
@@ -156,8 +237,6 @@ curl -s "$OBSERVER_HTTP/api/status" | grep -o '"lastFinalizedBlockNumber":[0-9-]
 
 Divide `blocksUntilNextEpoch` by the number of blocks that finalized in the minute to get the wait in minutes. See [Wait for Activation](/nodes/validator/#wait-for-activation). When `validator-status` reports `ACTIVE`, the bond is done.
 
-### Check the Bond Deploy
-
 If the status is `NOT ACTIVE` after the boundary, or the bond command timed out, look at the deploy before you send anything again. A timeout says nothing about the cause.
 
 Replace the value in angle brackets with the deploy ID from the output of `bond-validator`.
@@ -168,6 +247,10 @@ client deploy-status --sig "$DEPLOY_ID" --http "$OBSERVER_HTTP"
 curl -s "$OBSERVER_HTTP/api/deploy/$DEPLOY_ID"
 ```
 
+#### Fix
+
+Act on what the deploy shows.
+
 - An error about funds in `systemDeployError` means the vault could not pay for the stake and the fee. The deploy has failed, and the node does not retry it.
   - The fee is at most `phlo_limit * phlo_price`, and the bond uses a phlo limit of 10,000,000.
   - Fund the vault again as in [Fund the Validator](/nodes/validator/#fund-the-validator) and bond again.
@@ -176,6 +259,8 @@ curl -s "$OBSERVER_HTTP/api/deploy/$DEPLOY_ID"
 - `already bonded` means that the key is in the bond set. Do not repeat the bond. Wait for the boundary.
 
 If the bond is recorded and the validator stays `NOT ACTIVE` after the boundary, see [Report a Problem](#report-a-problem).
+
+</Panel>
 
 ## Report a Problem
 
