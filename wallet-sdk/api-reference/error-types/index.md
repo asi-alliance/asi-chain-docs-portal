@@ -56,6 +56,16 @@ enum CustomErrorCode {
   STORAGE_OPERATION_FAILED = 'STORAGE_OPERATION_FAILED',
   API_REQUEST_FAILED = 'API_REQUEST_FAILED',
   DEPLOY_SUBMISSION_REJECTED = 'DEPLOY_SUBMISSION_REJECTED',
+  DEPLOY_ADMISSION_REFUSED = 'DEPLOY_ADMISSION_REFUSED',
+  DEPLOY_TOO_LARGE = 'DEPLOY_TOO_LARGE',
+  DEPLOY_EXPIRED = 'DEPLOY_EXPIRED',
+  DEPLOY_WINDOW_INVALID = 'DEPLOY_WINDOW_INVALID',
+  VALIDATOR_NOT_BONDED = 'VALIDATOR_NOT_BONDED',
+  DEPLOY_QUEUE_FULL = 'DEPLOY_QUEUE_FULL',
+  DEPLOY_VERDICT_REJECTED = 'DEPLOY_VERDICT_REJECTED',
+  DEPLOY_VERDICT_EXPIRED = 'DEPLOY_VERDICT_EXPIRED',
+  DEPLOY_VERDICT_FAILED = 'DEPLOY_VERDICT_FAILED',
+  DEPLOY_QUEUE_UNAVAILABLE = 'DEPLOY_QUEUE_UNAVAILABLE',
   DEPLOY_TIMEOUT = 'DEPLOY_TIMEOUT',
   HD_WALLET_ONLY_OPERATION = 'HD_WALLET_ONLY_OPERATION',
   LAST_ACCOUNT_REMOVAL = 'LAST_ACCOUNT_REMOVAL',
@@ -66,16 +76,7 @@ enum CustomErrorCode {
 
 ### Supporting Enums
 
-The values of the `action`, `source`, `operation` and `reason` fields in the tables below come from these exported enums:
-
-- `WalletAction`
-- `ReservationAction`
-- `CorruptedDataSource`
-- `StorageOperation`
-- `ApiSource`
-- `UnknownErrorReason`
-- `StorageMigrationChainViolation`
-- `StorageMigrationInterruptionReason`
+The values of the `action`, `source`, `operation`, `reason` and `violation` fields in the tables below come from these exported enums:
 
 ```ts
 enum ApiSource {
@@ -89,7 +90,54 @@ enum WalletAction {
   SAVE_ACCOUNTS = 'SAVE_ACCOUNTS',
   SUBMIT_DEPLOY = 'SUBMIT_DEPLOY',
 }
+
+enum ReservationAction {
+  ADD = 'ADD',
+  UPDATE = 'UPDATE',
+  REMOVE = 'REMOVE',
+  TRANSFER = 'TRANSFER',
+  DEPLOY = 'DEPLOY',
+  NETWORK_CLEANUP = 'NETWORK_CLEANUP',
+}
+
+enum CorruptedDataSource {
+  ENCRYPTED_SALT = 'the salt of the encrypted payload',
+  ENCRYPTED_IV = 'the initialization vector of the encrypted payload',
+  ENCRYPTED_CONTENT = 'the content of the encrypted payload',
+  WALLET_SECRET = 'the decrypted wallet secret',
+  RESERVATION_DATA = 'the decrypted transaction reservation',
+}
+
+enum StorageOperation {
+  OPEN_DATABASE = 'open the database',
+  CREATE_TABLE = 'create the table',
+  DROP_TABLE = 'drop the table',
+  RUN_TRANSACTION = 'run a transaction on the table',
+  FINISH_TRANSACTION = 'finish an aborted transaction on the table',
+}
+
+enum UnknownErrorReason {
+  STORAGE = 'browser storage did not report a reason',
+  STORAGE_MIGRATION = 'the storage migration did not report a reason',
+  NODE_API = 'node api did not report a reason',
+  GRAPHQL_API = 'graphql api did not report a reason',
+  CRYPTO = 'the crypto engine did not report a reason',
+}
+
+enum StorageMigrationChainViolation {
+  DUPLICATE_VERSION = 'DUPLICATE_VERSION',
+  VERSION_OUT_OF_RANGE = 'VERSION_OUT_OF_RANGE',
+  MISSING_MIGRATION = 'MISSING_MIGRATION',
+}
+
+enum StorageMigrationInterruptionReason {
+  ROLLBACK_FAILED = 'ROLLBACK_FAILED',
+  MIGRATION_NOT_RESUMABLE = 'MIGRATION_NOT_RESUMABLE',
+  MIGRATION_NOT_FOUND = 'MIGRATION_NOT_FOUND',
+}
 ```
+
+The `state` field of `DeployVerdictError` is one of the `Rejected`, `Expired` and `Failed` members of `DeployStatus`.
 
 ## Error Classes
 
@@ -152,10 +200,32 @@ A well-formed keyfile with a wrong password gives `InvalidKeyfilePasswordError`,
 - `DomainClosedError` means the `Client` was closed for good. Create a new one instead of retrying.
 - `OperationsSuspendedError` is thrown while `clearPersistence` or `removeWallet` runs. The operation can be retried after that call finishes.
 - `NetworkBusyError` is thrown when a network is switched, updated or removed while it still has an operation in flight.
-- `DeploySubmissionRejectedError` extends `ApiRequestError` and means the node refused the deploy with a 4xx status. The deploy will not land and its reservation is released.
-- Any other submission failure is a plain `ApiRequestError`, and the deploy may still have been accepted. `isRejectedByServer(error)` applies the same rule.
-- `DeployTimeoutError` means the deploy was not finalized within the watch timeout. It may still be processed by the network.
+- `DeploySubmissionRejectedError` extends `ApiRequestError` and means the node refused the deploy. The deploy will not land and its reservation is released. A bare 4xx answer gives this class itself, and `isRejectedByServer(error)` applies the same rule. When the node names the reason, the error is one of its subclasses (see Deploy Errors).
+- Any other submission failure, or an unexpected acceptance response, is a `DeploySubmissionUnknownError`. It extends `ApiRequestError`, keeps the code `API_REQUEST_FAILED`, carries the `deployId`, and the deploy may still have been accepted.
+- `DeployTimeoutError` means the deploy was not finalized within `DEPLOY_STATUS_POLLING_TIMEOUT` (see [Constants](/wallet-sdk/api-reference/constants/#timeouts)). It may still be processed by the network.
 - `BalanceUnavailableError` means the balance could not be read, which is not the same as a zero balance.
+
+### Deploy Errors
+
+These errors come from the deploy submission and from the verdict that the node gives after the deploy leaves its queue. Every class below except the shared parent carries the `deployId`.
+
+| Class and Code | Status | Extra fields |
+|---|---|---|
+| `DeployAdmissionRefusedError`<br>`DEPLOY_ADMISSION_REFUSED` | 503 | `admissionCode`, `retryable`, `retryAfterMs` |
+| `DeployRefusedError`<br>`DEPLOY_TOO_LARGE` | 413 | `rejectionCode`, `retryable`, `retryAfterMs` |
+| `DeployRefusedError`<br>`DEPLOY_EXPIRED` | 400 | `rejectionCode`, `retryable`, `retryAfterMs` |
+| `DeployRefusedError`<br>`DEPLOY_WINDOW_INVALID` | 400 | `rejectionCode`, `retryable`, `retryAfterMs` |
+| `DeployRefusedError`<br>`VALIDATOR_NOT_BONDED` | 503 | `rejectionCode`, `retryable`, `retryAfterMs` |
+| `DeployQueueRefusedError`<br>`DEPLOY_QUEUE_FULL` | 503 | `queueCode`, `queueCause`, `retryable`, `retryAfterMs` |
+| `DeployQueueRefusedError`<br>`DEPLOY_QUEUE_UNAVAILABLE` | 503 | `queueCode`, `retryable`, `retryAfterMs` |
+| `DeployVerdictError`<br>`DEPLOY_VERDICT_REJECTED`, `DEPLOY_VERDICT_EXPIRED` or `DEPLOY_VERDICT_FAILED` | 422 | `deployId`, `state`, `detail` |
+| `DeploySubmissionUnknownError`<br>`API_REQUEST_FAILED` | 502 | `deployId`, `source`, `operation`, `reason` |
+
+- `DeployRefusalError` is the shared parent of the admission, rejection and queue classes. It extends `DeploySubmissionRejectedError` and adds `deployId`, `retryable: boolean` and `retryAfterMs: number | undefined`, so one `instanceof` check covers every refusal that the node reported with a code. The `deployId`, `retryable` and `retryAfterMs` fields in the table come from it.
+- `DeployAdmissionRefusedError` is thrown when the node answers 503 with `deploy_pool_busy` or `deploy_admission_busy`. The value is in `admissionCode`. The error is always retryable.
+- `DeployRefusedError` maps `rejectionCode` to the error code: `deploy_too_large` to `DEPLOY_TOO_LARGE`, `deploy_expired` to `DEPLOY_EXPIRED`, `invalid_deploy_window` to `DEPLOY_WINDOW_INVALID` and `validator_not_bonded` to `VALIDATOR_NOT_BONDED`. Only `invalid_deploy_window` is retryable.
+- `DeployQueueRefusedError` is thrown on a 503 with `deploy_queue_full`, `node_unavailable` or `deploy_queue_stopped` in `queueCode`. `deploy_queue_full` gives `DEPLOY_QUEUE_FULL`, and it is retryable only when `queueCause` is `deployer_share`. The other two give `DEPLOY_QUEUE_UNAVAILABLE`, which is retryable. `queueCause` is one of `validator`, `validator_idle`, `shard`, `storage` and `deployer_share`. `retryAfterMs` comes from the `Retry-After` header of the answer, when it has one.
+- `DeployVerdictError` extends `CustomError`, not `ApiRequestError`. It reports that the node accepted the deploy but later rejected it (`DEPLOY_VERDICT_REJECTED`), let it expire (`DEPLOY_VERDICT_EXPIRED`) or executed it with a failure (`DEPLOY_VERDICT_FAILED`). In each case the effects did not apply, and `detail` holds the explanation of the node when it gave one.
 
 ### Storage Schema Errors
 
@@ -166,7 +236,7 @@ These errors are thrown while a `Client` is created, before any wallet exists. A
 - When it is `true`, the stored data is untouched, so update the SDK and do not wipe anything.
 - When it is `false`, storage may be partly migrated and has to be restored from an export.
 
-| Class and Code | Status | `isStorageIntact` | Extra fields |
+| Class and Code | Status | isStorageIntact | Extra fields |
 |---|---|---|---|
 | `StorageVersionDowngradeError`<br>`STORAGE_VERSION_DOWNGRADE` | 409 | `true` | `storedVersion`, `supportedVersion` |
 | `StorageMigrationInterruptedError`<br>`STORAGE_MIGRATION_INTERRUPTED` | 409 | `false` | `pendingVersion`, `reason` |
