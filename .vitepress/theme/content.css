@@ -46,14 +46,14 @@
   overflow-x: auto;
 }
 
-/* A scroll box of the content gets a thin bar in the quiet text color. The system bar is 12 px wide with arrow buttons
+/* A scroll box of the content gets a thin bar in the divider color. The system bar is 12 px wide with arrow buttons
    and on the dark theme it is brighter than the text beside it. */
 .vp-doc div[class*='language-'],
 .vp-doc .table-wrap,
 .vp-doc p[tabindex],
 .VPSidebar {
   scrollbar-width: thin;
-  scrollbar-color: var(--vp-c-text-3) transparent;
+  scrollbar-color: var(--vp-c-divider) transparent;
 }
 
 .vp-doc [class*='language-'] > span.lang {
@@ -273,20 +273,17 @@
   text-align: right;
 }
 
-/* On a phone a cell keeps a readable width and the table scrolls, because a table squeezed into 327 px turns the
-   description column into a strip of broken words. A two-column table of short cells still fits without scrolling. */
+/* On a phone the last column, which holds the description or the value, keeps 120 px. A table squeezed into 327 px
+   would otherwise turn it into a strip of broken words, so a wide table scrolls instead. A table that fits at
+   that width does not scroll. */
 @media (max-width: 639px) {
   .vp-doc th,
   .vp-doc td {
     padding: 8px 12px;
   }
 
-  .vp-doc td {
-    min-width: 96px;
-  }
-
   .vp-doc td:last-child {
-    min-width: 160px;
+    min-width: 120px;
   }
 }
 
@@ -464,7 +461,7 @@
 }
 
 /* A screenshot is drawn at its own width. Below 640 px the column is so narrow that the scaled text would shrink to
-   3 to 6 px, so an image keeps its width there and its paragraph scrolls sideways like a code block. A terminal
+   3 to 6 px, so an image keeps a width of 640 to 720 px there and its paragraph scrolls sideways like a code block. A terminal
    screenshot holds a 90-column session in 680 px. The paragraph is a tab stop (config.ts), so the focus ring
    shows where the scroll box is. */
 .vp-doc p:has(> img) {
@@ -487,6 +484,7 @@
 
   .vp-doc p > img:not(.console) {
     min-width: 640px;
+    max-width: 720px;
   }
 
   .vp-doc img.console {
