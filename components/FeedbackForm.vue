@@ -18,7 +18,7 @@
                         <label for="category">
                             Support category
                         </label>
-                        <DropdownList :options="options" @select="selectCategory" />
+                        <DropdownList :options="options" :value="category" @select="selectCategory" />
                     </div>
                     <div class="form-field">
                         <label for="name">
@@ -40,21 +40,19 @@
                         <textarea id="Feedback" v-model="feedback" placeholder="Enter your text" />
                     </div>
                 </fieldset>
+                <div v-if="isRequestErrored" class="error-alert" role="alert">
+                    Something went wrong. Please try again.
+                </div>
                 <div class="submit-btn-container" :class="{ 'gradient-border': isSubmitAvailable }">
                     <button class="submit-button" type="button" :disabled="!isSubmitAvailable || isRequestHandling"
                         @click="sendFeedback">
-                        <SpriteIcon v-if="isRequestHandling" :textIconID="'double-check-icon'" :width="'35px'"
-                            :height="'20px'" />
-                        <span v-else>Submit</span>
+                        {{ isRequestHandling ? 'Loading...' : 'Submit' }}
                     </button>
                 </div>
             </form>
         </div>
         <div class="ready-alert" :class="{ 'hidden': !isRequestSent }">Thank you!
             Our technical support will get in touch with you soon!</div>
-        <div class="error-alert" :class="{ 'hidden': !isRequestErrored }">
-            Something went wrong! Please, try again later
-        </div>
         <div class="feedback-form-launcher" :class="{ 'hidden': isFormDisplayed }">
             <button @click="toggleFormVisibility">
                 <img src="/images/common/asi-feedback-logo.png" alt="feedback" />
@@ -64,7 +62,9 @@
 </template>
 
 <script lang="ts">
-import DropdownList, { OptionType } from './DropdownList.vue';
+import { defineComponent } from 'vue';
+import type {} from '../.vitepress/theme/captchaFetch';
+import DropdownList, { type OptionType } from './DropdownList.vue';
 import { endpoints } from '../utils/constants';
 
 const enum FeedbackCategory {
@@ -80,7 +80,7 @@ const EMAIL_VALIDATION_REGEX: RegExp = new RegExp(
 const MINIMUM_FEEDBACK_LENGTH = 1;
 const COMPLETED_SCREEN_TIMEOUT = 5000;
 
-export default {
+export default defineComponent({
     data() {
         return {
             isRequestHandling: false as boolean,
@@ -126,18 +126,25 @@ export default {
             this.feedback = '';
             this.category = FeedbackCategory.QUESTION;
         },
-        async showError(): Promise<void> {
-            this.isRequestErrored = true;
-            await new Promise(r => setTimeout(r, COMPLETED_SCREEN_TIMEOUT));
-            this.isRequestErrored = false;
-        },
         async showAlert(): Promise<void> {
             this.isRequestSent = true;
             await new Promise(r => setTimeout(r, COMPLETED_SCREEN_TIMEOUT));
             this.isRequestSent = false;
         },
         async sendFeedback(): Promise<void> {
+            if (this.isRequestHandling) {
+                return;
+            }
+
+            this.isRequestHandling = true;
+            this.isRequestErrored = false;
+
             try {
+                const captcha = this.$captcha;
+                if (!captcha?.isReady || !captcha.fetch) {
+                    throw new Error("Feedback request is unavailable");
+                }
+
                 const options: RequestInit = {
                     method: 'POST',
                     mode: 'cors',
@@ -157,23 +164,35 @@ export default {
                         attachment_details: {},
                     })
                 };
-                if (!this.isRequestHandling && this.$captcha.isReady) {
-                    this.isRequestHandling = true;
-                    await this.$captcha?.fetch?.(endpoints.FEEDBACK, options);
+                const response = await captcha.fetch(endpoints.FEEDBACK, options);
+                if (!response.ok) {
+                    throw new Error("Failed to send feedback");
                 }
+
+                const result = await response.json().catch((error: unknown) => {
+                    if (error instanceof SyntaxError) {
+                        return null;
+                    }
+
+                    throw error;
+                });
+
+                if (result?.status === "failed") {
+                    throw new Error("Failed to send feedback");
+                }
+
+                this.resetForm();
                 this.isFormDisplayed = false;
                 await this.showAlert();
             } catch (error) {
-                this.isFormDisplayed = false;
                 console.error("error on feedback request: ", error);
-                await this.showError();
+                this.isRequestErrored = true;
             } finally {
-                this.resetForm();
                 this.isRequestHandling = false;
             }
         }
     }
-}
+});
 </script>
 
 <style scoped>
@@ -207,7 +226,6 @@ export default {
     box-shadow: 0 0 5px var(--vp-c-gray-soft);
 }
 
-.error-alert.hidden,
 .ready-alert.hidden,
 .feedback-form.hidden,
 .feedback-form-launcher.hidden {
@@ -318,10 +336,6 @@ form {
     background-color: var(--vp-c-brand-1);
 }
 
-.submit-button svg {
-    margin: 0 auto;
-}
-
 .submit-button:disabled {
     background-color: var(--vp-c-gray-3);
     color: var(--vp-c-lightgray);
@@ -331,6 +345,16 @@ form {
 
 .submit-button:hover {
     box-shadow: 0 0 10px var(--vp-accent-border);
+}
+
+.dark .submit-btn-container .submit-button:not(:disabled) {
+    color: var(--vp-c-brand-1);
+    background-color: var(--vp-c-brand-soft);
+    box-shadow: inset 0 0 0 1px var(--vp-c-brand-1);
+}
+
+.dark .submit-btn-container .submit-button:not(:disabled):hover {
+    transform: scale(1.01);
 }
 
 .form-field textarea {
@@ -349,7 +373,6 @@ form {
     transition: .3s;
 }
 
-.error-alert,
 .ready-alert {
     width: 200px;
     position: absolute;
@@ -359,16 +382,17 @@ form {
     border-radius: 8px;
     transition: .3s all;
     backdrop-filter: blur(5px);
+
+    color: var(--vp-c-gray-3);
+    background-color: var(--vp-c-brand-1);
 }
 
 .error-alert {
+    margin-bottom: 12px;
+    padding: 10px;
+    border-radius: 8px;
     color: var(--vp-c-danger-3);
     background-color: var(--vp-c-danger-soft);
-}
-
-.ready-alert {
-    color: var(--vp-c-gray-3);
-    background-color: var(--vp-c-green-3);
 }
 
 @media (max-width: 450px) {

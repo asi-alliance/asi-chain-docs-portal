@@ -1,5 +1,6 @@
 import DefaultTheme from "vitepress/theme-without-fonts";
 import FeedbackForm from "../../components/FeedbackForm.vue";
+import { endpoints } from "../../utils/constants";
 import Steps from "../../components/Steps.vue";
 import CardGrid from "../../components/CardGrid.vue";
 import DocCard from "../../components/DocCard.vue";
@@ -24,7 +25,7 @@ export default {
     extends: DefaultTheme,
     Layout: () => {
         return h(DefaultTheme.Layout, null, {
-            "layout-top": () => h(FeedbackForm),
+            "layout-top": () => endpoints.FEEDBACK ? h(FeedbackForm) : null,
             // The default 404 has a quote and a button, and no sidebar to find a section in.
             "not-found": () => h(NotFound),
             // Definitions of glossary terms open in a card next to the term.
