@@ -12,15 +12,11 @@ The admin HTTP port `40405` and the `/metrics` path are for the operator only. D
 
 ## ASIb
 
-ASIb is the ERC-20 token that stands for ASI on the bridge. It exists on Base Sepolia and on Ethereum Sepolia at the same contract address, and it has 18 decimals, like ASI. When ASI moves to one of these networks, the bridge pays out ASIb from its vault there, and when ASIb moves back, the bridge pays out ASI from the vault on ASI:Chain. See [Bridge](/bridge/#networks-and-assets).
+ASIb is the ERC-20 token that stands for ASI on the bridge. It exists on Ethereum Sepolia, and it has 18 decimals, like ASI. When ASI moves to Ethereum Sepolia, the bridge pays out ASIb from its vault there, and when ASIb moves back, the bridge pays out ASI from the vault on ASI:Chain. See [Bridge](/bridge/#networks-and-assets).
 
 ## Atomic Units
 
 Atomic units are the smallest part of the token. 1 ASI is 10^18 atomic units, and node commands take amounts in this unit. See [Token Amounts](/reference/token-amounts/).
-
-## Base Sepolia
-
-Base Sepolia is the test network of Base, an Ethereum layer 2 network. Its chain ID is `84532`, and it is one of the two Ethereum networks that the bridge connects to ASI:Chain, the other being [Ethereum Sepolia](#ethereum-sepolia). See [Bridge](/bridge/#networks-and-assets).
 
 ## Bond
 
@@ -36,7 +32,7 @@ A bootstrap node is the node that a new node contacts first to find the other pe
 
 ## Bridge
 
-The bridge moves ASI between ASI:Chain TestNet and two Ethereum test networks, Base Sepolia and Ethereum Sepolia. It locks the amount in a vault on the source network, and after the oracles confirm the lock, it pays out the same amount from the vault on the destination network. See [Bridge](/bridge/).
+The bridge moves ASI between ASI:Chain TestNet and Ethereum Sepolia, a test network of Ethereum. It locks the amount in a vault on the source network, and after the oracles confirm the lock, it pays out the same amount from the vault on the destination network. See [Bridge](/bridge/).
 
 ## Bridge Vault
 
@@ -64,7 +60,7 @@ An epoch is a fixed number of blocks. Bonds, withdrawals and payouts take effect
 
 ## Ethereum Sepolia
 
-Ethereum Sepolia is a test network of Ethereum. Its chain ID is `11155111`, and its key in the Bridge API is `sepolia`. The bridge connects it to ASI:Chain, next to [Base Sepolia](#base-sepolia). See [Bridge](/bridge/#networks-and-assets).
+Ethereum Sepolia is a test network of Ethereum. Its chain ID is `11155111`, and its key in the Bridge API is `sepolia`. The bridge connects it to ASI:Chain. See [Bridge](/bridge/#networks-and-assets).
 
 ## Exploratory Deploy
 
