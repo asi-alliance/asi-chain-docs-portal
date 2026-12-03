@@ -1,10 +1,10 @@
 # Token Amounts
 
-ASI has 18 decimal places, so 1 ASI is 1,000,000,000,000,000,000 atomic units. The wallet takes amounts in ASI, while the [Wallet CLI](/cli/usage/) takes atomic units. This page shows how to convert ASI to atomic units and how to keep amounts exact in code. The CLI prints atomic units as `dust`.
+ASI has 18 decimal places, so 1 ASI is 1,000,000,000,000,000,000 atomic units. The wallet takes amounts in ASI, while the [Wallet CLI](/cli/usage/) takes atomic units. This page shows how to convert ASI to atomic units and how to keep amounts exact in code. The CLI prints atomic units as [`dust`](/reference/glossary/#dust).
 
 ## Fees
 
-A deploy pays for its work in phlo ([definition](/reference/glossary/#phlo)). The fee is the phlo used multiplied by the phlo price, and the price is in atomic units of ASI per phlo. ASI:Chain TestNet sets these values:
+A deploy pays for its work in [phlo](/reference/glossary/#phlo). The fee is the phlo used multiplied by the phlo price, and the price is in atomic units of ASI per phlo. ASI:Chain TestNet sets these values:
 
 | Setting | Value |
 |---|---|
@@ -17,7 +17,7 @@ A deploy pays for its work in phlo ([definition](/reference/glossary/#phlo)). Th
 
 ## Faucet Amount
 
-The TestNet faucet sends 100 ASI (`100000000000000000000` atomic units) per request. It refuses an address whose balance is 20,000 ASI or more. `GET https://faucet.testnet.asichain.io/api/config` returns both values. See [Faucet](/faucet/usage/).
+The TestNet faucet sends 100 ASI (`100000000000000000000` atomic units) per request. It refuses an address whose balance is 20,000 ASI or more. `GET https://faucet.testnet.asichain.io/api/config` returns both values. See [Faucet](/faucet/usage/#rules).
 
 ## Convert ASI and Atomic Units
 
@@ -32,7 +32,7 @@ One ASI is 10^18 atomic units. Convert with integer arithmetic. Reject input wit
 | `1.000000000000000001` | `1000000000000000001` |
 | `10` | `10000000000000000000` |
 
-One atomic unit is `0.000000000000000001` ASI. For example, the raw amount `1500000000000000000` represents `1.5` ASI.
+The raw amount `1500000000000000000` represents `1.5` ASI.
 
 ## Keep Amounts Exact
 
@@ -57,9 +57,9 @@ console.log(JSON.stringify({ amount: atomic.toString() })); // {"amount":"100000
 console.log(BigInt(Number(raw))); // 1000000000000000000n, the last digit is lost
 ```
 
-`JSON.stringify` throws a `TypeError` on a `bigint`, so convert it to a string first. Format each history record with the decimals it was recorded with. Show a balance that cannot be loaded as unknown, never as zero.
+`JSON.stringify` throws a `TypeError` on a `bigint`, so convert it to a string first. Format each history record with the decimals it was recorded with.
 
-## Check the Network Configuration
+## Node Token Flags
 
 A [Rust node](/nodes/image/) reports its token in `GET /api/status`, for example `curl -s https://rpc.testnet.asichain.io/api/status`, in these fields:
 
@@ -85,5 +85,5 @@ The token values are fixed at genesis. A node that joins a network needs the val
 <DocCard title="Functions" href="/wallet-sdk/api-reference/functions/">Convert amounts between ASI and atomic units</DocCard>
 <DocCard title="Wallet CLI" href="/cli/usage/">Raw amounts for the send command</DocCard>
 <DocCard title="Node Image" href="/nodes/image/">Run the Rust node from its image</DocCard>
-<DocCard title="Container Images" href="/reference/container-images/">The published images and where to find their tags</DocCard>
+<DocCard title="Container Images" href="/reference/container-images/">The published images and their tags</DocCard>
 </CardGrid>

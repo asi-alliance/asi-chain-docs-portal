@@ -17,9 +17,9 @@ Find the ASI:Chain TestNet addresses and the network settings that the wallet, t
 |---|---|
 | HTTP API for reading ([observer](/reference/glossary/#observer)) | `https://rpc.testnet.asichain.io` |
 | HTTP API for deploys ([validator](/reference/glossary/#validator)) | `https://rpc.testnet.asichain.io/validator` |
-| Indexer GraphQL | `https://explorer.testnet.asichain.io/v1/graphql` |
+| [Indexer](/reference/glossary/#indexer) GraphQL | `https://explorer.testnet.asichain.io/v1/graphql` |
 | Indexer GraphQL subscriptions | `wss://explorer.testnet.asichain.io/v1/graphql` |
-| Indexer HTTP | `https://explorer.testnet.asichain.io/api/` |
+| Indexer HTTP | `https://explorer.testnet.asichain.io/api/indexer` |
 | Faucet API | `https://faucet.testnet.asichain.io/api` |
 | Bridge API | `https://bridge.testnet.asichain.io/bridge-api/api/v2` |
 
@@ -34,14 +34,14 @@ curl -s https://rpc.testnet.asichain.io/validator/api/status
 
 | Setting | Value |
 |---|---|
-| Network ID | `ASItestnet` |
-| Shard | `root` |
+| [Network ID](/reference/glossary/#network-id) | `ASItestnet` |
+| [Shard name](/reference/glossary/#shard-name) | `root` |
 | Token | ASI, 18 decimal places |
 | Minimum phlo price | `100000000000` atomic units of ASI per [phlo](/reference/glossary/#phlo) |
 | Phlo limit per deploy | 20,000,000 |
-| Deploy lifespan | 300 blocks |
-| Epoch length | 10 blocks, `GET /api/epoch` returns it |
-| Bootstrap | `rnode://4cadd9886def799dae30129419dd9fbd15da5dad@bootstrap.p2p.testnet.asichain.io?protocol=40400&discovery=40404` |
+| [Deploy](/reference/glossary/#deploy) lifespan | 300 blocks |
+| [Epoch](/reference/glossary/#epoch) length | 10 blocks, `GET /api/epoch` returns it |
+| [Bootstrap URI](/reference/glossary/#bootstrap-uri) | `rnode://4cadd9886def799dae30129419dd9fbd15da5dad@bootstrap.p2p.testnet.asichain.io?protocol=40400&discovery=40404` |
 | Node image | See [Container Images](/reference/container-images/) |
 
 The fees are explained on [Token Amounts](/reference/token-amounts/#fees), and the node image command is on [Container Images](/reference/container-images/).

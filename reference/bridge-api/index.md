@@ -8,7 +8,7 @@ The Bridge API is a read-only HTTP API of the [bridge](/bridge/). It publishes t
 https://bridge.testnet.asichain.io/bridge-api/api/v2
 ```
 
-Every response is JSON in one envelope. A successful response has `"success": true` and the payload in `data`. An error has `"success": false` and an `error` object with a `code` and a `message`. Both carry `meta.timestamp` in milliseconds.
+Every response is JSON in one envelope. A successful response has `"success": true` and the payload in `data`. An error has `"success": false` and an `error` object with a `code` and a `message`. Both carry `meta.timestamp` in milliseconds, except the answer to an unknown path.
 
 | Path | Returns |
 |---|---|
@@ -72,7 +72,7 @@ The response is one long line. This is its main content, with the addresses, lon
 }
 ```
 
-Each entry of `chains` describes one network.
+Each entry of `chains` describes one network. The response can list more networks and routes than this excerpt, so use the entries whose `key` you need.
 
 | Field | Meaning |
 |---|---|
@@ -84,7 +84,7 @@ Each entry of `chains` describes one network.
 | `rpcUrl` | JSON-RPC endpoint of the EVM network |
 | `bridgeUri`, `endpointUri`, `vaultAddress` | Bridge, endpoint and vault contracts on ASI:Chain, as registry names |
 | `bridgeAddress`, `endpointAddress`, `vaultAddress` | Bridge, endpoint and vault contracts on the EVM network |
-| `tokenAddress` | The [ASIb](/reference/glossary/#asib) token contract on the EVM network. |
+| `tokenAddress` | The [ASIb](/reference/glossary/#asib) token contract on the EVM network |
 
 Other fields of a chain, such as `endpointId`, `sourceAppId` and `destinationAppId`, are identifiers that the bridge uses between its contracts, and a client does not need them to send a transfer.
 

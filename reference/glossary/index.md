@@ -1,6 +1,6 @@
 # Glossary
 
-Short definitions of the terms on the node and bridge pages, with links to the pages that explain them in more detail.
+Short definitions of the terms used across the ASI:Chain documentation, with links to the pages that explain them.
 
 ## Active Validator
 
@@ -36,7 +36,7 @@ The bridge moves ASI between ASI:Chain TestNet and Ethereum Sepolia, a test netw
 
 ## Bridge Vault
 
-A bridge vault is the contract that holds the funds locked by the bridge. Each network has one. A lock puts the amount into the vault of the source network, and a payout takes it from the vault of the destination network. The bridge itself holds these funds. The vault is not the same thing as the vault address of an account. See [How a Transfer Works](/bridge/#how-a-transfer-works).
+A bridge vault is the contract that holds the funds locked by the bridge. Each network has one. A lock puts the amount into the vault of the source network, and a payout takes it from the vault of the destination network. The vault is not the same thing as the vault address of an account. See [How a Transfer Works](/bridge/#how-a-transfer-works).
 
 ## CBC Casper
 
@@ -52,7 +52,11 @@ A deploy is a signed program that you send to the chain. It runs in a block and 
 
 ## Deploy ID
 
-The deploy ID is the signature of a deploy, in hex. The node returns it when it accepts the deploy, and the wallet and the faucet show it. You can look the transfer up by it in the explorer, and you keep it to check the result before you send again.
+The deploy ID is the signature of a deploy, in hex. The node returns it when it accepts the deploy, and the wallet and the faucet show it. Look the deploy up by it in the explorer, and keep it to check the result before you send again.
+
+## Dust
+
+Dust is the name that the Wallet CLI uses for an amount in atomic units. In a Bridge API quote, `dust` is the remainder of an amount that the bridge cannot move because of precision. See [Token Amounts](/reference/token-amounts/).
 
 ## Epoch
 
@@ -65,6 +69,10 @@ Ethereum Sepolia is a test network of Ethereum. Its chain ID is `11155111`, and 
 ## Exploratory Deploy
 
 An exploratory deploy runs a program against the current state and returns the result. Nothing is written to the chain.
+
+## Faucet
+
+The faucet is the TestNet service that sends test ASI to an address. It refuses an address whose balance is at or above its limit. See [Faucet](/faucet/usage/).
 
 ## Finalized Block
 
@@ -82,6 +90,10 @@ Genesis is the first block of a shard. It fixes the starting balances, the first
 
 The genesis ceremony is the start of a new shard, when one node builds the genesis block and the other genesis validators approve it. See [Node Startup](/architecture/state-diagrams/startup/).
 
+## GraphQL
+
+GraphQL is the query language of the indexer API. The explorer and the wallet read blocks and transaction history from it. See [Network Endpoints](/reference/endpoints/).
+
 ## gRPC and HTTP API
 
 A node answers requests on two interfaces.
@@ -90,6 +102,10 @@ A node answers requests on two interfaces.
 - HTTP on port `40403` serves `/api/status` and `/api/ready`.
 
 See [Default Container Ports](/nodes/image/#default-container-ports).
+
+## Hasura
+
+Hasura is the service that exposes the indexer database as a GraphQL API. See [Data Flow](/architecture/data-flow/).
 
 ## Healthcheck
 
@@ -107,6 +123,10 @@ The indexer copies blocks from a node into PostgreSQL. Hasura serves that databa
 
 A joining node is a new node that connects to a running shard through its bootstrap node. It first catches up with the chain and is not a validator until it is bonded. See [Shard and Node Roles](/nodes/roles/).
 
+## Kademlia
+
+Kademlia is the algorithm that a node uses to discover peers. Discovery runs on port `40404`. See [Default Container Ports](/nodes/image/#default-container-ports).
+
 ## Message GUID
 
 The message GUID is the identifier of one bridge transfer. You use it to read the status of the transfer from the Bridge API. See [Read the Status of a Transfer](/reference/bridge-api/#read-the-status-of-a-transfer).
@@ -115,7 +135,7 @@ The message GUID is the identifier of one bridge transfer. You use it to read th
 
 The native token is the coin of the shard. Its name, symbol and number of decimals are set at genesis. For ASI, the node needs these flags:
 
-```text
+```bash
 --native-token-name ASI --native-token-symbol ASI --native-token-decimals 18
 ```
 
@@ -147,11 +167,11 @@ A peer is another node that your node is connected to. The `peers` field of `/ap
 
 ## Phlo
 
-Phlo is the unit that a deploy spends to run, like gas. A deploy sets a limit and a price per phlo, and the sender pays `phlo_limit * phlo_price` in tokens.
+Phlo is the unit that a deploy spends to run, like gas. A deploy sets a limit and a price per phlo. The sender pays the phlo used multiplied by the price, which is at most `phlo_limit * phlo_price`.
 
 ## Private Key
 
-The private key (`private_key.hex`) signs your actions and proves control of the funds. It must stay secret.
+The private key signs your actions and proves control of the funds. It must stay secret.
 
 ## Propose
 
@@ -159,7 +179,7 @@ To propose is to create the next block from the pending deploys. Only a bonded v
 
 ## Public Key
 
-The public key is the half of the key pair that identifies the validator.
+The public key is the half of a key pair that identifies its owner. You can share it.
 
 ## Quarantine
 
@@ -195,4 +215,4 @@ A validator is a node that creates blocks and takes part in consensus. It needs 
 
 ## Vault Address
 
-The vault address is your ASI address, the one that you give the faucet or a sender. The node calls the account that holds a balance a vault, and a vault holds the token balance of a key. The address is derived from the public key, begins with `1111` and is the address that you fund.
+The vault address is your ASI address, the one that you give the faucet or a sender. It is derived from the public key and begins with `1111`.
