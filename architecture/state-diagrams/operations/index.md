@@ -39,7 +39,7 @@ A block from a peer passes these checks in order. A block that fails a check is 
 
 <Diagram name="block-validation" caption="The checks a block from a peer passes in order, and the points where it is rejected or buffered." />
 
-Voting is not a separate step. A validator endorses blocks by listing them in the justifications of its next block, and finalization is computed from the DAG by the clique [oracle](/reference/glossary/#oracle), so every node reaches it on its own.
+Voting is not a separate step. A validator endorses blocks by listing them in the justifications of its next block, and finalization is computed from the DAG by the clique oracle, so every node reaches it on its own.
 
 ## Connection Loss
 
