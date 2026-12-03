@@ -1,9 +1,10 @@
 <template>
-    <div class="asi-topic-columns">
+    <nav class="asi-index" :aria-label="label">
         <slot />
-    </div>
+    </nav>
 </template>
 
 <script setup lang="ts">
-// Lays out `<TopicIndex>` blocks in two columns, one under the other below 640 px.
+// The panel of the index under the lead: its `<TopicIndex>` groups stand side by side, one under the other below 640 px.
+withDefaults(defineProps<{ label?: string }>(), { label: "Topics" });
 </script>

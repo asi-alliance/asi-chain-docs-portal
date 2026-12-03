@@ -1,10 +1,10 @@
 # Troubleshooting
 
-Find your symptom below, check it and apply the fix. For the wallet and the faucet, open the first group. For a node, open the second one.
+Find your symptom, run its checks and apply the fix.
 
-<TopicColumns>
+<TopicColumns label="Symptoms">
 
-<TopicIndex title="Wallet and Faucet">
+<TopicIndex title="Wallet and Faucet" icon="wallet">
 
 - [Wallet Does Not Show the Balance](#wallet-does-not-show-the-balance)
 - [The Faucet Refuses My Address](#the-faucet-refuses-my-address)
@@ -13,7 +13,7 @@ Find your symptom below, check it and apply the fix. For the wallet and the fauc
 
 </TopicIndex>
 
-<TopicIndex title="Node">
+<TopicIndex title="Node" icon="server">
 
 - [Image Pull or Startup Fails](#image-pull-or-startup-fails)
 - [No Peer Connection](#no-peer-connection)

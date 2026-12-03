@@ -1,5 +1,5 @@
 <template>
-    <section class="asi-panel" :class="{ 'asi-panel-topic': icon }" :style="style">
+    <section class="asi-panel" :class="icon ? 'asi-panel-topic' : 'asi-panel-card'" :style="style">
         <slot />
     </section>
 </template>

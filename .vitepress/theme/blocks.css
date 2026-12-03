@@ -500,27 +500,13 @@
   margin-bottom: 0;
 }
 
-.vp-doc .asi-panel > h2,
-.vp-doc .asi-panel > h3:first-child {
+/* The type scale of the help pages rests on the 16 px body text: a topic title 24 px, a card title 20 px,
+   a question 19 px, the Check and Fix labels 15 px bold monospace in their own column. Smaller steps make the
+   headings sink into the text, which the user rejected on 03.12.2026. */
+.vp-doc .asi-panel > h2 {
   margin: 0 0 16px;
   padding-top: 0;
   border-top: 0;
-}
-
-.vp-doc .asi-panel > h4 {
-  margin: 24px 0 8px;
-  font-family: var(--asi-font-heading);
-  font-size: 15px;
-}
-
-/* Fix starts below a thin line, so a card reads as two parts: what to check and what to do. */
-.vp-doc .asi-panel > h4:not(:first-of-type) {
-  padding-top: 20px;
-  border-top: 1px solid var(--vp-c-divider);
-}
-
-.vp-doc .asi-panel > h4:first-of-type {
-  margin-top: 16px;
 }
 
 /* The icon is the 24 px green square of the sidebar group titles. */
@@ -554,20 +540,21 @@
   mask: var(--asi-panel-icon) center / contain no-repeat;
 }
 
-/* A question is plain text weight 600, not the monospace heading font, and the first one sits right under
-   the title. */
+/* A question is the body font at weight 600, so it differs from the monospace topic title, and a thin line
+   parts it from the answer above. */
 .vp-doc .asi-panel-topic > h3 {
   margin: 0;
-  padding: 16px 0 4px;
+  padding: 20px 0 6px;
   border-top: 1px solid var(--vp-c-divider);
   font-family: var(--vp-font-family-base);
-  font-size: 17px;
+  font-size: 19px;
   line-height: 28px;
   font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 .vp-doc .asi-panel-topic > h2 + h3 {
-  padding-top: 0;
+  padding-top: 4px;
   border-top: 0;
 }
 
@@ -575,57 +562,211 @@
 .vp-doc .asi-panel-topic > ul,
 .vp-doc .asi-panel-topic > ol,
 .vp-doc .asi-panel-topic > div[class*='language-'] {
-  margin: 4px 0 16px;
+  margin: 4px 0 20px;
 }
 
 .vp-doc .asi-panel-topic > :last-child {
   margin-bottom: 0;
 }
 
-/* Index of links under the lead: plain links with gaps, wrapping on a narrow screen. */
-.vp-doc .asi-topic-index ul {
+/* A symptom card: the title across the card, then Check and Fix as labels in a left column with their text
+   on the right. Every child but a label goes to the right column; the grid places each label on the row of
+   the first block after it, so a label always sits level with the start of its part. */
+.vp-doc .asi-panel-card {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+}
+
+.vp-doc .asi-panel-card > * {
+  grid-column: 2;
+  margin: 0 0 16px;
+}
+
+.vp-doc .asi-panel-card > h3 {
+  grid-column: 1 / -1;
+  margin: 0 0 20px;
+  padding-top: 0;
+  border-top: 0;
+  font-size: 20px;
+  line-height: 28px;
+}
+
+.vp-doc .asi-panel-card > h4 {
+  grid-column: 1;
+  margin: 0;
+  padding-right: 16px;
+  font-family: var(--asi-font-heading);
+  font-size: 15px;
+  line-height: 28px;
+  font-weight: 700;
+}
+
+.vp-doc .asi-panel-card > h4:not(:first-of-type),
+.vp-doc .asi-panel-card > h4:not(:first-of-type) + * {
+  margin-top: 12px;
+}
+
+.vp-doc .asi-panel-card > :last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 640px) {
+  .vp-doc .asi-panel-card {
+    display: block;
+  }
+
+  .vp-doc .asi-panel-card > h4 {
+    margin: 20px 0 8px;
+  }
+
+  .vp-doc .asi-panel-card > h4:not(:first-of-type) {
+    padding-top: 16px;
+    border-top: 1px solid var(--vp-c-divider);
+  }
+}
+
+/* The index under the lead is one panel. Its groups stand side by side with a line between them, and each
+   link is a full-width row of at least 44 px with a chevron, so the targets line up and are easy to hit. */
+.vp-doc .asi-index {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  margin: 28px 0 8px;
+  overflow: hidden;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: var(--ds-r-md);
+  background-color: var(--vp-c-bg-soft);
+}
+
+.vp-doc .asi-index-group + .asi-index-group {
+  border-left: 1px solid var(--vp-c-divider);
+}
+
+.vp-doc .asi-index-title {
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px 24px;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--vp-c-divider);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+
+.vp-doc .asi-index-icon {
+  position: relative;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background-color: var(--vp-c-brand-soft);
+}
+
+.vp-doc .asi-index-icon::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  background-color: var(--vp-c-brand-1);
+  -webkit-mask: var(--asi-panel-icon) center / contain no-repeat;
+  mask: var(--asi-panel-icon) center / contain no-repeat;
+}
+
+.vp-doc .asi-index ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.vp-doc .asi-topic-index li,
-.vp-doc .asi-topic-index li + li {
-  margin: 0;
-}
-
-.vp-doc .asi-topic-index {
-  margin: 24px 0 8px;
-}
-
-.vp-doc .asi-topic-index-title {
-  margin: 0 0 4px;
-  font-size: 14px;
-  line-height: 24px;
-  font-weight: 600;
-  color: var(--vp-c-text-2);
-}
-
-.vp-doc .asi-topic-columns {
+/* One group without a title (the FAQ topics) fills two columns row by row, so the rows of both columns line up. */
+.vp-doc .asi-index-group:only-child ul {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px 32px;
-  margin: 24px 0 8px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
 
-.vp-doc .asi-topic-columns .asi-topic-index {
+.vp-doc .asi-index-group:only-child li:nth-child(odd) {
+  border-right: 1px solid var(--vp-c-divider);
+}
+
+.vp-doc .asi-index li,
+.vp-doc .asi-index li + li {
   margin: 0;
 }
 
-.vp-doc .asi-topic-columns .asi-topic-index ul {
-  flex-direction: column;
+.vp-doc .asi-index li + li {
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+.vp-doc .asi-index-group:only-child li:nth-child(2) {
+  border-top: 0;
+}
+
+.vp-doc .asi-index a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 16px;
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 500;
+  color: var(--vp-c-text-1);
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.vp-doc .asi-index a::after {
+  content: '';
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background-color: var(--vp-c-text-3);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: background-color 0.15s ease;
+}
+
+.vp-doc .asi-index a:hover {
+  background-color: var(--asi-hover-fill);
+  color: var(--vp-c-brand-1);
+}
+
+.vp-doc .asi-index a:hover::after {
+  background-color: var(--vp-c-brand-1);
+}
+
+.vp-doc .asi-index a:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vp-doc .asi-index a,
+  .vp-doc .asi-index a::after {
+    transition: none;
+  }
 }
 
 @media (max-width: 640px) {
-  .vp-doc .asi-topic-columns {
-    grid-template-columns: 1fr;
+  .vp-doc .asi-index {
+    grid-auto-flow: row;
+  }
+
+  .vp-doc .asi-index-group + .asi-index-group {
+    border-left: 0;
+    border-top: 1px solid var(--vp-c-divider);
+  }
+
+  .vp-doc .asi-index-group:only-child ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vp-doc .asi-index-group:only-child li:nth-child(odd) {
+    border-right: 0;
+  }
+
+  .vp-doc .asi-index-group:only-child li:nth-child(2) {
+    border-top: 1px solid var(--vp-c-divider);
   }
 }

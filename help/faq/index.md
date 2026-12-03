@@ -2,6 +2,8 @@
 
 Answers to common questions about TestNet tokens, wallets, the faucet, the explorer, nodes and the Wallet CLI.
 
+<TopicColumns>
+
 <TopicIndex>
 
 - [Getting Started](#getting-started)
@@ -13,6 +15,8 @@ Answers to common questions about TestNet tokens, wallets, the faucet, the explo
 - [Bridge](#bridge)
 
 </TopicIndex>
+
+</TopicColumns>
 
 <Panel icon="rocket">
 
@@ -154,11 +158,13 @@ The bridge moves ASI between ASI:Chain TestNet and Ethereum Sepolia. The [Bridge
 
 For wallet, faucet and node problems, start with [Troubleshooting](/help/troubleshooting/). Use the feedback form, the round button in the bottom right corner of a page, for questions and bug reports. You can also open an issue in the repository of the component:
 
-- [github.com/asi-alliance/asi-chain-wallet](https://github.com/asi-alliance/asi-chain-wallet) for the wallet
-- [github.com/asi-alliance/asi-chain-explorer](https://github.com/asi-alliance/asi-chain-explorer) for the explorer
-- [github.com/asi-alliance/asi-chain-faucet](https://github.com/asi-alliance/asi-chain-faucet) for the faucet
-- [github.com/asi-alliance/asi-chain-wallet-cli](https://github.com/asi-alliance/asi-chain-wallet-cli) for the Wallet CLI
-- [github.com/asi-alliance/asi-chain-docs-portal](https://github.com/asi-alliance/asi-chain-docs-portal) for this documentation
+| Component | Repository |
+|---|---|
+| Wallet | [github.com/asi-alliance/asi-chain-wallet](https://github.com/asi-alliance/asi-chain-wallet) |
+| Explorer | [github.com/asi-alliance/asi-chain-explorer](https://github.com/asi-alliance/asi-chain-explorer) |
+| Faucet | [github.com/asi-alliance/asi-chain-faucet](https://github.com/asi-alliance/asi-chain-faucet) |
+| Wallet CLI | [github.com/asi-alliance/asi-chain-wallet-cli](https://github.com/asi-alliance/asi-chain-wallet-cli) |
+| This documentation | [github.com/asi-alliance/asi-chain-docs-portal](https://github.com/asi-alliance/asi-chain-docs-portal) |
 
 ## Next Steps
 
