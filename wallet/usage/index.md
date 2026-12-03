@@ -60,7 +60,7 @@ The **Wallet** page is the dashboard. It shows the selected account, its balance
 ![The Wallet page with the selected account, its balance and address, and the Send and Receive buttons.](/images/wallet/dashboard.light.webp){.light-only width=900 height=592}
 ![The Wallet page with the selected account, its balance and address, and the Send and Receive buttons.](/images/wallet/dashboard.dark.webp){.dark-only width=900 height=592}
 
-The menu has the pages **Wallet**, **Send**, **Receive**, **Accounts**, **Transactions**, **Deploy** and **Network Settings**, and a **Bridge** page described in [Bridge](/bridge/).
+The menu has the pages **Wallet**, **Send**, **Receive**, **Accounts**, **Transactions**, **Deploy**, **Network Settings** and **Bridge**.
 
 The menu also has **Explorer** and **Faucet**, which open the block explorer and the faucet in a new tab.
 

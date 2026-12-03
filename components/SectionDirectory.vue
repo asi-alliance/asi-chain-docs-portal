@@ -55,7 +55,7 @@ const { theme } = useData();
 
 const about: Record<string, string> = {
     "/quick-start/": "What ASI:Chain is and how to get your first test tokens",
-    "/use/": "Create an account, get test tokens, follow transfers and use the bridge",
+    "/use/": "Create an account, get test tokens, follow transfers and learn how the bridge works",
     "/nodes/": "Run a Rust observer or validator from the published images",
     "/build/": "Build apps and scripts with the Wallet SDK or CLI",
     "/reference/": "Addresses, the Bridge API, container images, token amounts, links and terms",
