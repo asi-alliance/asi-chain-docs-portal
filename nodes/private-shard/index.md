@@ -1,6 +1,6 @@
 # Set Up a Private Shard
 
-Start a shard of your own on one machine with one validator and a read-only node, then add a second validator. The shard has its own genesis and is not connected to ASI:Chain TestNet.
+Start a shard of your own on one machine with one validator and a read-only node, then add a second validator. The shard has its own [genesis](/reference/glossary/#genesis) and is not connected to ASI:Chain TestNet.
 
 ::: info Terminal
 The commands are written for bash.
