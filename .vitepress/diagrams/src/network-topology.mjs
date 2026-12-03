@@ -2,7 +2,7 @@
 export default {
   kind: 'flow',
   title: 'Network topology',
-  desc: 'Wallet, SDK, Wallet CLI and the faucet call a validator over HTTP 40403 and gRPC 40401 by default. The bootstrap peer, validator and read-only node connect to each other over TCP 40400 and 40404. The indexer calls the validator and writes to PostgreSQL. Hasura reads PostgreSQL and serves GraphQL to the explorer, wallet, SDK and Wallet CLI.',
+  desc: 'Wallet, SDK, Wallet CLI and the faucet call a node over HTTP 40403 and gRPC 40401 by default. The bootstrap peer, validator and read-only node connect to each other over TCP 40400 and 40404. The indexer calls a node and writes to PostgreSQL. Hasura reads PostgreSQL and serves GraphQL to the explorer, wallet, SDK and Wallet CLI.',
   legend: true,
   opts: { colGaps: [92, 62, 62], rowGaps: [60, 70], labelWrap: 12 },
   groups: [
