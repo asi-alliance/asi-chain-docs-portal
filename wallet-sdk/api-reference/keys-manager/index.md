@@ -103,7 +103,10 @@ Returns `Promise<Bip44Path>`.
 ### getPrivateDataFromSeed()
 
 ```ts
-static getPrivateDataFromSeed(seed: Uint8Array, path: Bip44Path): Promise<IHDWalletPrivateKeyDataFromSeed>
+static getPrivateDataFromSeed(
+  seed: Uint8Array,
+  path: Bip44Path
+): Promise<IHDWalletPrivateKeyDataFromSeed>
 ```
 
 Derives the private key at `path` from a BIP-39 seed.

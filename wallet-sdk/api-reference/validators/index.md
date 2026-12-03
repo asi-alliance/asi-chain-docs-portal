@@ -34,15 +34,18 @@ import {
 ### validateAccountName()
 
 ```ts
-validateAccountName(name: string, maxLength?: number): { isValid: boolean; error?: string }
+validateAccountName(
+  name: string,
+  maxLength?: number
+): { isValid: boolean; error?: string }
 ```
 
 Checks a wallet or account name. `maxLength` defaults to `30`.
 
 These characters are forbidden: `<`, `>`, `:`, `"`, `/`, `\`, `|`, `?` and `*`.
 
-| Check | `error` |
-|-------|---------|
+| Check | Error |
+|-------|-------|
 | Empty or whitespace only | `Account name is required` |
 | Longer than `maxLength` | `Account name must be <maxLength> characters or less` |
 | Contains a forbidden character | `Account name contains invalid characters` |
@@ -59,16 +62,16 @@ validateAddress(address: string): AddressValidationResult
 
 `AddressValidationErrorCode` is an enum exported from the package root, and its member values equal their names.
 
-| Step | `errorCode` | Passes When |
-|------|-------------|-------|
-| 1 | `INVALID_PREFIX` | The address starts with `1111`. |
-| 2 | `INVALID_LENGTH` | The length is from 50 to 54 characters. |
-| 3 | `INVALID_ALPHABET` | Only letters and digits. |
-| 4 | `INVALID_BASE58` | No `0`, `O`, `I` or `l`. |
-| 5 | `INVALID_HEX_LENGTH` | The decoded bytes are 80 hex characters long (72 of payload and 8 of checksum). |
-| 6 | `NON_CANONICAL` | Encoding the decoded bytes again gives the same address. |
-| 7 | `INVALID_CHAIN_PREFIX` | The payload starts with the ASI chain prefix. |
-| 8 | `INVALID_CHECKSUM` | The first 8 hex characters of the Blake2b-256 hash of the payload equal the checksum. |
+| Step | Check Passes When | `errorCode` on Failure |
+|------|-------------------|------------------------|
+| 1 | The address starts with `1111`. | `INVALID_PREFIX` |
+| 2 | The length is from 50 to 54 characters. | `INVALID_LENGTH` |
+| 3 | Only letters and digits. | `INVALID_ALPHABET` |
+| 4 | No `0`, `O`, `I` or `l`. | `INVALID_BASE58` |
+| 5 | The decoded bytes are 80 hex characters long (72 of payload and 8 of checksum). | `INVALID_HEX_LENGTH` |
+| 6 | Encoding the decoded bytes again gives the same address. | `NON_CANONICAL` |
+| 7 | The payload starts with the ASI chain prefix. | `INVALID_CHAIN_PREFIX` |
+| 8 | The first 8 hex characters of the Blake2b-256 hash of the payload equal the checksum. | `INVALID_CHECKSUM` |
 
 ### isAddress()
 
@@ -110,7 +113,10 @@ validateNodeApiProfile(profile: unknown): { isValid: boolean; error?: string }
 ### validateNetworkConfigUrls()
 
 ```ts
-validateNetworkConfigUrls(config: Partial<INetworkConfig>, { allowEmpty }: { allowEmpty: boolean }): { isValid: boolean; error?: string }
+validateNetworkConfigUrls(
+  config: Partial<INetworkConfig>,
+  { allowEmpty }: { allowEmpty: boolean }
+): { isValid: boolean; error?: string }
 ```
 
 `validateNetworkConfigUrls` checks every URL field of a network config and prefixes the error with the field name (`Invalid <field>: ...`). With `allowEmpty: true` an empty string is skipped.
@@ -118,7 +124,11 @@ validateNetworkConfigUrls(config: Partial<INetworkConfig>, { allowEmpty }: { all
 ### validateNetworkUniqueness()
 
 ```ts
-validateNetworkUniqueness(name: NetworkName, config: INetworkConfig, otherRecords: INetworkRecord[]): { isValid: boolean; error?: string }
+validateNetworkUniqueness(
+  name: NetworkName,
+  config: INetworkConfig,
+  otherRecords: INetworkRecordInput[]
+): { isValid: boolean; error?: string }
 ```
 
 `validateNetworkUniqueness` rejects a network that has the same config or the same name as one of `otherRecords`.
@@ -167,7 +177,8 @@ validateDeployPayload(
 `validateDeployPayload` requires:
 
 - a non-empty `term`
-- positive safe integers for `phloLimit` and `phloPrice` when they are set
+- a positive safe integer for `phloLimit`, when it is set
+- a `phloPrice`, when it is set, that is an integer from 1 to `maxPhloPrice`
 - a non-empty `shardId` when it is set
 - a `phloPrice` not below `minPhloPrice` and not above `maxPhloPrice`, and a `phloLimit` not above `maxPhloLimit`, when these bounds are given
 
@@ -182,7 +193,10 @@ validateReservationPayload(payload: TCreateTransactionReservationPayload): { isV
 ### validateReservationUpdateTarget()
 
 ```ts
-validateReservationUpdateTarget(currentReservation: ITransactionReservation, payload: TCreateTransactionReservationPayload): { isValid: boolean; error?: string }
+validateReservationUpdateTarget(
+  currentReservation: ITransactionReservationInput,
+  payload: TCreateTransactionReservationPayload
+): { isValid: boolean; error?: string }
 ```
 
 `validateReservationUpdateTarget` checks that an updated reservation keeps the account and the network of `currentReservation`. The errors are:
@@ -201,7 +215,10 @@ validateWalletKeyfile(source: unknown): { isValid: boolean; error?: string }
 ### validateWalletKeyfileAccounts()
 
 ```ts
-validateWalletKeyfileAccounts(source: unknown, walletType: WalletTypes): { isValid: boolean; error?: string }
+validateWalletKeyfileAccounts(
+  source: unknown,
+  walletType: WalletTypes
+): { isValid: boolean; error?: string }
 ```
 
 `validateWalletKeyfileAccounts` checks the account list of a keyfile for its `walletType`:
@@ -214,7 +231,10 @@ validateWalletKeyfileAccounts(source: unknown, walletType: WalletTypes): { isVal
 ### ensureValid()
 
 ```ts
-ensureValid({ isValid, error }: { isValid: boolean; error?: string }, { context }: IErrorContext): void
+ensureValid(
+  { isValid, error }: { isValid: boolean; error?: string },
+  { context }: IErrorContext
+): void
 ```
 
 `ensureValid` throws `Error("<context>: <error>")` when the result is not valid, and does nothing otherwise.

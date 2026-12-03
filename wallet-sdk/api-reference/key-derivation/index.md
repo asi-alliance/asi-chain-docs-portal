@@ -15,7 +15,10 @@ import { Bip44Path, DEFAULT_BIP_44_PATH_OPTIONS, KeyDerivation } from "@asichain
 ### deriveKeyFromMnemonic()
 
 ```ts
-static deriveKeyFromMnemonic(mnemonic: string | string[], bip44path: string | Bip44Path): Promise<Uint8Array>
+static deriveKeyFromMnemonic(
+  mnemonic: string | string[],
+  bip44path: string | Bip44Path
+): Promise<Uint8Array>
 ```
 
 Derives the private key at the given path from a mnemonic, going through the seed and the master node. The seed is zeroed after use.
@@ -49,7 +52,10 @@ Throws `Error("No private key at derived node")` if the derived node has no priv
 ### mnemonicToSeed()
 
 ```ts
-static mnemonicToSeed(mnemonicWords: string[] | string, passphrase?: string): Promise<Uint8Array>
+static mnemonicToSeed(
+  mnemonicWords: string[] | string,
+  passphrase?: string
+): Promise<Uint8Array>
 ```
 
 Converts a mnemonic to a 64-byte BIP-39 seed (PBKDF2-HMAC-SHA512, as defined by BIP-39). An array of words is joined with spaces first. [`Mnemonic.mnemonicToSeed`](/wallet-sdk/api-reference/mnemonic-service/#mnemonictoseed) does the same.
