@@ -53,7 +53,7 @@ NODE_TAG="$(curl -s https://rpc.testnet.asichain.io/api/status | jq -r .version.
 NODE_IMAGE="public.ecr.aws/l2u2v4a8/asi-chain/node-rust:$NODE_TAG"
 CLIENT_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/client:dev'
 NETWORK_ID='ASItestnet'
-SHARD_NAME='root'
+SHARD_NAME='testnet'
 PUBLIC_HOST='<public IP or DNS name of this machine>'
 BOOTSTRAP_URI='rnode://4cadd9886def799dae30129419dd9fbd15da5dad@bootstrap.p2p.testnet.asichain.io?protocol=40400&discovery=40404'
 BONDED_VALIDATOR_GRPC='<gRPC URL of a bonded validator>'

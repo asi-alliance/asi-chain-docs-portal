@@ -35,7 +35,7 @@ curl -s https://rpc.testnet.asichain.io/validator/api/status
 | Setting | Value |
 |---|---|
 | [Network ID](/reference/glossary/#network-id) | `ASItestnet` |
-| [Shard name](/reference/glossary/#shard-name) | `root` |
+| [Shard name](/reference/glossary/#shard-name) | `testnet` |
 | Token | ASI, 18 decimal places |
 | Minimum phlo price | `100000000000` atomic units of ASI per [phlo](/reference/glossary/#phlo) |
 | Phlo limit per deploy | 20,000,000 |

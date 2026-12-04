@@ -86,7 +86,7 @@ VALIDATOR_HTTP_URL=https://rpc.testnet.asichain.io/validator
 OBSERVER_HTTP_URL=https://rpc.testnet.asichain.io
 OUTPUT_DIR=./credentials
 EXPECTED_TOKEN_SYMBOL=ASI
-SHARD_ID=root
+SHARD_ID=testnet
 GRAPHQL_URL=wss://explorer.testnet.asichain.io/v1/graphql
 ```
 

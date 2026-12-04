@@ -45,7 +45,7 @@ The values of the network are already filled in. Replace only the value in angle
 NODE_TAG="$(curl -s https://rpc.testnet.asichain.io/api/status | jq -r .version.node | sed -E 's/.*\(([^)]+)\)/\1/')"
 NODE_IMAGE="public.ecr.aws/l2u2v4a8/asi-chain/node-rust:$NODE_TAG"
 NETWORK_ID='ASItestnet'
-SHARD_NAME='root'
+SHARD_NAME='testnet'
 PUBLIC_HOST='<public IP or DNS name of this machine>'
 BOOTSTRAP_URI='rnode://4cadd9886def799dae30129419dd9fbd15da5dad@bootstrap.p2p.testnet.asichain.io?protocol=40400&discovery=40404'
 ```

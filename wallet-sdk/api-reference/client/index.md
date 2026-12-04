@@ -380,7 +380,7 @@ Use it when you submit the deploy yourself, and pair it with `addTransactionRese
 
 - for `phloLimit`, `DEFAULT_PHLO_LIMIT`, or the maximum [phlo](/reference/glossary/#phlo) limit of the node if that is lower
 - for `phloPrice`, the minimum phlo price that the node reports in its status, and `DEFAULT_PHLO_PRICE` only while the SDK has not read that status
-- the shard `"root"`
+- for `shardId`, the shard that the validator reports in its status
 
 A `phloLimit` above the maximum of the node and a `phloPrice` below its minimum are rejected before anything is signed. So are a blank `term` and a non-positive phlo value.
 

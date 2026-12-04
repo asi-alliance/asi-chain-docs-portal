@@ -41,7 +41,7 @@ The private key is not kept in the Redux store. The SDK decrypts it only while t
 | `phloPrice` | The minimum phlo price reported by the node (100000000000 on TestNet) |
 | `phloLimit` | 500000, or the node maximum if that is lower |
 | `validAfterBlockNumber` | Number of the newest block minus 1 |
-| `shardId` | `root` |
+| `shardId` | The shard that the validator reports in its status, `testnet` on TestNet |
 
 The result is a signed deploy: the serialized data, the public key of the deployer, the signature in hex and the algorithm `secp256k1`. If the node cannot return the newest block number, signing fails with `Invalid block number`.
 
