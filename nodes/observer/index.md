@@ -69,11 +69,7 @@ docker run -d --name observer --platform linux/amd64 \
 
 ### Check the Node
 
-A fresh observer connects to the public bootstrap over P2P and imports the approved state. It can already have peers while readiness still returns HTTP 503. Check progress with `docker logs --tail 100 observer`. When `/api/ready` returns `{"ready":true}` with HTTP 200, look for these fields in `/api/status`:
-
-- `"isReadOnly": true` and `"isReady": true`
-- a `"peers"` value above 0 (if it stays at 0, see [No Peer Connection](/help/troubleshooting/#no-peer-connection))
-- a `"lastFinalizedBlockNumber"` that grows from one run to the next
+A new observer imports the state of the network from its [peers](/reference/glossary/#peer) for several minutes, and `docker logs --tail 100 observer` shows its progress. A synchronized observer answers `{"ready":true} HTTP 200` on `/api/ready`, and `/api/status` shows `"isReadOnly": true`, `"isReady": true`, `"peers"` above 0 and a `"lastFinalizedBlockNumber"` that grows between runs. If `peers` stays at 0, see [No Peer Connection](/help/troubleshooting/#no-peer-connection).
 
 ```bash
 curl -s -w ' HTTP %{http_code}\n' http://127.0.0.1:40403/api/ready
@@ -83,7 +79,15 @@ curl -s http://127.0.0.1:40403/api/status \
 
 ![Terminal output of the two checks. The ready route answers HTTP 200, and jq prints isReadOnly true, isReady true, the number of peers and the last finalized block.](/images/nodes/observer-check.webp){.console width=680 height=255}
 
-Compare two advancing finalized hashes with the public RPC using the [finalized block check](/nodes/validator/#check-synchronization). For this observer set `LOCAL_HTTP=http://127.0.0.1:40403` and `OBSERVER_HTTP=https://rpc.testnet.asichain.io`. An observer needs no stake or client gRPC endpoint. To run both roles on the same host, give the validator its own ports and data volume as described in [Start the Node](/nodes/validator/#start-the-node).
+Then compare the [finalized blocks](/reference/glossary/#finalized-block) of your observer with the public one. Run the block twice. The block number grows between the runs, and the check of the hash prints `true` both times.
+
+```bash
+block=$(curl -fsS "http://127.0.0.1:40403/api/last-finalized-block?view=summary")
+jq '.blockInfo | {blockNumber, blockHash}' <<< "$block"
+hash=$(jq -er '.blockInfo.blockHash' <<< "$block")
+curl -fsS "https://rpc.testnet.asichain.io/api/is-finalized/$hash" | jq -e '. == true'
+curl -fsS "https://rpc.testnet.asichain.io/api/status" | jq '.lastFinalizedBlockNumber'
+```
 
 </Steps>
 

@@ -209,7 +209,7 @@ Use the host port and the base path that the mapping shows. Keep internal gRPC `
 
 A joining node imports the approved state and recent blocks. Check the log for progress through download, DAG import and replay. After the transition to Running, compare the local finalized height and hash with the public observer as described in [Check Synchronization](/nodes/validator/#check-synchronization).
 
-If restoration stops with `no height-0 block is held and no genesis hash was learned`, preserve the data volume. Record the image tag, shard ID, approved block height and the sanitized error for [a node report](#report-a-problem). This error occurs during state restoration after peer contact. Repeating a bond or opening client gRPC does not restore the missing state.
+If restoration stops with `no height-0 block is held and no genesis hash was learned`, the network has a bonded validator that has not proposed a block yet. A new node cannot restore the state until the blocks with that bond leave the restore window, which takes several hundred blocks. Wait, then remove the container and the volume and start the node again with a new volume. If the error comes back, see [Report a Problem](#report-a-problem).
 
 #### Fix
 
@@ -243,7 +243,7 @@ Divide `blocksUntilNextEpoch` by the number of blocks that finalized in the minu
 
 If the status is `NOT ACTIVE` after the boundary, or the bond command timed out, look at the deploy before you send anything again. A timeout says nothing about the cause.
 
-Replace the value in angle brackets with the deploy ID from the output of `bond-validator`.
+Replace the value in angle brackets with the `Deploy ID` that the bond printed.
 
 ```bash
 DEPLOY_ID='<deploy ID>'
@@ -259,7 +259,7 @@ Act on what the deploy shows.
   - The fee is at most `phlo_limit * phlo_price`, and the bond uses a phlo limit of 10,000,000.
   - Fund the vault again as in [Fund the Validator](/nodes/validator/#fund-the-validator) and bond again.
 - A block hash and no error mean that the deploy is in a block and has no verdict yet. Run `deploy-status` again and do not bond again.
-- If inclusion is still pending, check the original deploy ID and the submission endpoint. The public SDK submits over HTTPS to the validator route. The CLI requires a private gRPC endpoint. Reconcile the original deploy before retrying. [Submit the Bond](/nodes/validator/#submit-the-bond)
+- No block yet means that the validator has not included the deploy. Run `deploy-status` again later with the same deploy ID and do not bond again while the deploy is pending.
 - `already bonded` means that the key is in the bond set. Do not repeat the bond. Wait for the boundary.
 
 If the bond is recorded and the validator stays `NOT ACTIVE` after the boundary, see [Report a Problem](#report-a-problem).
