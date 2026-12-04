@@ -12,7 +12,7 @@ For the short path from a new wallet to a balance, see [Get TestNet ASI](/quick-
 
 - One request sends 100 ASI.
 - There is no waiting time between requests. You can ask again as soon as the earlier request has finished.
-- A request is accepted only while the balance of the address is below 20,000 ASI.
+- A request is accepted only while the balance of the address is below 1,000 ASI.
 
 The page shows the current terms above the **FAUCET** button.
 
@@ -35,7 +35,7 @@ Press **FAUCET**. When the faucet accepts the request, the page shows:
 - `Tokens requested successfully.`
 - The [deploy ID](/reference/glossary/#deploy-id), the identifier of the transfer, in the **TX status check** field on the right. To follow an earlier request, paste its deploy ID into that field yourself.
 
-If the balance is equal to or above 20,000 ASI, the button stays disabled and the page shows `Your balance must be below 20,000 ASI to claim tokens.`
+If the balance is equal to or above 1,000 ASI, the button stays disabled and the page shows `Your balance must be below 1,000 ASI to claim tokens.`
 
 ### Follow the Status
 
@@ -60,7 +60,7 @@ If the transfer is not finalized after 15 minutes, the page stops checking and s
 
 ### Your Balance Must Be Below the Limit
 
-The balance of the address is equal to or above 20,000 ASI. Send some tokens to another address or use a different address.
+The balance of the address is equal to or above 1,000 ASI. Send some tokens to another address or use a different address.
 
 ### The Balance Cannot Be Loaded
 

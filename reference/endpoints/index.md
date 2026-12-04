@@ -30,6 +30,18 @@ curl -s https://rpc.testnet.asichain.io/api/status
 curl -s https://rpc.testnet.asichain.io/validator/api/status
 ```
 
+## Peer Connections
+
+External observers and validators both start with the bootstrap URI in [Network Settings](#network-settings). Peer names below use the suffix `.p2p.testnet.asichain.io`.
+
+| Published peers | Transport (TCP) | Discovery (TCP) |
+|---|---:|---:|
+| `bootstrap` | 40400 | 40404 |
+| `validator-1` through `validator-4` | 40410 | 40414 |
+| `observer-2` through `observer-5` | 40420 | 40424 |
+
+An external node can use TCP 40400 and 40404 for either role. Allow inbound connections on its advertised host and port pair. On a shared machine, give each node its own volume, peer identity and port pair. Keep the diagnostic HTTP port on loopback. Node discovery and block sync use P2P. Wallet and SDK deploys use the public HTTPS validator address above. Client gRPC requires private operator access.
+
 ## Network Settings
 
 | Setting | Value |
@@ -37,6 +49,8 @@ curl -s https://rpc.testnet.asichain.io/validator/api/status
 | [Network ID](/reference/glossary/#network-id) | `ASItestnet` |
 | [Shard name](/reference/glossary/#shard-name) | `testnet` |
 | Token | ASI, 18 decimal places |
+| Minimum validator bond | 1,000 ASI (`1000000000000000000000` atomic units), plus a separate fee balance |
+| Active validator limit | 100 |
 | Minimum phlo price | `100000000000` atomic units of ASI per [phlo](/reference/glossary/#phlo) |
 | Phlo limit per deploy | 20,000,000 |
 | [Deploy](/reference/glossary/#deploy) lifespan | 300 blocks |

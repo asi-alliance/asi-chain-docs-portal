@@ -69,7 +69,7 @@ docker run -d --name observer --platform linux/amd64 \
 
 ### Check the Node
 
-A new observer needs several minutes to become ready. If `curl` cannot connect, the container may be starting, and `docker logs --tail 100 observer` shows what it does. Ask the node for its state and repeat until it is synchronized. `/api/ready` answers `{"ready":true} HTTP 200`, and `/api/status` of a synchronized observer shows:
+A fresh observer connects to the public bootstrap over P2P and imports the approved state. It can already have peers while readiness still returns HTTP 503. Check progress with `docker logs --tail 100 observer`. When `/api/ready` returns `{"ready":true}` with HTTP 200, look for these fields in `/api/status`:
 
 - `"isReadOnly": true` and `"isReady": true`
 - a `"peers"` value above 0 (if it stays at 0, see [No Peer Connection](/help/troubleshooting/#no-peer-connection))
@@ -82,6 +82,8 @@ curl -s http://127.0.0.1:40403/api/status \
 ```
 
 ![Terminal output of the two checks. The ready route answers HTTP 200, and jq prints isReadOnly true, isReady true, the number of peers and the last finalized block.](/images/nodes/observer-check.webp){.console width=680 height=255}
+
+Compare two advancing finalized hashes with the public RPC using the [finalized block check](/nodes/validator/#check-synchronization). For this observer set `LOCAL_HTTP=http://127.0.0.1:40403` and `OBSERVER_HTTP=https://rpc.testnet.asichain.io`. An observer needs no stake or client gRPC endpoint. To run both roles on the same host, give the validator its own ports and data volume as described in [Start the Node](/nodes/validator/#start-the-node).
 
 </Steps>
 
