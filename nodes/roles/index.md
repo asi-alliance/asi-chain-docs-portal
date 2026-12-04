@@ -5,7 +5,7 @@ This page lists the roles a node plays in a [shard](/reference/glossary/#shard),
 | Role | Meaning | On TestNet |
 |---|---|---|
 | Bootstrap | Entry point for new peers. See [launch modes](/architecture/state-diagrams/startup/#launch-modes) for its part in the genesis | Run by the network |
-| Validator | Participates in consensus according to active bonded stake | You can run this after you bond and the team admits you |
+| Validator | Participates in consensus according to active bonded stake | You can run this after you bond it with at least 1,000 ASI |
 | Observer | Follows chain state without proposing validator blocks | You can run this |
 
 The same [Rust node image](/nodes/image/) serves every role. A running container does not mean that the node is synchronized or bonded.

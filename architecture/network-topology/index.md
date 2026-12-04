@@ -6,8 +6,8 @@ Learn which role each node and service plays, which ports a node listens on by d
 
 | Role | Responsibility |
 |---|---|
-| [Bootstrap](/reference/glossary/#bootstrap-uri) peer | First contact for a joining node. Whether it takes part in the genesis ceremony depends on its configuration |
-| Validator | Proposes blocks according to its bonded stake and shard admission |
+| [Bootstrap](/reference/glossary/#bootstrap-uri) peer | First contact for a joining node |
+| Validator | Proposes blocks while it is bonded and in the active set |
 | Read-only node ([observer](/reference/glossary/#observer)) | Follows chain state and serves queries without proposing blocks |
 | [Indexer](/reference/glossary/#indexer) | Reads node APIs and stores derived chain data in PostgreSQL |
 | [Hasura](/reference/glossary/#hasura) | Exposes approved database data through [GraphQL](/reference/glossary/#graphql) |
@@ -17,7 +17,7 @@ The Wallet CLI uses GraphQL only for `history` and `export`.
 
 A bootstrap peer is not automatically a bonded validator. After the first connection every node talks to its peers through discovery, so the bootstrap peer is not a hub for traffic.
 
-<Diagram name="network-topology" caption="Clients call a node on its API ports (40403 HTTP and 40401 gRPC by default), nodes reach each other on 40400 and 40404, and the indexer feeds Hasura through PostgreSQL." />
+<Diagram name="network-topology" caption="Clients call a node on its API ports (40403 HTTP and 40401 gRPC by default), nodes reach each other on 40400 and 40404 by default, and the indexer feeds Hasura through PostgreSQL." />
 
 Applications and the indexer can talk to any node that exposes the API ports, including a read-only node. Balance queries (`/api/explore-deploy`) are accepted only by a read-only node or by a validator started with `--dev-mode`.
 
@@ -26,7 +26,7 @@ Applications and the indexer can talk to any node that exposes the API ports, in
 | Port | Protocol | Purpose | Access |
 |---|---|---|---|
 | 40400 | TCP | P2P transport between nodes | Open to peers |
-| 40401 | TCP, gRPC | External API, Deploy service | Public behind a network ACL |
+| 40401 | TCP, gRPC | External API, Deploy service | Public behind a network ACL. TestNet validators keep it closed to outside clients |
 | 40402 | TCP, gRPC | Internal API: Repl, Deploy, Propose, Lsp | Private |
 | 40403 | TCP, HTTP | Public HTTP API: `/api/*` including deploy submission, `/status`, `/metrics` | Public behind a gateway or ACL |
 | 40404 | TCP, gRPC | Peer discovery ([Kademlia](/reference/glossary/#kademlia)) | Open to peers |

@@ -157,7 +157,7 @@ curl -s http://localhost:40453/api/status \
 
 ### Add a Validator
 
-A second validator joins the running shard and becomes active at an epoch boundary. Set the variables below. If you opened a new terminal, run this block again.
+A second validator joins the running shard and becomes active at an epoch boundary. Set the variables below. If you opened a new terminal, run this block again. [Run a Validator](/nodes/validator/) uses the same key directory, volume and container names, so on a machine that runs that validator give them other names first.
 
 ```bash
 NODE_TAG="$(curl -s https://rpc.testnet.asichain.io/api/status | jq -r .version.node | sed -E 's/.*\(([^)]+)\)/\1/')"
