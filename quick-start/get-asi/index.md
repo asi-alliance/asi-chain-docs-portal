@@ -30,13 +30,13 @@ Check that the network selector shows **ASI Chain Testnet** and the status reads
 
 Open [faucet.testnet.asichain.io](https://faucet.testnet.asichain.io), paste the address into the **Address** field and press **FAUCET**. The page shows `Tokens requested successfully.` The faucet sends 100 ASI and refuses an address whose balance is 20,000 ASI or more, and then the button stays disabled.
 
-![The faucet with the wallet address pasted into the Address field and the FAUCET button, both highlighted.](/images/quick-start/get-asi-request-tokens.webp){width=552 height=299}
+![The faucet with the wallet address pasted into the Address field and the FAUCET button, both highlighted.](/images/quick-start/get-asi-request-tokens.webp){width=552 height=305}
 
 ### Wait for the Finalized Status
 
 The **TX status check** section shows the status of the transfer and refreshes it every 30 seconds. Keep the page open while the status is `Deploying`. `Finalized` means the tokens are on your address. If you see another status or an error, the [Faucet](/faucet/usage/) page explains each one.
 
-![The TX status check section with the Finalized status highlighted.](/images/quick-start/get-asi-finalized.webp){width=552 height=206}
+![The TX status check section with the Finalized status highlighted.](/images/quick-start/get-asi-finalized.webp){width=552 height=213}
 
 ### Check the Balance
 
