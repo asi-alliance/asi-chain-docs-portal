@@ -169,7 +169,7 @@ curl -fsS "$LOCAL_HTTP/api/status" \
   | jq '{isValidator, isReady, peers, networkId, shardId, lastFinalizedBlockNumber}'
 ```
 
-![Terminal output of the two checks. The ready route answers HTTP 200, and jq prints isReady true, the number of peers and the last finalized block.](/images/nodes/validator-sync.webp){.console width=680 height=235}
+![Terminal output of the two checks. The ready route answers HTTP 200, and jq prints isValidator and isReady true, the number of peers, the network ID, the shard testnet and the last finalized block.](/images/nodes/validator-sync.webp){.console width=680 height=315}
 
 Then compare the [finalized blocks](/reference/glossary/#finalized-block) of your node with the public [observer](/reference/glossary/#observer). Run the block twice. The block number grows between the runs, and the check of the hash prints `true` both times.
 
