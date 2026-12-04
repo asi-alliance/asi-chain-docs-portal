@@ -91,7 +91,7 @@ On TestNet open `40400` and `40404` to the internet and publish `40403` on `127.
 
 <CardGrid columns="2">
 <DocCard title="Run an Observer" href="/nodes/observer/">Follow TestNet and read chain data</DocCard>
-<DocCard title="Run a Validator" href="/nodes/validator/">Create the key, start the node and bond it with 1,001 ASI from the faucet</DocCard>
+<DocCard title="Run a Validator" href="/nodes/validator/">Create the key, start the node and bond the validator with ASI from the faucet</DocCard>
 <DocCard title="Set Up a Private Shard" href="/nodes/private-shard/">Start your own test network on one machine, not connected to TestNet</DocCard>
 <DocCard title="Container Images" href="/reference/container-images/">The published images and where to find their tags</DocCard>
 </CardGrid>

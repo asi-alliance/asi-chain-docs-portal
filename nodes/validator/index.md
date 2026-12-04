@@ -1,6 +1,6 @@
 # Run a Validator
 
-Run a [validator node](/nodes/roles/) on ASI:Chain TestNet, check that it follows the network, then [bond](/reference/glossary/#bond) it with the [Wallet SDK](/wallet-sdk/overview/). The stake is at least 1,000 ASI, and the fee of the bond [deploy](/reference/glossary/#deploy) comes on top.
+Run a [validator node](/nodes/roles/) on ASI:Chain TestNet, check that it follows the network, then [bond](/reference/glossary/#bond) the validator with the [Wallet SDK](/wallet-sdk/overview/). The stake is at least 1,000 ASI, and the fee of the bond [deploy](/reference/glossary/#deploy) comes on top.
 
 ::: info Terminal
 The commands are written for bash.
@@ -21,7 +21,7 @@ You need Docker, OpenSSL 3 and jq, plus:
 - ASI for the stake and the fee, see [Fund the Validator](#fund-the-validator).
 - A machine that meets the [system requirements](#system-requirements).
 
-If your provider does not let you open ports, for example behind carrier-grade NAT, run the node on a server with a public IP address.
+If you cannot open ports, for example because the machine is behind carrier-grade NAT, run the node on a server with a public IP address.
 
 ## System Requirements
 
@@ -169,9 +169,9 @@ curl -fsS "$LOCAL_HTTP/api/status" \
   | jq '{isValidator, isReady, peers, networkId, shardId, lastFinalizedBlockNumber}'
 ```
 
-![Terminal output of the two checks. The ready route answers HTTP 200, and jq prints isValidator and isReady true, the number of peers, the network ID, the shard testnet and the last finalized block.](/images/nodes/validator-sync.webp){.console width=680 height=315}
+![Terminal output of the two checks. The ready route answers HTTP 200, and jq prints isValidator and isReady true, the number of peers, the network ID, the shard name testnet and the last finalized block.](/images/nodes/validator-sync.webp){.console width=680 height=315}
 
-Then compare the [finalized blocks](/reference/glossary/#finalized-block) of your node with the public [observer](/reference/glossary/#observer). Run the block twice. The block number grows between the runs, and the check of the hash prints `true` both times.
+Then compare the [finalized blocks](/reference/glossary/#finalized-block) of your node with those of the public [observer](/reference/glossary/#observer). Run the commands below twice. The block number grows between the runs, and the hash check prints `true` both times.
 
 ```bash
 block=$(curl -fsS "$LOCAL_HTTP/api/last-finalized-block?view=summary")
@@ -183,7 +183,7 @@ curl -fsS "$OBSERVER_HTTP/api/status" | jq '.lastFinalizedBlockNumber'
 
 ### Fund the Validator
 
-Request ASI from the [faucet](/faucet/usage/) for the address that [Create the Validator Key](#create-the-validator-key) printed. `echo "$VALIDATOR_ADDRESS"` prints it again. The stake takes 1,000 ASI, and the bond deploy reserves up to 1 ASI more for the fee, so make 11 requests of 100 ASI. Then check the balance.
+Request ASI from the [faucet](/faucet/usage/) for the address printed in [Create the Validator Key](#create-the-validator-key). `echo "$VALIDATOR_ADDRESS"` prints it again. The stake is 1,000 ASI, and the bond deploy reserves up to 1 ASI more for the fee, so make 11 requests of 100 ASI each. Then check the balance.
 
 ```bash
 client wallet-balance --address "$VALIDATOR_ADDRESS" --http "$OBSERVER_HTTP"
@@ -195,7 +195,7 @@ The line `Balance for <address>: <atomic units>` must show at least `10010000000
 
 ### Submit the Bond
 
-The [Wallet SDK](/wallet-sdk/overview/) signs the bond with the validator key and sends it over HTTPS to the validator API of TestNet. Open Create the Script and run its block. It saves `bond.mjs` to `$HOME/validator-bond`, and the next block runs it in a Node.js container that installs the SDK.
+The [Wallet SDK](/wallet-sdk/overview/) signs the bond with the validator key and sends it over HTTPS to the validator API of TestNet. Open the Create the Script section below and run its code block. It saves `bond.mjs` to `$HOME/validator-bond`, and the next code block runs the script in a Node.js container that installs the SDK.
 
 ::: details Create the Script
 ```bash
@@ -269,7 +269,7 @@ docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e BOND_ACTION=bond \
   "$NODEJS_IMAGE" sh -c 'npm install --silent --no-audit --no-fund @asichain/asi-wallet-sdk@2.3.0 && node bond.mjs'
 ```
 
-The script prints the vault address and `Deploy ID` and ends with `State: Finalized`. [Wait for Activation](#wait-for-activation) shows whether the contract took the stake. After `Timeout` or `Error`, set `DEPLOY_ID` to `Deploy ID` and check the deploy before you bond again. It is in the chain when `deploy-status` shows `State: Finalized` and `Rejection count: 0`.
+The script prints the vault address and the `Deploy ID`, and its last line is `State: Finalized`. [Wait for Activation](#wait-for-activation) shows whether the contract took the stake. After `Timeout` or `Error`, set `DEPLOY_ID` to the printed deploy ID and check the deploy before you bond again. The deploy is in the chain when `deploy-status` shows `State: Finalized` and `Rejection count: 0`.
 
 ```bash
 DEPLOY_ID='<deploy ID>'
@@ -307,7 +307,7 @@ docker restart validator
 2. Remove the container with `docker rm -f validator`.
 3. Type the password again and run the `docker run -d` command of [Start the Node](#start-the-node). Keep the volume `validator-data`. It holds the key and the node identity.
 
-To withdraw the stake, run the `docker run` command of [Submit the Bond](#submit-the-bond) with `BOND_ACTION=withdraw` instead of `BOND_ACTION=bond`. After the next epoch boundary `validator-status` reports `NOT BONDED` and the block after which the stake returns to the vault.
+To withdraw the stake, run the `docker run` command of [Submit the Bond](#submit-the-bond) with `BOND_ACTION=withdraw` instead of `BOND_ACTION=bond`. After the next epoch boundary `validator-status` reports `NOT BONDED` together with the block after which the stake returns to the vault.
 
 ::: tip Observer on the Same Host
 Give the validator its own ports. In [Start the Node](#start-the-node) replace the three port mappings with `-p 40410:40410 -p 40414:40414 -p 127.0.0.1:40413:40403`, add `--protocol-port=40410 --discovery-port=40414` after `run` and open TCP `40410` and `40414` instead of `40400` and `40404`. The checks then use port `40413`. See [Peer Connections](/reference/endpoints/#peer-connections).

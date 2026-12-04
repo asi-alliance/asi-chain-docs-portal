@@ -92,7 +92,7 @@ Returns `string` with the hex-encoded key.
 static getInitialHDPathFromOptions(hdWalletOptions: TCreateHDPathWalletOptions): Promise<Bip44Path>
 ```
 
-Returns the BIP-44 path for a new HD wallet. With `{ index }` it builds a path from the default coin type, account 0, change 0 and that index, and with `{ customHDPath }` it returns that path unchanged.
+Returns the BIP-44 path for a new HD wallet. With `{ index }` it builds a path from the default BIP-44 coin type of ASI, account 0, change 0 and that index, and with `{ customHDPath }` it returns that path unchanged.
 
 | Name | Type | Description |
 |------|------|-------------|

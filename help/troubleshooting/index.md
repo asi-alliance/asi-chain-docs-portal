@@ -209,11 +209,13 @@ Use the host port and the base path that the mapping shows. Keep internal gRPC `
 
 A joining node imports the approved state and recent blocks. Check the log for progress through download, DAG import and replay. After the transition to Running, compare the local finalized height and hash with the public observer as described in [Check Synchronization](/nodes/validator/#check-synchronization).
 
-If restoration stops with `no height-0 block is held and no genesis hash was learned`, the network has a bonded validator that has not proposed a block yet. A new node cannot restore the state until the blocks with that bond leave the restore window, which takes several hundred blocks. Wait, then remove the container and the volume and start the node again with a new volume. If the error comes back, see [Report a Problem](#report-a-problem).
+If restoration stops with `no height-0 block is held and no genesis hash was learned`, the network has a bonded validator that has not proposed a block yet. The blocks with that bond leave the restore window after several hundred blocks, and until then a new node cannot restore the state.
 
 #### Fix
 
-Do not delete the data directory of a node that peers already know. The node identity is the TLS certificate in that directory, so a new directory produces a new identity and a full re-join, while peers keep the old identity in their routing tables. Back up state and private inputs before any recovery, and do not run Docker-wide prune commands as a troubleshooting step.
+After the restoration error, wait, then remove the container and its volume and start the node again. The node holds no state yet, so the new volume loses nothing. If the error comes back, see [Report a Problem](#report-a-problem).
+
+In every other case, do not delete the data directory of a node that peers already know. The node identity is the TLS certificate in that directory, so a new directory produces a new identity and a full re-join, while peers keep the old identity in their routing tables. Back up state and private inputs before any recovery, and do not run Docker-wide prune commands as a troubleshooting step.
 
 </Panel>
 
@@ -243,7 +245,7 @@ Divide `blocksUntilNextEpoch` by the number of blocks that finalized in the minu
 
 If the status is `NOT ACTIVE` after the boundary, or the bond command timed out, look at the deploy before you send anything again. A timeout says nothing about the cause.
 
-Replace the value in angle brackets with the `Deploy ID` that the bond printed.
+Replace the value in angle brackets with the `Deploy ID` that the bond command printed.
 
 ```bash
 DEPLOY_ID='<deploy ID>'
@@ -259,7 +261,7 @@ Act on what the deploy shows.
   - The fee is at most `phlo_limit * phlo_price`, and the bond uses a phlo limit of 10,000,000.
   - Fund the vault again as in [Fund the Validator](/nodes/validator/#fund-the-validator) and bond again.
 - A block hash and no error mean that the deploy is in a block and has no verdict yet. Run `deploy-status` again and do not bond again.
-- No block yet means that the validator has not included the deploy. Run `deploy-status` again later with the same deploy ID and do not bond again while the deploy is pending.
+- If the output has no block hash yet, the validator has not included the deploy. Run `deploy-status` again later with the same deploy ID and do not bond again while the deploy is pending.
 - `already bonded` means that the key is in the bond set. Do not repeat the bond. Wait for the boundary.
 
 If the bond is recorded and the validator stays `NOT ACTIVE` after the boundary, see [Report a Problem](#report-a-problem).

@@ -77,7 +77,7 @@ If the endpoint reports an error, sends an invalid response or closes early, `ex
 
 On ASI:Chain TestNet, `create`, `balance`, `history` and `export` work from any machine. Get ASI for the wallet address from the [faucet](/faucet/usage/) first. `balance` reads the public observer API and prints the balance in [atomic units](/reference/glossary/#atomic-units), which the CLI calls `dust`, and in ASI.
 
-`VALIDATOR_GRPC_URL` must hold a valid URL, but `balance` does not connect to it, so the placeholder `http://validator.example:40401` is enough. TestNet validators do not open gRPC to outside clients, so `send` works on a [private shard](#private-shard).
+`VALIDATOR_GRPC_URL` must hold a valid URL, but `balance` does not connect to it, so the placeholder `http://validator.example:40401` is enough. TestNet validators do not open gRPC to outside clients, so `send` works only on a [private shard](#private-shard).
 
 ```env [.env]
 VALIDATOR_GRPC_URL=http://validator.example:40401

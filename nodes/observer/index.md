@@ -79,7 +79,7 @@ curl -s http://127.0.0.1:40403/api/status \
 
 ![Terminal output of the two checks. The ready route answers HTTP 200, and jq prints isReadOnly true, isReady true, the number of peers and the last finalized block.](/images/nodes/observer-check.webp){.console width=680 height=255}
 
-Then compare the [finalized blocks](/reference/glossary/#finalized-block) of your observer with the public one. Run the block twice. The block number grows between the runs, and the check of the hash prints `true` both times.
+Then compare the [finalized blocks](/reference/glossary/#finalized-block) of your observer with those of the public observer. Run the commands below twice. The block number grows between the runs, and the hash check prints `true` both times.
 
 ```bash
 block=$(curl -fsS "http://127.0.0.1:40403/api/last-finalized-block?view=summary")
@@ -115,7 +115,7 @@ docker restart observer
 
 <CardGrid columns="2">
 <DocCard title="Node Image" href="/nodes/image/">Image selection, ports and configuration flags</DocCard>
-<DocCard title="Run a Validator" href="/nodes/validator/">Create the key, start the node and bond it with 1,001 ASI from the faucet</DocCard>
+<DocCard title="Run a Validator" href="/nodes/validator/">Create the key, start the node and bond the validator with ASI from the faucet</DocCard>
 <DocCard title="Network Endpoints" href="/reference/endpoints/">Public addresses of TestNet</DocCard>
 <DocCard title="ASI Block Explorer" href="/explorer/usage/">Read blocks and deploys in the browser</DocCard>
 <DocCard title="Troubleshooting" href="/help/troubleshooting/">What to check when peers stay at 0</DocCard>
