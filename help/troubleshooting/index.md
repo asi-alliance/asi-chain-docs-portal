@@ -54,15 +54,15 @@ See [ASI Wallet](/wallet/usage/) for the screens.
 
 #### Check
 
-The faucet refuses an address whose balance is 1,000 ASI or more. The page then shows this message:
+The faucet refuses an address whose balance is 1,500 ASI or more. The page then shows this message:
 
 ```text
-Your balance must be below 1,000 ASI to claim tokens.
+Your balance must be below 1,500 ASI to claim tokens.
 ```
 
 #### Fix
 
-Request the tokens for an address whose balance is below 1,000 ASI. See [Faucet](/faucet/usage/) for how the page checks a request and what each status means.
+Request the tokens for an address whose balance is below 1,500 ASI. See [Faucet](/faucet/usage/) for how the page checks a request and what each status means.
 
 </Panel>
 
@@ -76,7 +76,7 @@ The faucet page checks the transfer status every 30 seconds and stops after 15 m
 
 #### Fix
 
-If the first request is still pending, a second request resumes it and does not send more tokens. Once the first request is finalized or has failed, a new request sends another 100 ASI as long as your balance is below 1,000 ASI.
+If the first request is still pending, a second request resumes it and does not send more tokens. Once the first request is finalized or has failed, a new request sends another 100 ASI as long as your balance is below 1,500 ASI.
 
 </Panel>
 

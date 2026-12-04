@@ -115,7 +115,7 @@ docker restart observer
 
 <CardGrid columns="2">
 <DocCard title="Node Image" href="/nodes/image/">Image selection, ports and configuration flags</DocCard>
-<DocCard title="Run a Validator" href="/nodes/validator/">Create the key, start the node and submit the bond. Needs admission by the ASI:Chain team and 1001 ASI</DocCard>
+<DocCard title="Run a Validator" href="/nodes/validator/">Create the key, start the node and bond it with 1,001 ASI from the faucet</DocCard>
 <DocCard title="Network Endpoints" href="/reference/endpoints/">Public addresses of TestNet</DocCard>
 <DocCard title="ASI Block Explorer" href="/explorer/usage/">Read blocks and deploys in the browser</DocCard>
 <DocCard title="Troubleshooting" href="/help/troubleshooting/">What to check when peers stay at 0</DocCard>

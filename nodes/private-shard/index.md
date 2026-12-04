@@ -373,6 +373,6 @@ The key directories `$HOME/shard-keys` and `$HOME/validator-keys` and the `genes
 
 <CardGrid columns="2">
 <DocCard title="Node Image" href="/nodes/image/">Image selection, ports and configuration flags</DocCard>
-<DocCard title="Run a Validator" href="/nodes/validator/">Create the key, start the node and submit the bond. Needs admission by the ASI:Chain team and 1001 ASI</DocCard>
+<DocCard title="Run a Validator" href="/nodes/validator/">Create the key, start the node and bond it with 1,001 ASI from the faucet</DocCard>
 <DocCard title="Wallet CLI" href="/cli/usage/">Check balances against the shard's read-only node</DocCard>
 </CardGrid>

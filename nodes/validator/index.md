@@ -18,7 +18,7 @@ You need Docker, OpenSSL 3 and jq, plus:
 
 - A public IP address or DNS name of this machine.
 - TCP ports `40400` and `40404` open to the internet.
-- ASI for the stake and the fees, see [Fund the Validator](#fund-the-validator).
+- ASI for the stake and the fee, see [Fund the Validator](#fund-the-validator).
 - A machine that meets the [system requirements](#system-requirements).
 
 If your provider does not let you open ports, for example behind carrier-grade NAT, run the node on a server with a public IP address.
@@ -183,7 +183,7 @@ curl -fsS "$OBSERVER_HTTP/api/status" | jq '.lastFinalizedBlockNumber'
 
 ### Fund the Validator
 
-Fund the address that [Create the Validator Key](#create-the-validator-key) printed. `echo "$VALIDATOR_ADDRESS"` prints it again. The stake takes 1,000 ASI, and the bond deploy reserves up to 1 ASI more for the fee. The [faucet](/faucet/usage/) sends 100 ASI per request while the balance is below 1,000 ASI, so it fills the address up to exactly 1,000 ASI. Send the fee reserve of 2 ASI from a second account of the wallet, which you fill from the faucet in the same way. Then check the balance.
+Request ASI from the [faucet](/faucet/usage/) for the address that [Create the Validator Key](#create-the-validator-key) printed. `echo "$VALIDATOR_ADDRESS"` prints it again. The stake takes 1,000 ASI, and the bond deploy reserves up to 1 ASI more for the fee, so make 11 requests of 100 ASI. Then check the balance.
 
 ```bash
 client wallet-balance --address "$VALIDATOR_ADDRESS" --http "$OBSERVER_HTTP"
@@ -191,7 +191,7 @@ client wallet-balance --address "$VALIDATOR_ADDRESS" --http "$OBSERVER_HTTP"
 
 ![Terminal output of wallet-balance. The line Balance for the validator address ends with the balance in atomic units.](/images/nodes/validator-balance.webp){.console width=680 height=215}
 
-The output has the form `Balance for <address>: <atomic units>`.
+The line `Balance for <address>: <atomic units>` must show at least `1001000000000000000000`.
 
 ### Submit the Bond
 
@@ -209,12 +209,11 @@ import { randomUUID } from "node:crypto";
 import { Client, NodeApiProfile } from "@asichain/asi-wallet-sdk";
 
 const env = process.env;
-const action = env.BOND_ACTION ?? "bond";
-if (action === "bond" && !/^[0-9]+$/.test(env.STAKE_ATOMIC_UNITS ?? "")) throw new Error("STAKE_ATOMIC_UNITS must be a whole number");
+if (env.BOND_ACTION === "bond" && !/^[0-9]+$/.test(env.STAKE_ATOMIC_UNITS ?? "")) throw new Error("STAKE_ATOMIC_UNITS must be a whole number");
 const call = {
   bond: `@PoS!("bond", *deployerId, ${env.STAKE_ATOMIC_UNITS}n, *resultCh)`,
   withdraw: `@PoS!("withdraw", *deployerId, *resultCh)`,
-}[action];
+}[env.BOND_ACTION];
 if (!call) throw new Error("BOND_ACTION must be bond or withdraw");
 const term = `new deployId(\`rho:system:deployId\`), deployerId(\`rho:system:deployerId\`), rl(\`rho:registry:lookup\`), poSCh, resultCh in {
   rl!(\`rho:system:pos\`, *poSCh) |
@@ -246,17 +245,16 @@ const deploy = await client.deploy({
   phloLimit: 10000000, phloPrice: env.PHLO_PRICE, shardId: env.SHARD_NAME,
 }, password);
 console.log(`Deploy ID: ${deploy.deployId}`);
-
-const result = await new Promise((resolve) => {
-  const timer = setTimeout(() => resolve("Timeout: the deploy is not finalized after 300 s"), 300000);
+const state = await new Promise((resolve) => {
+  const timer = setTimeout(() => resolve("Timeout, the deploy is not finalized after 300 s"), 300000);
   deploy.subscribe({
     onConfirmed: () => { clearTimeout(timer); resolve("Finalized"); },
-    onError: (error) => { clearTimeout(timer); resolve(`Error: ${error.message}`); },
+    onError: (error) => { clearTimeout(timer); resolve(`Error, ${error.message}`); },
   });
 });
-console.log(result);
+console.log(`State:     ${state}`);
 await client.close();
-process.exit(result === "Finalized" ? 0 : 1);
+process.exit(state === "Finalized" ? 0 : 1);
 EOF
 ```
 :::
@@ -271,7 +269,7 @@ docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e BOND_ACTION=bond \
   "$NODEJS_IMAGE" sh -c 'npm install --silent --no-audit --no-fund @asichain/asi-wallet-sdk@2.3.0 && node bond.mjs'
 ```
 
-The script prints the vault address and `Deploy ID` and ends with `Finalized`. [Wait for Activation](#wait-for-activation) shows whether the contract accepted the bond. After `Timeout` or `Error`, set `DEPLOY_ID` to `Deploy ID` and check the deploy before you bond again. It is in the chain when `deploy-status` shows `State: Finalized` and `Rejection count: 0`.
+The script prints the vault address and `Deploy ID` and ends with `State: Finalized`. [Wait for Activation](#wait-for-activation) shows whether the contract took the stake. After `Timeout` or `Error`, set `DEPLOY_ID` to `Deploy ID` and check the deploy before you bond again. It is in the chain when `deploy-status` shows `State: Finalized` and `Rejection count: 0`.
 
 ```bash
 DEPLOY_ID='<deploy ID>'
