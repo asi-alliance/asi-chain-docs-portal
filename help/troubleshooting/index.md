@@ -54,15 +54,15 @@ See [ASI Wallet](/wallet/usage/) for the screens.
 
 #### Check
 
-The faucet refuses an address whose balance is 20,000 ASI or more. The page then shows this message:
+The faucet refuses an address whose balance is 1,000 ASI or more. The page then shows this message:
 
 ```text
-Your balance must be below 20,000 ASI to claim tokens.
+Your balance must be below 1,000 ASI to claim tokens.
 ```
 
 #### Fix
 
-Request the tokens for an address whose balance is below 20,000 ASI. See [Faucet](/faucet/usage/) for how the page checks a request and what each status means.
+Request the tokens for an address whose balance is below 1,000 ASI. See [Faucet](/faucet/usage/) for how the page checks a request and what each status means.
 
 </Panel>
 
@@ -76,7 +76,7 @@ The faucet page checks the transfer status every 30 seconds and stops after 15 m
 
 #### Fix
 
-If the first request is still pending, a second request resumes it and does not send more tokens. Once the first request is finalized or has failed, a new request sends another 100 ASI as long as your balance is below 20,000 ASI.
+If the first request is still pending, a second request resumes it and does not send more tokens. Once the first request is finalized or has failed, a new request sends another 100 ASI as long as your balance is below 1,000 ASI.
 
 </Panel>
 
@@ -207,7 +207,9 @@ Use the host port and the base path that the mapping shows. Keep internal gRPC `
 
 #### Check
 
-This is normal behavior and needs no fix. A joining node takes the last finalized state and the recent blocks from its peers and does not download the whole history. It is ready when the log shows `Making a transition to Running state` and `/api/status` reports `isReady: true` with a growing `lastFinalizedBlockNumber`.
+A joining node imports the approved state and recent blocks. Check the log for progress through download, DAG import and replay. After the transition to Running, compare the local finalized height and hash with the public observer as described in [Check Synchronization](/nodes/validator/#check-synchronization).
+
+If restoration stops with `no height-0 block is held and no genesis hash was learned`, preserve the data volume. Record the image tag, shard ID, approved block height and the sanitized error for [a node report](#report-a-problem). This error occurs during state restoration after peer contact. Repeating a bond or opening client gRPC does not restore the missing state.
 
 #### Fix
 
@@ -257,7 +259,7 @@ Act on what the deploy shows.
   - The fee is at most `phlo_limit * phlo_price`, and the bond uses a phlo limit of 10,000,000.
   - Fund the vault again as in [Fund the Validator](/nodes/validator/#fund-the-validator) and bond again.
 - A block hash and no error mean that the deploy is in a block and has no verdict yet. Run `deploy-status` again and do not bond again.
-- No block at all means that the deploy went to a node that cannot include it, for example your own node, a read-only node or any node that does not propose blocks. Send the bond to the gRPC and HTTP addresses of a bonded validator, as in [Submit the Bond](/nodes/validator/#submit-the-bond).
+- If inclusion is still pending, check the original deploy ID and the submission endpoint. The public SDK submits over HTTPS to the validator route. The CLI requires a private gRPC endpoint. Reconcile the original deploy before retrying. [Submit the Bond](/nodes/validator/#submit-the-bond)
 - `already bonded` means that the key is in the bond set. Do not repeat the bond. Wait for the boundary.
 
 If the bond is recorded and the validator stays `NOT ACTIVE` after the boundary, see [Report a Problem](#report-a-problem).
