@@ -94,7 +94,7 @@ Other fields of a chain, such as `endpointId`, `sourceAppId` and `destinationApp
 |---|---|
 | `status` | `active` when the bridge accepts transfers |
 | `available` | `true` when the API could check the application, with the reason in `reason` if not |
-| `maxSharedAmount` | The largest amount of one transfer to this network, in atomic units. The limit can differ by network, so read it from your own `/config` response. In the response above it is 1000 ASI for both `asi-asi` and `asi-sepolia` |
+| `maxSharedAmount` | The largest amount of one transfer to this network, in atomic units. The limit can differ by network, so read it from your own `/config` response |
 | `checkedAt`, `expiresAt` | The time of the check and the time when it expires |
 
 ## Read the Vault Balances

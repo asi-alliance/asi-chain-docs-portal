@@ -49,7 +49,7 @@ The node also listens on other ports:
 
 The node reads HOCON configuration files. The embedded `defaults.conf` is the base. A file at `<data-dir>/f1r3fly.conf`, or the path given with `--config-file`, overrides it, and command-line flags override both.
 
-- `network-id` defaults to `testnet` and must be the same on every node of a network.
+- `network-id` defaults to `testnet`, but TestNet uses `ASItestnet`. The value must be the same on every node of a network.
 - The TLS key at `<data-dir>/node.key.pem` determines the node ID, so deleting the data directory gives the node a new identity.
 - The heartbeat proposer is on by default and checks every 3 seconds.
 - In Docker the data directory is `/var/lib/rnode`.

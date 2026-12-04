@@ -28,7 +28,7 @@ Check that the network selector shows **ASI Chain Testnet** and the status reads
 
 ### Request Tokens
 
-Open [faucet.testnet.asichain.io](https://faucet.testnet.asichain.io), paste the address into the **Address** field and press **FAUCET**. The page shows `Tokens requested successfully.` The faucet sends 100 ASI and refuses an address whose balance is 1,000 ASI or more, and then the button stays disabled.
+Open [faucet.testnet.asichain.io](https://faucet.testnet.asichain.io), paste the address into the **Address** field and press **FAUCET**. The page shows `Tokens requested successfully.` The faucet sends 100 ASI and refuses an address whose balance is 1,500 ASI or more, and then the button stays disabled.
 
 ![The faucet with the wallet address pasted into the Address field and the FAUCET button, both highlighted.](/images/quick-start/get-asi-request-tokens.webp){width=552 height=305}
 
