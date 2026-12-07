@@ -1,9 +1,9 @@
-# Get TestNet ASI
+# Get Testnet ASI
 
-TestNet ASI is a test token for trying out transfers and contract deployments on the ASI:Chain TestNet. Five steps take you from a new wallet to a balance.
+Testnet ASI is a test token for trying out transfers and contract deployments on the ASI:Chain Testnet. Five steps take you from a new wallet to a balance.
 
-::: warning TestNet Tokens Have No Value
-TestNet ASI exists for testing only and cannot be exchanged for real currency.
+::: warning Testnet Tokens Have No Value
+Testnet ASI exists for testing only and cannot be exchanged for real currency.
 :::
 
 ## Get Your Tokens

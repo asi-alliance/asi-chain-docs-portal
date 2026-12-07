@@ -1,6 +1,6 @@
 # Network Endpoints
 
-Find the ASI:Chain TestNet addresses and the network settings that the wallet, the Wallet SDK and a node take.
+Find the ASI:Chain Testnet addresses and the network settings that the wallet, the Wallet SDK and a node take.
 
 ## Applications
 
@@ -62,9 +62,9 @@ The fees are explained on [Token Amounts](/reference/token-amounts/#fees), and t
 
 ## Wallet and SDK Roles
 
-The wallet already has these values for TestNet. You need this section only when you connect the Wallet SDK or your own network. The wallet and the [Wallet SDK](/wallet-sdk/overview/) take three addresses per network and a node profile.
+The wallet already has these values for Testnet. You need this section only when you connect the Wallet SDK or your own network. The wallet and the [Wallet SDK](/wallet-sdk/overview/) take three addresses per network and a node profile.
 
-| Setting | Role | TestNet value |
+| Setting | Role | Testnet value |
 |---|---|---|
 | `ValidatorURL` | Receives deploys and status requests | `https://rpc.testnet.asichain.io/validator` |
 | `ReadOnlyURL` | Answers balance queries and deploy lookups | `https://rpc.testnet.asichain.io` |
@@ -76,7 +76,7 @@ Deploys go to `POST /api/deploy` on `ValidatorURL`. The wallet does not fall bac
 ## Next Steps
 
 <CardGrid columns="2">
-  <DocCard title="Get TestNet ASI" href="/quick-start/get-asi/">Request tokens through the faucet</DocCard>
+  <DocCard title="Get Testnet ASI" href="/quick-start/get-asi/">Request tokens through the faucet</DocCard>
   <DocCard title="Custom Network Connection" href="/wallet/custom-network/">Set the three addresses for a network of your own</DocCard>
   <DocCard title="Wallet SDK" href="/wallet-sdk/overview/">Connect to a network from TypeScript</DocCard>
   <DocCard title="Container Images" href="/reference/container-images/">The published images and their tags</DocCard>

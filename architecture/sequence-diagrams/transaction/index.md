@@ -25,7 +25,7 @@ The wallet calls the SDK `Client`, and the SDK talks to the nodes behind `Valida
 |----------|------|-------------|
 | 1-2 | User input | Recipient address and amount. The wallet accepts ASI:Chain addresses only and rejects Ethereum addresses that start with `0x` |
 | 3-5 | Password | Needed only while the signing session is closed. By default a session stays open for 15 minutes after unlocking |
-| 6 | Reserve | The amount held for the transfer is `amount + phloLimit * phloPrice`. The wallet sends the SDK default limit of 500000 phlo and the minimum price of the node, so on TestNet it holds the amount plus 0.05 ASI |
+| 6 | Reserve | The amount held for the transfer is `amount + phloLimit * phloPrice`. The wallet sends the SDK default limit of 500000 phlo and the minimum price of the node, so on Testnet it holds the amount plus 0.05 ASI |
 | 7-9 | Balance check | The SDK reads the balance as described in [Balance Query Flow](/architecture/sequence-diagrams/balance/). If the balance minus funds already reserved does not cover the new reserve, the transfer stops with an error before anything is signed |
 
 The private key is not kept in the Redux store. The SDK decrypts it only while the signing session is open.
@@ -38,10 +38,10 @@ The private key is not kept in the Redux store. The SDK decrypts it only while t
 |-------|-------|
 | `term` | Rholang term that transfers `amount` from the account to the recipient through the vault contract `rho:vault:system` |
 | `timestamp` | Current time in milliseconds |
-| `phloPrice` | The minimum phlo price reported by the node (100000000000 on TestNet) |
+| `phloPrice` | The minimum phlo price reported by the node (100000000000 on Testnet) |
 | `phloLimit` | 500000, or the node maximum if that is lower |
 | `validAfterBlockNumber` | Number of the newest block minus 1 |
-| `shardId` | The shard that the validator reports in its status, `testnet` on TestNet |
+| `shardId` | The shard that the validator reports in its status, `testnet` on Testnet |
 
 The result is a signed deploy: the serialized data, the public key of the deployer, the signature in hex and the algorithm `secp256k1`. If the node cannot return the newest block number, signing fails with `Invalid block number`.
 

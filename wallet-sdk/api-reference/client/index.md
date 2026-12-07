@@ -72,14 +72,14 @@ export function createClient(
 ): Promise<Client> {
   return Client.create({
     networksConfig: {
-      TestNet: {
+      Testnet: {
         ValidatorURL: validatorUrl,
         ReadOnlyURL: readOnlyUrl,
         IndexerURL: indexerUrl,
         nodeApiProfile: NodeApiProfile.RUST,
       },
     },
-    defaultNetwork: "TestNet",
+    defaultNetwork: "Testnet",
     security: {
       autoLockMs: 5 * 60 * 1000,
       requirePassword: RequirePassword.ONCE_PER_SESSION,

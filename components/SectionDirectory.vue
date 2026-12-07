@@ -1,5 +1,5 @@
 <template>
-    <!-- The sections and pages come from the sidebar in config.ts and the apps from the TestNet Apps menu,
+    <!-- The sections and pages come from the sidebar in config.ts and the apps from the Testnet Apps menu,
          so a page added to the sidebar shows up here without a second list to keep in step. -->
     <div class="asi-directory">
         <nav aria-label="Documentation sections">
@@ -26,7 +26,7 @@
             </div>
         </nav>
         <section v-if="apps.length" class="asi-directory-apps" aria-labelledby="asi-directory-apps-title">
-            <h2 id="asi-directory-apps-title" class="asi-directory-apps-title">TestNet Apps</h2>
+            <h2 id="asi-directory-apps-title" class="asi-directory-apps-title">Testnet Apps</h2>
             <div class="asi-directory-grid">
                 <a v-for="app in apps" :key="app.link" class="asi-directory-app" :href="app.link" target="_blank" rel="noreferrer">
                     <span class="asi-directory-head">
@@ -79,10 +79,10 @@ const groups = computed<Group[]>(() => {
     }));
 });
 
-// The TestNet Apps menu is a LinkMenu, so its links sit in the groups of the component. An external link
+// The Testnet Apps menu is a LinkMenu, so its links sit in the groups of the component. An external link
 // shows its address, as everywhere else on the site.
 const apps = computed(() => {
-    const menu = ((theme.value.nav ?? []) as Entry[]).find((entry) => entry.text === "TestNet Apps");
+    const menu = ((theme.value.nav ?? []) as Entry[]).find((entry) => entry.text === "Testnet Apps");
     return (menu?.items ?? [])
         .flatMap((item) => item.props?.groups?.flatMap((group) => group.items) ?? [item])
         .filter((item) => item.text && item.link)

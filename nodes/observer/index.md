@@ -1,6 +1,6 @@
 # Run an Observer
 
-Run an [observer](/reference/glossary/#observer) on ASI:Chain TestNet. The observer follows the chain and answers read requests, but never creates blocks.
+Run an [observer](/reference/glossary/#observer) on ASI:Chain Testnet. The observer follows the chain and answers read requests, but never creates blocks.
 
 The commands are written for bash. On Windows run them in a WSL terminal such as Ubuntu with the WSL integration of Docker Desktop turned on.
 
@@ -13,7 +13,7 @@ You need:
 - TCP ports `40400` and `40404` open to the internet.
 - A machine that meets the [system requirements](#system-requirements).
 
-This page covers a node of TestNet. To run a read-only node of your own shard, use [Set Up a Private Shard](/nodes/private-shard/) instead.
+This page covers a node of Testnet. To run a read-only node of your own shard, use [Set Up a Private Shard](/nodes/private-shard/) instead.
 
 ## System Requirements
 
@@ -38,8 +38,8 @@ Run all steps in one bash terminal. In a new terminal, run the block of Set the 
 The values of the network are already filled in. Replace only the value in angle brackets.
 
 - `PUBLIC_HOST` is the public IP address or DNS name at which other nodes reach this machine. Find the IP address with `curl -4 -s https://ifconfig.me`. Behind a home router, forward TCP `40400` and `40404` to this machine.
-- `NETWORK_ID`, `SHARD_NAME` and `BOOTSTRAP_URI` identify TestNet and its entry node.
-- `NODE_IMAGE` is the node build that TestNet reports in `/api/status`.
+- `NETWORK_ID`, `SHARD_NAME` and `BOOTSTRAP_URI` identify Testnet and its entry node.
+- `NODE_IMAGE` is the node build that Testnet reports in `/api/status`.
 
 ```bash
 NODE_TAG="$(curl -s https://rpc.testnet.asichain.io/api/status | jq -r .version.node | sed -E 's/.*\(([^)]+)\)/\1/')"
@@ -52,7 +52,7 @@ BOOTSTRAP_URI='rnode://4cadd9886def799dae30129419dd9fbd15da5dad@bootstrap.p2p.te
 
 ### Start the Observer
 
-This block creates the data volume, gives the node access to it and starts the node. The token flags set the token of TestNet, and they must match the network.
+This block creates the data volume, gives the node access to it and starts the node. The token flags set the token of Testnet, and they must match the network.
 
 ```bash
 docker volume create observer-data
@@ -116,7 +116,7 @@ docker restart observer
 <CardGrid columns="2">
 <DocCard title="Node Image" href="/nodes/image/">Image selection, ports and configuration flags</DocCard>
 <DocCard title="Run a Validator" href="/nodes/validator/">Create the key, start the node and bond the validator with ASI from the faucet</DocCard>
-<DocCard title="Network Endpoints" href="/reference/endpoints/">Public addresses of TestNet</DocCard>
+<DocCard title="Network Endpoints" href="/reference/endpoints/">Public addresses of Testnet</DocCard>
 <DocCard title="ASI Block Explorer" href="/explorer/usage/">Read blocks and deploys in the browser</DocCard>
 <DocCard title="Troubleshooting" href="/help/troubleshooting/">What to check when peers stay at 0</DocCard>
 </CardGrid>

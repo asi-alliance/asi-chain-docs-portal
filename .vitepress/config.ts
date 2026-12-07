@@ -21,7 +21,7 @@ const sidebar = [
     collapsed: false,
     items: [
       { text: 'What Is ASI:Chain', link: '/overview/' },
-      { text: 'Get TestNet ASI', link: '/quick-start/get-asi/' },
+      { text: 'Get Testnet ASI', link: '/quick-start/get-asi/' },
     ]
   },
   {
@@ -173,10 +173,10 @@ export default defineConfig({
     },
     
     // Both menus are drawn by components/LinkMenu.vue, which shows each link with an icon from
-    // components/icons.ts, its name and the host or repository it opens. The home page reads the TestNet
+    // components/icons.ts, its name and the host or repository it opens. The home page reads the Testnet
     // apps from here as well, so an app added to this menu also gets a panel there.
     nav: [
-      { text: 'TestNet Apps', items: [
+      { text: 'Testnet Apps', items: [
           { component: 'LinkMenu', props: { groups: [
             { items: [
               { text: 'Wallet', link: 'https://wallet.testnet.asichain.io', icon: 'wallet' },
@@ -213,7 +213,7 @@ export default defineConfig({
     sidebar,
 
     footer: {
-      message: 'ASI:Chain TestNet',
+      message: 'ASI:Chain Testnet',
       copyright: 'Test tokens have no real value.'
     },
 

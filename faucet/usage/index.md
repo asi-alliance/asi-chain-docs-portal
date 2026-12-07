@@ -1,12 +1,12 @@
 # Faucet
 
-The ASI:Chain Faucet sends test ASI to a wallet address on ASI:Chain TestNet. These tokens have no real value and are meant for testing transfers and contract deployments. Open it at [faucet.testnet.asichain.io](https://faucet.testnet.asichain.io).
+The ASI:Chain Faucet sends test ASI to a wallet address on ASI:Chain Testnet. These tokens have no real value and are meant for testing transfers and contract deployments. Open it at [faucet.testnet.asichain.io](https://faucet.testnet.asichain.io).
 
 ::: warning Security Notice
 The faucet never asks you to sign a transaction or to enter a seed phrase, a private key or a password. If a page asks for any of these, you are not on the official faucet.
 :::
 
-For the short path from a new wallet to a balance, see [Get TestNet ASI](/quick-start/get-asi/).
+For the short path from a new wallet to a balance, see [Get Testnet ASI](/quick-start/get-asi/).
 
 ## Rules
 
@@ -22,7 +22,7 @@ The page shows the current terms above the **FAUCET** button.
 
 ### Enter the Address
 
-Copy your address from **Receive** in the [ASI Wallet](/wallet/usage/#receive) and paste it into the **Address** field. A TestNet address is 50 to 54 characters long and starts with `1111`.
+Copy your address from **Receive** in the [ASI Wallet](/wallet/usage/#receive) and paste it into the **Address** field. A Testnet address is 50 to 54 characters long and starts with `1111`.
 
 As soon as the address is valid, the page loads its balance and shows it under **Address Balance**, next to the **FAUCET** button. Above the button the page states the terms.
 
@@ -80,6 +80,6 @@ The balance updates when the status becomes `Finalized`. If it shows the old val
 <DocCard title="ASI Wallet" href="/wallet/usage/">Open your account at wallet.testnet.asichain.io</DocCard>
 <DocCard title="Send ASI" href="/wallet/usage/#send">Transfer the tokens you received</DocCard>
 <DocCard title="ASI Block Explorer" href="/explorer/usage/">Look up the transfer at explorer.testnet.asichain.io</DocCard>
-<DocCard title="Get TestNet ASI" href="/quick-start/get-asi/">The short path from a new wallet to a balance</DocCard>
+<DocCard title="Get Testnet ASI" href="/quick-start/get-asi/">The short path from a new wallet to a balance</DocCard>
 <DocCard title="Faucet Source" href="https://github.com/asi-alliance/asi-chain-faucet/tree/dev">github.com/asi-alliance/asi-chain-faucet</DocCard>
 </CardGrid>

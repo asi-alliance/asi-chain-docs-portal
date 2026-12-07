@@ -1,6 +1,6 @@
 # Custom Network Connection
 
-The ASI Wallet at [wallet.testnet.asichain.io](https://wallet.testnet.asichain.io) comes with one built-in network, ASI Chain Testnet. To use the wallet with your own node, such as a local observer or a private shard, add a custom network on the **Network Settings** page of the [ASI Wallet](/wallet/usage/#network-settings). The TestNet addresses are listed on the [Network Endpoints](/reference/endpoints/) page.
+The ASI Wallet at [wallet.testnet.asichain.io](https://wallet.testnet.asichain.io) comes with one built-in network, ASI Chain Testnet. To use the wallet with your own node, such as a local observer or a private shard, add a custom network on the **Network Settings** page of the [ASI Wallet](/wallet/usage/#network-settings). The Testnet addresses are listed on the [Network Endpoints](/reference/endpoints/) page.
 
 You need a running node. To start one, see [Run an Observer](/nodes/observer/).
 
@@ -30,11 +30,11 @@ ASI Chain Testnet is built into the wallet. It is not listed on this page and ca
 ## Form Fields
 
 - **Network Name** is the label shown in the network selector. It cannot be empty and must differ, ignoring case, from the name of every other network, including ASI Chain Testnet.
-- **Node API Profile** tells the wallet which node implementation answers on the URLs below. The list offers `Rust node` and `Scala node`. ASI:Chain TestNet runs on Rust nodes, and a node started by following [Run an Observer](/nodes/observer/) is a Rust node, so choose `Rust node`.
-- **Native token decimals** is the number of decimal places of the network's token, from 0 to 18. The form starts with 8, so set it to 18 for ASI:Chain TestNet and for any node that uses 18 decimals. A private shard uses the value of its `--native-token-decimals` flag (see [Set Up a Private Shard](/nodes/private-shard/)). The field reports `Native token decimals must be an integer from 0 to 18.` for anything else.
+- **Node API Profile** tells the wallet which node implementation answers on the URLs below. The list offers `Rust node` and `Scala node`. ASI:Chain Testnet runs on Rust nodes, and a node started by following [Run an Observer](/nodes/observer/) is a Rust node, so choose `Rust node`.
+- **Native token decimals** is the number of decimal places of the network's token, from 0 to 18. The form starts with 8, so set it to 18 for ASI:Chain Testnet and for any node that uses 18 decimals. A private shard uses the value of its `--native-token-decimals` flag (see [Set Up a Private Shard](/nodes/private-shard/)). The field reports `Native token decimals must be an integer from 0 to 18.` for anything else.
 - **Validator URL** is where the wallet sends deploys and transfers.
 - **Read-only URL** is where the wallet sends read queries, such as balances, deploy status and blocks. There is no fallback to the validator URL, so enter the same address again if one node serves both.
-- **Indexer URL** is the GraphQL endpoint the wallet reads transaction history from. The field cannot be left empty, and without a working indexer the Transactions page has no history to show. If you have no indexer of your own, you can enter the TestNet indexer address from [Network Endpoints](/reference/endpoints/). The history then shows TestNet data, not your node's.
+- **Indexer URL** is the GraphQL endpoint the wallet reads transaction history from. The field cannot be left empty, and without a working indexer the Transactions page has no history to show. If you have no indexer of your own, you can enter the Testnet indexer address from [Network Endpoints](/reference/endpoints/). The history then shows Testnet data, not your node's.
 
 The optional **Service URLs** block has three fields. **Bridge Backend URL** is the address of the Bridge backend for this network. **Explorer URL** and **Faucet URL** are links to your own explorer and faucet. When you fill in the last two, the menu shows **Explorer** and **Faucet** entries for this network.
 

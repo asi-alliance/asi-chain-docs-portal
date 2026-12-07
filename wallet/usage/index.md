@@ -2,7 +2,7 @@
 
 ASI Wallet is a browser wallet for ASI:Chain. It has no backend of its own: it keeps your keys in the browser, signs transactions locally and talks directly to the network nodes and the [indexer](/reference/glossary/#indexer), the service that stores the transaction history. A [Rholang](/reference/glossary/#rholang) editor for deploying contracts is built in.
 
-The TestNet wallet is at [wallet.testnet.asichain.io](https://wallet.testnet.asichain.io). It connects to ASI:Chain TestNet out of the box, so there is nothing to configure. Connecting the wallet to your own node is described in [Custom Network Connection](/wallet/custom-network/).
+The Testnet wallet is at [wallet.testnet.asichain.io](https://wallet.testnet.asichain.io). It connects to ASI:Chain Testnet out of the box, so there is nothing to configure. Connecting the wallet to your own node is described in [Custom Network Connection](/wallet/custom-network/).
 
 ::: warning Back Up Your Recovery Phrase
 The wallet shows the recovery phrase once, when the wallet is created. Anyone who has it can control your accounts, and if you lose both the phrase and the browser data you lose access for good. Write the phrase down, keep it offline, and never put it in a screenshot or a text file.
@@ -51,7 +51,7 @@ The wallet asks for the password every time you open it in a browser that alread
 
 ## Get Test Tokens
 
-Open **Receive** and click **Copy ASI Address**, then request tokens from the ASI:Chain Faucet at [faucet.testnet.asichain.io](https://faucet.testnet.asichain.io). [Get TestNet ASI](/quick-start/get-asi/) walks through it, and the [Faucet](/faucet/usage/) page explains the statuses and errors. When the faucet shows `Finalized`, click **Refresh Balances** on **Accounts**.
+Open **Receive** and click **Copy ASI Address**, then request tokens from the ASI:Chain Faucet at [faucet.testnet.asichain.io](https://faucet.testnet.asichain.io). [Get Testnet ASI](/quick-start/get-asi/) walks through it, and the [Faucet](/faucet/usage/) page explains the statuses and errors. When the faucet shows `Finalized`, click **Refresh Balances** on **Accounts**.
 
 ## Wallet
 
@@ -157,7 +157,7 @@ The column headers open filters: a time range (the last hour up to the last 180 
 
 ### Lite Mode
 
-Lite mode is a single code field with the **Phlo Limit** (20000000 by default) and the **Phlo Price**. [Phlo](/reference/glossary/#phlo) is the unit that pays for computation. The price is read-only and shows the minimum price that the validator accepts, 100000000000 on TestNet. The line under the field repeats it as **Validator minimum**.
+Lite mode is a single code field with the **Phlo Limit** (20000000 by default) and the **Phlo Price**. [Phlo](/reference/glossary/#phlo) is the unit that pays for computation. The price is read-only and shows the minimum price that the validator accepts, 100000000000 on Testnet. The line under the field repeats it as **Validator minimum**.
 
 - **Load Example** fills the field with a sample contract.
 - **Explore** runs the code read-only, without a deploy.
@@ -221,7 +221,7 @@ The **Delete Wallet** icon in the header removes the wallet and all its accounts
 
 ## Network Settings
 
-TestNet is built into the wallet, so it does not appear on this page and cannot be edited. **Network Settings** is for networks of your own, for example a local node. The form is **Custom Network Configuration**.
+Testnet is built into the wallet, so it does not appear on this page and cannot be edited. **Network Settings** is for networks of your own, for example a local node. The form is **Custom Network Configuration**.
 
 ![The Network Settings page with the Custom Network Configuration form.](/images/wallet/settings-network.light.webp){.light-only width=648 height=1203}
 ![The Network Settings page with the Custom Network Configuration form.](/images/wallet/settings-network.dark.webp){.dark-only width=648 height=1203}
@@ -231,7 +231,7 @@ TestNet is built into the wallet, so it does not appear on this page and cannot 
 ## Next Steps
 
 <CardGrid columns="2">
-<DocCard title="Get TestNet ASI" href="/quick-start/get-asi/">Request test tokens for your address</DocCard>
+<DocCard title="Get Testnet ASI" href="/quick-start/get-asi/">Request test tokens for your address</DocCard>
 <DocCard title="Custom Network Connection" href="/wallet/custom-network/">Connect the wallet to your own node</DocCard>
 <DocCard title="ASI Block Explorer" href="/explorer/usage/">Look up blocks and transactions</DocCard>
 <DocCard title="Wallet Source" href="https://github.com/asi-alliance/asi-chain-wallet/tree/dev">github.com/asi-alliance/asi-chain-wallet</DocCard>

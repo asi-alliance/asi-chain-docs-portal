@@ -1,6 +1,6 @@
 # ASI Block Explorer
 
-The explorer shows blocks, transactions, validators and network statistics for ASI:Chain TestNet. Open it at [explorer.testnet.asichain.io](https://explorer.testnet.asichain.io).
+The explorer shows blocks, transactions, validators and network statistics for ASI:Chain Testnet. Open it at [explorer.testnet.asichain.io](https://explorer.testnet.asichain.io).
 
 To check a faucet or wallet transfer, paste its [deploy ID](/reference/glossary/#deploy-id) or your address into the search box.
 

@@ -1,6 +1,6 @@
 # Run a Validator
 
-Run a [validator node](/nodes/roles/) on ASI:Chain TestNet, check that it follows the network, then [bond](/reference/glossary/#bond) the validator with the [Wallet SDK](/wallet-sdk/overview/). The stake is at least 1,000 ASI, and the fee of the bond [deploy](/reference/glossary/#deploy) comes on top.
+Run a [validator node](/nodes/roles/) on ASI:Chain Testnet, check that it follows the network, then [bond](/reference/glossary/#bond) the validator with the [Wallet SDK](/wallet-sdk/overview/). The stake is at least 1,000 ASI, and the fee of the bond [deploy](/reference/glossary/#deploy) comes on top.
 
 ::: info Terminal
 The commands are written for bash.
@@ -137,7 +137,7 @@ docker run --rm -u root --platform linux/amd64 --entrypoint install \
 
 ### Start the Node
 
-Type the password that you set in Convert the Key. `read` does not show it, and the node reads it from `F1R3NODE_VALIDATOR_PASSWORD`. The token flags set the token of TestNet.
+Type the password that you set in Convert the Key. `read` does not show it, and the node reads it from `F1R3NODE_VALIDATOR_PASSWORD`. The token flags set the token of Testnet.
 
 ```bash
 read -rsp 'Key password: ' F1R3NODE_VALIDATOR_PASSWORD; echo
@@ -195,7 +195,7 @@ The line `Balance for <address>: <atomic units>` must show at least `10010000000
 
 ### Submit the Bond
 
-The [Wallet SDK](/wallet-sdk/overview/) signs the bond with the validator key and sends it over HTTPS to the validator API of TestNet. Open the Create the Script section below and run its code block. It saves `bond.mjs` to `$HOME/validator-bond`, and the next code block runs the script in a Node.js container that installs the SDK.
+The [Wallet SDK](/wallet-sdk/overview/) signs the bond with the validator key and sends it over HTTPS to the validator API of Testnet. Open the Create the Script section below and run its code block. It saves `bond.mjs` to `$HOME/validator-bond`, and the next code block runs the script in a Node.js container that installs the SDK.
 
 ::: details Create the Script
 ```bash
@@ -223,7 +223,7 @@ const term = `new deployId(\`rho:system:deployId\`), deployerId(\`rho:system:dep
 
 const client = await Client.create({
   networksConfig: {
-    TestNet: {
+    Testnet: {
       ValidatorURL: env.VALIDATOR_HTTP,
       ReadOnlyURL: env.OBSERVER_HTTP,
       IndexerURL: "https://explorer.testnet.asichain.io/v1/graphql",
@@ -231,7 +231,7 @@ const client = await Client.create({
       nativeTokenDecimals: 18,
     },
   },
-  defaultNetwork: "TestNet",
+  defaultNetwork: "Testnet",
   storageOptions: { nodeStorageDir: await mkdtemp(join(tmpdir(), "bond-")) },
 });
 const password = randomUUID();

@@ -1,6 +1,6 @@
 # Network Topology
 
-Learn which role each node and service plays, which ports a node listens on by default and which of them to open in a firewall. TestNet addresses are on [Network Endpoints](/reference/endpoints/).
+Learn which role each node and service plays, which ports a node listens on by default and which of them to open in a firewall. Testnet addresses are on [Network Endpoints](/reference/endpoints/).
 
 ## Roles
 
@@ -26,7 +26,7 @@ Applications and the indexer can talk to any node that exposes the API ports, in
 | Port | Protocol | Purpose | Access |
 |---|---|---|---|
 | 40400 | TCP | P2P transport between nodes | Open to peers |
-| 40401 | TCP, gRPC | External API, Deploy service | Public behind a network ACL. TestNet validators do not open it to outside clients |
+| 40401 | TCP, gRPC | External API, Deploy service | Public behind a network ACL. Testnet validators do not open it to outside clients |
 | 40402 | TCP, gRPC | Internal API: Repl, Deploy, Propose, Lsp | Private |
 | 40403 | TCP, HTTP | Public HTTP API: `/api/*` including deploy submission, `/status`, `/metrics` | Public behind a gateway or ACL |
 | 40404 | TCP, gRPC | Peer discovery ([Kademlia](/reference/glossary/#kademlia)) | Open to peers |

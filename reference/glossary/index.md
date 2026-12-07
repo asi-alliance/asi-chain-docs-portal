@@ -32,7 +32,7 @@ A bootstrap node is the node that a new node contacts first to find the other pe
 
 ## Bridge
 
-The bridge moves ASI between ASI:Chain TestNet and Ethereum Sepolia, a test network of Ethereum. It locks the amount in a vault on the source network, and after the oracles confirm the lock, it pays out the same amount from the vault on the destination network. See [Bridge](/bridge/).
+The bridge moves ASI between ASI:Chain Testnet and Ethereum Sepolia, a test network of Ethereum. It locks the amount in a vault on the source network, and after the oracles confirm the lock, it pays out the same amount from the vault on the destination network. See [Bridge](/bridge/).
 
 ## Bridge Vault
 
@@ -72,7 +72,7 @@ An exploratory deploy runs a program against the current state and returns the r
 
 ## Faucet
 
-The faucet is the TestNet service that sends test ASI to an address. It refuses an address whose balance is at or above its limit. See [Faucet](/faucet/usage/).
+The faucet is the Testnet service that sends test ASI to an address. It refuses an address whose balance is at or above its limit. See [Faucet](/faucet/usage/).
 
 ## Finalized Block
 
@@ -143,7 +143,7 @@ See [Token Amounts](/reference/token-amounts/).
 
 ## Network ID
 
-The network ID is a label of the network, set by the `--network-id` option, with `testnet` by default. ASI:Chain TestNet uses `ASItestnet`, so set it for TestNet. A node refuses to join a network whose ID differs from its own.
+The network ID is a label of the network, set by the `--network-id` option, with `testnet` by default. ASI:Chain Testnet uses `ASItestnet`, so set it for Testnet. A node refuses to join a network whose ID differs from its own.
 
 ## Node ID
 
