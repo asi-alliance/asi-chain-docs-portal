@@ -1,32 +1,54 @@
 # Sequence Diagrams
 
-These diagrams show the calls the ASI Wallet makes to ASI:Chain nodes when it sends tokens and when it reads a balance. [Wallet Components](/architecture/component-diagrams/wallet/#network-connections) lists each call and the address it uses.
+Interaction flows between ASI:Chain components.
 
-← [Back to Architecture Overview](/architecture/)
+← [Back to Architecture Overview](../)
 
 ## Available Diagrams
 
-### [Transaction Flow](/architecture/sequence-diagrams/transaction/)
+### [Transaction Flow](./transaction/)
 
-What happens between sending tokens and the finalized transfer.
+Complete flow from user initiating a transfer to confirmation.
 
-- Check and reserve the amount
-- Sign the deploy
-- Submit it to the validator
-- Watch the deploy until it is finalized
+- Preparation phase (signing)
+- Submission to validator
+- Block confirmation
 
-### [Balance Query](/architecture/sequence-diagrams/balance/)
+### [Balance Query](./balance/)
 
-How the wallet reads and shows the balance of an account.
+How the wallet retrieves account balance.
 
-- Read-only query to the node
-- Funds reserved by pending operations
-- Atomic units and refresh interval
+- Read-only query execution
+- Unit conversion (dust to ASI)
+- Auto-refresh mechanism
 
-## Next Steps
+## Quick Reference
 
-<CardGrid columns="2">
-<DocCard title="Component Diagrams" href="/architecture/component-diagrams/">Node, explorer and wallet components</DocCard>
-<DocCard title="State Diagrams" href="/architecture/state-diagrams/">Startup and runtime behavior of the Rust node</DocCard>
-<DocCard title="ASI Wallet" href="/wallet/usage/">How to use the wallet</DocCard>
-</CardGrid>
+| Operation | Nodes Involved |
+|-----------|---------------|
+| Send tokens | Validator + Observer |
+| Check balance | Observer only |
+| Deploy contract | Validator + Observer |
+
+## Simplified Flow
+
+```mermaid
+graph LR
+    subgraph "Write Operations"
+        W1[Wallet] --> |signed deploy| V[Validator]
+        V --> |block| BC[Blockchain]
+    end
+    
+    subgraph "Read Operations"
+        W2[Wallet] --> |query| R[Observer]
+        R --> |result| W2
+    end
+```
+
+---
+
+## Related Documentation
+
+- [Component Diagrams](../component-diagrams/) - Internal architecture
+- [State Diagrams](../state-diagrams/) - Node lifecycle
+- [Wallet Usage](/wallet/usage/) - User guide
