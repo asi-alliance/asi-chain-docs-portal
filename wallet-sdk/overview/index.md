@@ -35,13 +35,13 @@ The package ships ES module and CommonJS builds with type declarations. The exam
 
 A network can also set `nativeTokenDecimals`, the number of decimal places of its token. It defaults to 8, while ASI has 18, so set it to 18 if you use the conversion methods of `Client`. The examples below pass `18` to the conversion functions instead.
 
-TestNet runs Rust nodes, so use `NodeApiProfile.RUST`. Deploys go to the validator, reads go to the observer, and history comes from the indexer. The addresses are in the example below and listed on [Network Endpoints](/reference/endpoints/).
+Testnet runs Rust nodes, so use `NodeApiProfile.RUST`. Deploys go to the validator, reads go to the observer, and history comes from the indexer. The addresses are in the example below and listed on [Network Endpoints](/reference/endpoints/).
 
 ```ts
 import { NodeApiProfile, type TNetworksConfig } from "@asichain/asi-wallet-sdk";
 
 export const networksConfig: TNetworksConfig = {
-  TestNet: {
+  Testnet: {
     ValidatorURL: "https://rpc.testnet.asichain.io/validator",
     ReadOnlyURL: "https://rpc.testnet.asichain.io",
     IndexerURL: "https://explorer.testnet.asichain.io/v1/graphql",
@@ -117,13 +117,13 @@ await client.close();
 
 ### Read a Balance
 
-To read the balance of an address on TestNet, create a client with the `networksConfig` from [Configure Networks](#configure-networks). Save that `networksConfig` block as `networks.ts` and the code below as `balance.mts` in the same directory. Get ASI for the address from the [faucet](/faucet/usage/) first.
+To read the balance of an address on Testnet, create a client with the `networksConfig` from [Configure Networks](#configure-networks). Save that `networksConfig` block as `networks.ts` and the code below as `balance.mts` in the same directory. Get ASI for the address from the [faucet](/faucet/usage/) first.
 
 ```ts
 import { Client, fromAtomicAmount } from "@asichain/asi-wallet-sdk";
 import { networksConfig } from "./networks";
 
-const client = await Client.create({ networksConfig, defaultNetwork: "TestNet" });
+const client = await Client.create({ networksConfig, defaultNetwork: "Testnet" });
 const balance = await client.getBalance("<address>");
 console.log("Balance:", fromAtomicAmount(balance, 18));
 await client.close();
@@ -265,5 +265,5 @@ The SDK has four layers. `Client` sits on top, and your application talks to it.
 <DocCard title="Wallet SDK API Reference" href="/wallet-sdk/api-reference/">A page for every SDK module</DocCard>
 <DocCard title="Client" href="/wallet-sdk/api-reference/client/">Wallets, networks, balances, transfers and events</DocCard>
 <DocCard title="Error Types" href="/wallet-sdk/api-reference/error-types/">Machine-readable codes of SDK errors</DocCard>
-<DocCard title="Get TestNet ASI" href="/quick-start/get-asi/">Fund an address from the faucet</DocCard>
+<DocCard title="Get Testnet ASI" href="/quick-start/get-asi/">Fund an address from the faucet</DocCard>
 </CardGrid>

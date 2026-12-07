@@ -134,7 +134,7 @@
   background-color: transparent;
 }
 
-/* LinkMenu draws the TestNet Apps and GitHub menus. A row is the icon in a tinted square, as on the home
+/* LinkMenu draws the Testnet Apps and GitHub menus. A row is the icon in a tinted square, as on the home
    page, the name and, in mono, the host or repository it opens. The whole row is the link and takes a soft
    fill under the pointer. */
 
@@ -699,7 +699,7 @@
   top: 1px;
 }
 
-/* The header buttons (search, the TestNet Apps and GitHub menus, the theme switch) show the same ring as the links of
+/* The header buttons (search, the Testnet Apps and GitHub menus, the theme switch) show the same ring as the links of
    the sidebar and the cards. The browser default is black on the light theme, white on the dark one, and on a menu
    button it is as tall as the bar and touches its lower border, so those rings sit inside the button. */
 

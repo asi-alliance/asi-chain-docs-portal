@@ -1,6 +1,6 @@
 # Bridge
 
-The [bridge](/reference/glossary/#bridge) moves ASI between ASI:Chain TestNet and the Ethereum test network [Ethereum Sepolia](/reference/glossary/#ethereum-sepolia). This page explains what it moves, how a transfer runs from the lock to the payout, and what limits apply. The addresses and limits that the bridge uses are published by its [Bridge API](/reference/bridge-api/).
+The [bridge](/reference/glossary/#bridge) moves ASI between ASI:Chain Testnet and the Ethereum test network [Ethereum Sepolia](/reference/glossary/#ethereum-sepolia). This page explains what it moves, how a transfer runs from the lock to the payout, and what limits apply. The addresses and limits that the bridge uses are published by its [Bridge API](/reference/bridge-api/).
 
 ## What the Bridge Does
 
@@ -14,7 +14,7 @@ The bridge has two routes, from ASI:Chain to Ethereum Sepolia and from Ethereum 
 
 | Network | Key in the API | Route ID | Asset | Decimals |
 |---|---|---|---|---|
-| ASI:Chain TestNet | `asi` | `0` | ASI, the native token | 18 |
+| ASI:Chain Testnet | `asi` | `0` | ASI, the native token | 18 |
 | Ethereum Sepolia | `sepolia` | `11155111` | ASIb, an ERC-20 token | 18 |
 
 `11155111` is the chain ID of Ethereum Sepolia. Each network has its own vault. All assets have 18 decimals, so 1 ASI and 1 ASIb are both 10<sup>18</sup> [atomic units](/reference/glossary/#atomic-units), and the bridge converts nothing on the way. These are test tokens and have no real value.

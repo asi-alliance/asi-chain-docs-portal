@@ -94,7 +94,7 @@ Other fields of a chain, such as `endpointId`, `sourceAppId` and `destinationApp
 |---|---|
 | `status` | `active` when the bridge accepts transfers |
 | `available` | `true` when the API could check the application, with the reason in `reason` if not |
-| `maxSharedAmount` | The largest amount of one transfer to this network, in atomic units. The limit can differ by network, so read it from your own `/config` response. In the response above it is 1000 ASI for both `asi-asi` and `asi-sepolia` |
+| `maxSharedAmount` | The largest amount of one transfer to this network, in atomic units. The limit can differ by network, so read it from your own `/config` response |
 | `checkedAt`, `expiresAt` | The time of the check and the time when it expires |
 
 ## Read the Vault Balances
@@ -224,6 +224,6 @@ curl -s https://bridge.testnet.asichain.io/bridge-api/api/v2/messages/0x00000000
 <CardGrid columns="2">
 <DocCard title="Bridge" href="/bridge/">What the bridge moves, how a transfer runs and which limits apply</DocCard>
 <DocCard title="Token Amounts" href="/reference/token-amounts/">Convert between ASI and atomic units</DocCard>
-<DocCard title="Network Endpoints" href="/reference/endpoints/">Public addresses of the ASI:Chain TestNet services</DocCard>
+<DocCard title="Network Endpoints" href="/reference/endpoints/">Public addresses of the ASI:Chain Testnet services</DocCard>
 <DocCard title="Glossary" href="/reference/glossary/">Definitions of the bridge terms</DocCard>
 </CardGrid>

@@ -13,7 +13,7 @@ Use the Wallet SDK to sign and send transactions from TypeScript code, or the Wa
 ## Reference
 
 <CardGrid columns="2">
-<DocCard title="Network Endpoints" href="/reference/endpoints/">TestNet addresses</DocCard>
+<DocCard title="Network Endpoints" href="/reference/endpoints/">Testnet addresses</DocCard>
 <DocCard title="Container Images" href="/reference/container-images/">The published images and where to find their tags</DocCard>
 <DocCard title="Technical Architecture" href="/architecture/">Components, data flow and network topology</DocCard>
 <DocCard title="Token Amounts" href="/reference/token-amounts/">Decimals, atomic units and exact amounts</DocCard>

@@ -1,6 +1,6 @@
 # Run a Validator
 
-Start the validator, connect it to TestNet through the public P2P bootstrap and verify that it follows finalized blocks. Then submit the [bond](/reference/glossary/#bond) from the validator's signing account. The minimum stake is 1,000 ASI. The account also pays the deploy fee.
+Run a [validator node](/nodes/roles/) on ASI:Chain Testnet, check that it follows the network, then [bond](/reference/glossary/#bond) the validator with the [Wallet SDK](/wallet-sdk/overview/). The stake is at least 1,000 ASI, and the fee of the bond [deploy](/reference/glossary/#deploy) comes on top.
 
 ::: info Terminal
 The commands are written for bash.
@@ -18,9 +18,10 @@ You need Docker, OpenSSL 3 and jq, plus:
 
 - A public IP address or DNS name of this machine.
 - TCP ports `40400` and `40404` open to the internet.
-- ASI for the stake and the fees, see [Fund the Validator](#fund-the-validator).
-- For the Rust CLI submission option, a private gRPC endpoint from the operator of a bonded validator. The Wallet SDK submission option uses public HTTPS.
+- ASI for the stake and the fee, see [Fund the Validator](#fund-the-validator).
 - A machine that meets the [system requirements](#system-requirements).
+
+If you cannot open ports, for example because the machine is behind carrier-grade NAT, run the node on a server with a public IP address.
 
 ## System Requirements
 
@@ -42,20 +43,21 @@ Run all steps in one bash terminal. In a new terminal, run the block of Set the 
 
 ### Set the Variables
 
-Set the public host and stake below. Both submission options use the same network and signing account.
+The values of the network are already filled in. Replace the two values in angle brackets:
 
 - `PUBLIC_HOST` is the public IP address or DNS name of this machine.
-- `STAKE_ATOMIC_UNITS` is the stake in [atomic units](/reference/token-amounts/), at least `1000000000000000000000`, which is 1000 ASI.
+- `STAKE_ATOMIC_UNITS` is the stake in [atomic units](/reference/token-amounts/), at least `1000000000000000000000`, which is 1,000 ASI.
 
 ```bash
 NODE_TAG="$(curl -s https://rpc.testnet.asichain.io/api/status | jq -r .version.node | sed -E 's/.*\(([^)]+)\)/\1/')"
 NODE_IMAGE="public.ecr.aws/l2u2v4a8/asi-chain/node-rust:$NODE_TAG"
 CLIENT_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/client:dev'
+NODEJS_IMAGE='node:22-slim'
 NETWORK_ID='ASItestnet'
 SHARD_NAME='testnet'
 PUBLIC_HOST='<public IP or DNS name of this machine>'
 BOOTSTRAP_URI='rnode://4cadd9886def799dae30129419dd9fbd15da5dad@bootstrap.p2p.testnet.asichain.io?protocol=40400&discovery=40404'
-BONDED_VALIDATOR_HTTP='https://rpc.testnet.asichain.io/validator'
+VALIDATOR_HTTP='https://rpc.testnet.asichain.io/validator'
 OBSERVER_HTTP='https://rpc.testnet.asichain.io'
 PHLO_PRICE='100000000000'
 STAKE_ATOMIC_UNITS='<stake in atomic units, at least 1000000000000000000000>'
@@ -70,6 +72,7 @@ client() {
 
 docker pull --platform linux/amd64 "$CLIENT_IMAGE"
 docker pull --platform linux/amd64 "$NODE_IMAGE"
+docker pull "$NODEJS_IMAGE"
 ```
 
 ### Create the Validator Key
@@ -134,7 +137,7 @@ docker run --rm -u root --platform linux/amd64 --entrypoint install \
 
 ### Start the Node
 
-Type the password that you set in Convert the Key. `read` does not show it, and the node reads it from `F1R3NODE_VALIDATOR_PASSWORD`. The token flags set the token of TestNet.
+Type the password that you set in Convert the Key. `read` does not show it, and the node reads it from `F1R3NODE_VALIDATOR_PASSWORD`. The token flags set the token of Testnet.
 
 ```bash
 read -rsp 'Key password: ' F1R3NODE_VALIDATOR_PASSWORD; echo
@@ -155,15 +158,9 @@ docker run -d --name validator --platform linux/amd64 \
 Anyone with access to Docker on this machine can read the password with `docker inspect validator`.
 :::
 
-If an observer already uses the default ports on this host, keep its volume and peer identity separate. For the validator, replace the three Docker mappings above with `-p 40410:40410 -p 40414:40414 -p 127.0.0.1:40413:40403` and add `--protocol-port=40410 --discovery-port=40414` after `run`. Forward TCP 40410 and 40414 to this host if it is behind NAT. Use local HTTP port 40413 for the validator checks below. [Peer ports and shared hosts](/reference/endpoints/#peer-connections)
-
 ### Check Synchronization
 
-Ask the node for its state and repeat until it is synchronized, which can take several minutes. If `peers` stays at 0, see [No Peer Connection](/help/troubleshooting/#no-peer-connection). `/api/ready` answers `{"ready":true} HTTP 200`, and `/api/status` of a synchronized node shows:
-
-- `"isReady": true`
-- a `"peers"` value above 0
-- a `"lastFinalizedBlockNumber"` that grows from one run to the next
+Ask the node for its state and repeat until it is synchronized, which can take several minutes. `/api/ready` then answers `{"ready":true} HTTP 200`, and `/api/status` shows `"isReady": true`, `"peers"` above 0 and a `"lastFinalizedBlockNumber"` that grows between runs. If `peers` stays at 0, see [No Peer Connection](/help/troubleshooting/#no-peer-connection).
 
 ```bash
 LOCAL_HTTP=http://127.0.0.1:40403  # use 40413 for the shared-host example
@@ -172,9 +169,9 @@ curl -fsS "$LOCAL_HTTP/api/status" \
   | jq '{isValidator, isReady, peers, networkId, shardId, lastFinalizedBlockNumber}'
 ```
 
-![Terminal output of the two checks. The ready route answers HTTP 200, and jq prints isReady true, the number of peers and the last finalized block.](/images/nodes/validator-sync.webp){.console width=680 height=235}
+![Terminal output of the two checks. The ready route answers HTTP 200, and jq prints isValidator and isReady true, the number of peers, the network ID, the shard name testnet and the last finalized block.](/images/nodes/validator-sync.webp){.console width=680 height=315}
 
-Before funding the validator, compare its finalized blocks with the public observer. Use the local HTTP port you published. Run this check twice and wait for a higher height on the second run. Each hash should return `true`. A fresh node can have peers while it imports the approved state, and it can be ready while it catches up to the public tip.
+Then compare the [finalized blocks](/reference/glossary/#finalized-block) of your node with those of the public [observer](/reference/glossary/#observer). Run the commands below twice. The block number grows between the runs, and the hash check prints `true` both times.
 
 ```bash
 block=$(curl -fsS "$LOCAL_HTTP/api/last-finalized-block?view=summary")
@@ -186,9 +183,7 @@ curl -fsS "$OBSERVER_HTTP/api/status" | jq '.lastFinalizedBlockNumber'
 
 ### Fund the Validator
 
-Fund the address printed by [Create the Validator Key](#create-the-validator-key). The four genesis validators each started with 1,000,000 ASI. An additional validator can bond 1,000 ASI. At a limit of 10,000,000 phlo and a price of 100,000,000,000 atomic units per phlo, allow up to 1 ASI for the fee, for a total balance of at least 1,001 ASI.
-
-The [faucet](/faucet/usage/) pays 100 ASI while the balance before a claim is strictly below 1,000 ASI. Starting from zero, ten finalized payments reach exactly 1,000 ASI. Transfer the fee reserve from another funded TestNet account. Check the balance before signing. [Current faucet configuration](https://faucet.testnet.asichain.io/api/config)
+Request ASI from the [faucet](/faucet/usage/) for the address printed in [Create the Validator Key](#create-the-validator-key). `echo "$VALIDATOR_ADDRESS"` prints it again. The stake is 1,000 ASI, and the bond deploy reserves up to 1 ASI more for the fee, so make 11 requests of 100 ASI each. Then check the balance.
 
 ```bash
 client wallet-balance --address "$VALIDATOR_ADDRESS" --http "$OBSERVER_HTTP"
@@ -196,28 +191,85 @@ client wallet-balance --address "$VALIDATOR_ADDRESS" --http "$OBSERVER_HTTP"
 
 ![Terminal output of wallet-balance. The line Balance for the validator address ends with the balance in atomic units.](/images/nodes/validator-balance.webp){.console width=680 height=215}
 
-The output has the form `Balance for <address>: <atomic units>`.
+The line `Balance for <address>: <atomic units>` must show at least `1001000000000000000000`.
 
 ### Submit the Bond
 
-Choose one submission method. Keep the deploy ID it returns and use the public observer to check the result.
+The [Wallet SDK](/wallet-sdk/overview/) signs the bond with the validator key and sends it over HTTPS to the validator API of Testnet. Open the Create the Script section below and run its code block. It saves `bond.mjs` to `$HOME/validator-bond`, and the next code block runs the script in a Node.js container that installs the SDK.
 
-**Public HTTPS with the Wallet SDK.** Select the signing account whose public key matches `VALIDATOR_PUBLIC_KEY`. Configure `ValidatorURL` as `https://rpc.testnet.asichain.io/validator` and `ReadOnlyURL` as `https://rpc.testnet.asichain.io`. Use the SDK's `deploy` method with the PoS bond term, stake in atomic units, shard `testnet` and the fee settings used above. The SDK signs locally and submits to `POST /validator/api/deploy` on the public RPC origin. Save the returned `deployId`. The client implementation shows the contract call and how it returns the PoS verdict. [SDK deploy parameters](/wallet-sdk/api-reference/client/#transfers-and-deploys) · [PoS bond term](https://github.com/asi-alliance/asi-chain-client/blob/572b90a975002eece75e9fddd2d4dad766f2bb3a/src/pos.rs#L190-L205)
+::: details Create the Script
+```bash
+mkdir -p "$HOME/validator-bond"
+cat > "$HOME/validator-bond/bond.mjs" <<'EOF'
+import { readFileSync } from "node:fs";
+import { mkdtemp } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { randomUUID } from "node:crypto";
+import { Client, NodeApiProfile } from "@asichain/asi-wallet-sdk";
 
-**Rust CLI with private gRPC access.** Set the gRPC endpoint supplied by the validator operator. The P2P bootstrap URI is for node discovery. Public TestNet offers HTTPS for client submissions.
+const env = process.env;
+if (env.BOND_ACTION === "bond" && !/^[0-9]+$/.test(env.STAKE_ATOMIC_UNITS ?? "")) throw new Error("STAKE_ATOMIC_UNITS must be a whole number");
+const call = {
+  bond: `@PoS!("bond", *deployerId, ${env.STAKE_ATOMIC_UNITS}n, *resultCh)`,
+  withdraw: `@PoS!("withdraw", *deployerId, *resultCh)`,
+}[env.BOND_ACTION];
+if (!call) throw new Error("BOND_ACTION must be bond or withdraw");
+const term = `new deployId(\`rho:system:deployId\`), deployerId(\`rho:system:deployerId\`), rl(\`rho:registry:lookup\`), poSCh, resultCh in {
+  rl!(\`rho:system:pos\`, *poSCh) |
+  for (@(_, PoS) <- poSCh) { ${call} } |
+  for (@result <- resultCh) { deployId!(result) }
+}`;
+
+const client = await Client.create({
+  networksConfig: {
+    Testnet: {
+      ValidatorURL: env.VALIDATOR_HTTP,
+      ReadOnlyURL: env.OBSERVER_HTTP,
+      IndexerURL: "https://explorer.testnet.asichain.io/v1/graphql",
+      nodeApiProfile: NodeApiProfile.RUST,
+      nativeTokenDecimals: 18,
+    },
+  },
+  defaultNetwork: "Testnet",
+  storageOptions: { nodeStorageDir: await mkdtemp(join(tmpdir(), "bond-")) },
+});
+const password = randomUUID();
+const privateKey = Uint8Array.from(Buffer.from(readFileSync("/keys/private_key.hex", "utf8").trim(), "hex"));
+const wallet = await client.createPrivateKeyWallet({ privateKey, accountName: "validator" }, password);
+const account = wallet.getAccounts()[0];
+console.log(`Address:   ${account.getAddress()}`);
+
+const deploy = await client.deploy({
+  walletId: wallet.getId(), accountId: account.getId(), term,
+  phloLimit: 10000000, phloPrice: env.PHLO_PRICE, shardId: env.SHARD_NAME,
+}, password);
+console.log(`Deploy ID: ${deploy.deployId}`);
+const state = await new Promise((resolve) => {
+  const timer = setTimeout(() => resolve("Timeout, the deploy is not finalized after 300 s"), 300000);
+  deploy.subscribe({
+    onConfirmed: () => { clearTimeout(timer); resolve("Finalized"); },
+    onError: (error) => { clearTimeout(timer); resolve(`Error, ${error.message}`); },
+  });
+});
+console.log(`State:     ${state}`);
+await client.close();
+process.exit(state === "Finalized" ? 0 : 1);
+EOF
+```
+:::
 
 ```bash
-BONDED_VALIDATOR_GRPC='<operator-provided gRPC URL>'
-client bond-validator --stake "$STAKE_ATOMIC_UNITS" \
-  --private-key-file /keys/private_key.hex \
-  --grpc "$BONDED_VALIDATOR_GRPC" --http "$BONDED_VALIDATOR_HTTP" \
-  --observer "$OBSERVER_HTTP" --shard-id "$SHARD_NAME" \
-  --phlo-price "$PHLO_PRICE" --max-wait 300
+docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e BOND_ACTION=bond \
+  -e STAKE_ATOMIC_UNITS="$STAKE_ATOMIC_UNITS" -e PHLO_PRICE="$PHLO_PRICE" \
+  -e SHARD_NAME="$SHARD_NAME" -e VALIDATOR_HTTP="$VALIDATOR_HTTP" \
+  -e OBSERVER_HTTP="$OBSERVER_HTTP" \
+  --mount "type=bind,src=$KEY_DIR,dst=/keys,readonly" \
+  --mount "type=bind,src=$HOME/validator-bond,dst=/bond" -w /bond \
+  "$NODEJS_IMAGE" sh -c 'npm install --silent --no-audit --no-fund @asichain/asi-wallet-sdk@2.3.0 && node bond.mjs'
 ```
 
-![Terminal output of bond-validator with the stake, the phlo limit, the deploy ID, the block hash, the total time and Bonding complete.](/images/nodes/validator-bond.webp){.console width=680 height=295}
-
-The CLI prints `Deploy ID` and checks the PoS result before reporting `Bonding complete`. For either submission method, look up the original deploy ID if the response times out. Check finalized inclusion, then verify the exact key and amount with `validator-status` below. A finalized deploy can still carry a failed contract result.
+The script prints the vault address and the `Deploy ID`, and its last line is `State: Finalized`. [Wait for Activation](#wait-for-activation) shows whether the contract took the stake. After `Timeout` or `Error`, set `DEPLOY_ID` to the printed deploy ID and check the deploy before you bond again. The deploy is in the chain when `deploy-status` shows `State: Finalized` and `Rejection count: 0`.
 
 ```bash
 DEPLOY_ID='<deploy ID>'
@@ -240,8 +292,6 @@ client validator-status --public-key "$VALIDATOR_PUBLIC_KEY" --http "$OBSERVER_H
 
 ![Terminal output of validator-status after the epoch boundary with the lines BONDED, ACTIVE: participating in consensus and PROPOSING.](/images/nodes/validator-status-active.webp){.console width=680 height=295}
 
-To confirm block production, open a block at one of the reported heights in the [Explorer](https://explorer.testnet.asichain.io/). Compare its proposer with `VALIDATOR_PUBLIC_KEY`, copy that block's hash and check `GET /api/is-finalized/{hash}` on the public observer. A `true` result for that exact block confirms the validator authored a finalized block. Several blocks can share a height.
-
 </Steps>
 
 ## Manage the Node
@@ -257,7 +307,11 @@ docker restart validator
 2. Remove the container with `docker rm -f validator`.
 3. Type the password again and run the `docker run -d` command of [Start the Node](#start-the-node). Keep the volume `validator-data`. It holds the key and the node identity.
 
-The [validator lifecycle guide](https://github.com/asi-alliance/asi-chain-client/blob/rust-dev/docs/guides/bonding-a-validator.md) of the client covers bonding, activation and withdrawal.
+To withdraw the stake, run the `docker run` command of [Submit the Bond](#submit-the-bond) with `BOND_ACTION=withdraw` instead of `BOND_ACTION=bond`. After the next epoch boundary `validator-status` reports `NOT BONDED` together with the block after which the stake returns to the vault.
+
+::: tip Observer on the Same Host
+Give the validator its own ports. In [Start the Node](#start-the-node) replace the three port mappings with `-p 40410:40410 -p 40414:40414 -p 127.0.0.1:40413:40403`, add `--protocol-port=40410 --discovery-port=40414` after `run` and open TCP `40410` and `40414` instead of `40400` and `40404`. The checks then use port `40413`. See [Peer Connections](/reference/endpoints/#peer-connections).
+:::
 
 ## Next Steps
 

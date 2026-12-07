@@ -1,6 +1,6 @@
 # Frequently Asked Questions
 
-Answers to common questions about TestNet tokens, wallets, the faucet, the explorer, nodes and the Wallet CLI.
+Answers to common questions about Testnet tokens, wallets, the faucet, the explorer, nodes and the Wallet CLI.
 
 <TopicColumns>
 
@@ -22,9 +22,9 @@ Answers to common questions about TestNet tokens, wallets, the faucet, the explo
 
 ## Getting Started
 
-### What Are TestNet Tokens?
+### What Are Testnet Tokens?
 
-TestNet ASI is a test token for trying out transfers, contracts and nodes. It has no real value and cannot be exchanged for real currency.
+Testnet ASI is a test token for trying out transfers, contracts and nodes. It has no real value and cannot be exchanged for real currency.
 
 ### Where Do I Begin?
 
@@ -72,7 +72,7 @@ The wallet refreshes account data every 30 seconds.
 
 ### How Do I Get Test Tokens?
 
-Create a wallet account, copy its address and paste it into the faucet at [faucet.testnet.asichain.io](https://faucet.testnet.asichain.io). The steps are in [Get TestNet ASI](/quick-start/get-asi/).
+Create a wallet account, copy its address and paste it into the faucet at [faucet.testnet.asichain.io](https://faucet.testnet.asichain.io). The steps are in [Get Testnet ASI](/quick-start/get-asi/).
 
 ### Is There a Waiting Period Between Requests?
 
@@ -112,11 +112,11 @@ A validator and an observer need at least 4 CPU cores, 16 GB of memory and a 500
 
 ### Which Container Registry Should I Use?
 
-`public.ecr.aws/l2u2v4a8/asi-chain/`. [Container Images](/reference/container-images/) lists the node, indexer, explorer, wallet, faucet, faucet API, Wallet CLI and ASI client images with the tag to use for each. [Select the Image](/nodes/image/#select-the-image) shows how to read the node build that TestNet runs.
+`public.ecr.aws/l2u2v4a8/asi-chain/`. [Container Images](/reference/container-images/) lists the node, indexer, explorer, wallet, faucet, faucet API, Wallet CLI and ASI client images with the tag to use for each. [Select the Image](/nodes/image/#select-the-image) shows how to read the node build that Testnet runs.
 
 ### Where Do I Find a Node Address?
 
-The TestNet addresses and the bootstrap address are on [Network Endpoints](/reference/endpoints/).
+The Testnet addresses and the bootstrap address are on [Network Endpoints](/reference/endpoints/).
 
 ### Which Ports Must Be Reachable?
 
@@ -148,7 +148,7 @@ An integer in atomic units. With ASI's 18 decimal places, `1000000000000000000` 
 
 ### What Does the Bridge Do?
 
-The bridge moves ASI between ASI:Chain TestNet and Ethereum Sepolia. The [Bridge](/bridge/) page explains how a transfer runs and which limits apply.
+The bridge moves ASI between ASI:Chain Testnet and Ethereum Sepolia. The [Bridge](/bridge/) page explains how a transfer runs and which limits apply.
 
 </Panel>
 

@@ -23,7 +23,7 @@ docker run --rm --platform linux/amd64 --network none "$WALLET_IMAGE" send --hel
 
 The CLI works with the HTTP and gRPC API of a Rust node, such as one started from the [node image](/nodes/image/) or a [private shard](/nodes/private-shard/).
 
-Create a private `.env` file in your working directory. Use the block from [TestNet](#testnet) or [Private Shard](#private-shard) below. The CLI has no default node addresses, and every command, including `create`, stops at startup if these four values are missing:
+Create a private `.env` file in your working directory. Use the block from [Testnet](#testnet) or [Private Shard](#private-shard) below. The CLI has no default node addresses, and every command, including `create`, stops at startup if these four values are missing:
 
 - `VALIDATOR_GRPC_URL`, the gRPC endpoint of a [validator](/reference/glossary/#validator), which `send` uses to submit the [deploy](/reference/glossary/#deploy).
 - `VALIDATOR_HTTP_URL`, the HTTP endpoint of the same validator.
@@ -43,7 +43,6 @@ VALIDATOR_HTTP_URL=http://<validator-host>:<http-port>
 OBSERVER_HTTP_URL=http://<read-only-node-host>:<http-port>
 OUTPUT_DIR=./credentials
 EXPECTED_TOKEN_SYMBOL=ASI
-SHARD_ID=root
 DEPLOY_MAX_WAIT_SECONDS=480
 DEPLOY_CHECK_INTERVAL_SECONDS=5
 NODE_CONNECT_TIMEOUT_SECONDS=10
@@ -74,11 +73,11 @@ It does not limit a `history` session after the connection is up, because `histo
 
 If the endpoint reports an error, sends an invalid response or closes early, `export` exits with an error and writes no file. Without `GRAPHQL_URL` both commands stop with `GRAPHQL_URL is required for history/export`.
 
-### TestNet
+### Testnet
 
-On ASI:Chain TestNet, `create`, `balance`, `history` and `export` work from any machine. Get ASI for the wallet address from the [faucet](/faucet/usage/) first. `balance` reads the public observer API and prints the balance in [atomic units](/reference/glossary/#atomic-units), which the CLI calls `dust`, and in ASI.
+On ASI:Chain Testnet, `create`, `balance`, `history` and `export` work from any machine. Get ASI for the wallet address from the [faucet](/faucet/usage/) first. `balance` reads the public observer API and prints the balance in [atomic units](/reference/glossary/#atomic-units), which the CLI calls `dust`, and in ASI.
 
-`VALIDATOR_GRPC_URL` must hold a valid URL, but `balance` does not connect to it, so the placeholder `http://validator.example:40401` is enough. Replace it with a real validator only when you use `send`.
+`VALIDATOR_GRPC_URL` must hold a valid URL, but `balance` does not connect to it, so the placeholder `http://validator.example:40401` is enough. Testnet validators do not open gRPC to outside clients, so `send` works only on a [private shard](#private-shard).
 
 ```env [.env]
 VALIDATOR_GRPC_URL=http://validator.example:40401
@@ -129,7 +128,7 @@ docker run --rm --platform linux/amd64 \
 
 The working directory of the image is `/app`, so the default `OUTPUT_DIR=./credentials` puts the wallet file into `credentials/wallet_info.json` on the host.
 
-The output ends with the wallet address. Copy it to the [faucet](/faucet/usage/) to get TestNet ASI. The private key is printed with it, so store it before you close the terminal:
+The output ends with the wallet address. Copy it to the [faucet](/faucet/usage/) to get Testnet ASI. The private key is printed with it, so store it before you close the terminal:
 
 ```text
 ✔ Wallet created successfully!
@@ -247,8 +246,8 @@ A deploy that fails after the queue accepted it ends with one of these errors:
 ## Next Steps
 
 <CardGrid columns="2">
-  <DocCard title="Network Endpoints" href="/reference/endpoints/">TestNet applications and network settings</DocCard>
-  <DocCard title="Get TestNet ASI" href="/quick-start/get-asi/">Fund a wallet address from the faucet</DocCard>
+  <DocCard title="Network Endpoints" href="/reference/endpoints/">Testnet applications and network settings</DocCard>
+  <DocCard title="Get Testnet ASI" href="/quick-start/get-asi/">Fund a wallet address from the faucet</DocCard>
   <DocCard title="Set Up a Private Shard" href="/nodes/private-shard/">Start a shard to try balance and send</DocCard>
   <DocCard title="Troubleshooting" href="/help/troubleshooting/">Find a symptom and work through its checks</DocCard>
 </CardGrid>

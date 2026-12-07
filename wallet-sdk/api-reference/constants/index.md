@@ -20,7 +20,6 @@ import { GasFee, SCALA_FAULT_TOLERANCE_THRESHOLD } from "@asichain/asi-wallet-sd
 |----------|------|-------|-------------|
 | `ASI_DECIMALS` | `number` | `8` | Exponent used to compute `ASI_BASE_UNIT`. The conversion functions take `decimals` as an argument instead. |
 | `NATIVE_TOKEN_DECIMALS_AMOUNT` | `number` | `8` | Fallback precision. An [`Asset`](/wallet-sdk/api-reference/asset/) without `decimals` gets it, and so does a network config without `nativeTokenDecimals`. The `Client` conversion methods use the value of the current network. For ASI pass `18`. |
-| `ASI_COIN_TYPE` | `number` | `60` | BIP-44 coin type of ASI. |
 | `MAX_NATIVE_TOKEN_DECIMALS` | `number` | `18` | Largest allowed `nativeTokenDecimals` of a network. |
 | `POWER_BASE` | `number` | `10` | Base used to compute `ASI_BASE_UNIT`. |
 | `ASI_BASE_UNIT` | `bigint` | `100_000_000n` | `POWER_BASE ** ASI_DECIMALS`. |

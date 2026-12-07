@@ -42,7 +42,7 @@ The wallet is at [wallet.testnet.asichain.io](https://wallet.testnet.asichain.io
 #### Fix
 
 - If the explorer shows the transaction as finalized, the balance appears after the next refresh. If the explorer does not show it after 15 minutes, request the tokens again.
-- The built-in TestNet entry cannot be edited, and your own network is added with the Custom Network form described on [Custom Network Connection](/wallet/custom-network/).
+- The built-in Testnet entry cannot be edited, and your own network is added with the Custom Network form described on [Custom Network Connection](/wallet/custom-network/).
 
 See [ASI Wallet](/wallet/usage/) for the screens.
 
@@ -54,15 +54,15 @@ See [ASI Wallet](/wallet/usage/) for the screens.
 
 #### Check
 
-The faucet refuses an address whose balance is 1,000 ASI or more. The page then shows this message:
+The faucet refuses an address whose balance is 1,500 ASI or more. The page then shows this message:
 
 ```text
-Your balance must be below 1,000 ASI to claim tokens.
+Your balance must be below 1,500 ASI to claim tokens.
 ```
 
 #### Fix
 
-Request the tokens for an address whose balance is below 1,000 ASI. See [Faucet](/faucet/usage/) for how the page checks a request and what each status means.
+Request the tokens for an address whose balance is below 1,500 ASI. See [Faucet](/faucet/usage/) for how the page checks a request and what each status means.
 
 </Panel>
 
@@ -76,7 +76,7 @@ The faucet page checks the transfer status every 30 seconds and stops after 15 m
 
 #### Fix
 
-If the first request is still pending, a second request resumes it and does not send more tokens. Once the first request is finalized or has failed, a new request sends another 100 ASI as long as your balance is below 1,000 ASI.
+If the first request is still pending, a second request resumes it and does not send more tokens. Once the first request is finalized or has failed, a new request sends another 100 ASI as long as your balance is below 1,500 ASI.
 
 </Panel>
 
@@ -157,7 +157,7 @@ Check these in order.
 
 1. The network runs the Rust node. A node started with the bootstrap of a network that does not run the Rust node lists other nodes in `/api/status` but keeps `peers` at 0.
 2. The bootstrap URI is complete and the node ID in it belongs to the bootstrap node. The ID is the `address` field of `/api/status` on that node.
-3. `--network-id` equals the `networkId` that the bootstrap node reports. On ASI:Chain TestNet it is `ASItestnet`, and the default `testnet` fits only a shard that you start yourself. A node with another network ID gets no peers, and its connections close with `Wrong network id`.
+3. `--network-id` equals the `networkId` that the bootstrap node reports. On ASI:Chain Testnet it is `ASItestnet`, and the default `testnet` fits only a shard that you start yourself. A node with another network ID gets no peers, and its connections close with `Wrong network id`.
 4. `--shard-name` equals the `shardId` that the bootstrap node reports. The default is `root`. With another name the node gets a peer but does not become ready, and `lastFinalizedBlockNumber` stays at `-1`.
 5. `--host` is an address that the other nodes can reach. A joining node must be reachable as well as able to connect out, because the bootstrap node answers the handshake on the advertised address.
 6. TCP `40400` and TCP `40404` are open for peers. Discovery on `40404` uses TCP. Do not open the API and admin ports to fix P2P connectivity.
@@ -209,11 +209,13 @@ Use the host port and the base path that the mapping shows. Keep internal gRPC `
 
 A joining node imports the approved state and recent blocks. Check the log for progress through download, DAG import and replay. After the transition to Running, compare the local finalized height and hash with the public observer as described in [Check Synchronization](/nodes/validator/#check-synchronization).
 
-If restoration stops with `no height-0 block is held and no genesis hash was learned`, preserve the data volume. Record the image tag, shard ID, approved block height and the sanitized error for [a node report](#report-a-problem). This error occurs during state restoration after peer contact. Repeating a bond or opening client gRPC does not restore the missing state.
+If restoration stops with `no height-0 block is held and no genesis hash was learned`, the network has a bonded validator that has not proposed a block yet. The blocks with that bond leave the restore window after several hundred blocks, and until then a new node cannot restore the state.
 
 #### Fix
 
-Do not delete the data directory of a node that peers already know. The node identity is the TLS certificate in that directory, so a new directory produces a new identity and a full re-join, while peers keep the old identity in their routing tables. Back up state and private inputs before any recovery, and do not run Docker-wide prune commands as a troubleshooting step.
+After the restoration error, wait, then remove the container and its volume and start the node again. The node holds no state yet, so the new volume loses nothing. If the error comes back, see [Report a Problem](#report-a-problem).
+
+In every other case, do not delete the data directory of a node that peers already know. The node identity is the TLS certificate in that directory, so a new directory produces a new identity and a full re-join, while peers keep the old identity in their routing tables. Back up state and private inputs before any recovery, and do not run Docker-wide prune commands as a troubleshooting step.
 
 </Panel>
 
@@ -243,7 +245,7 @@ Divide `blocksUntilNextEpoch` by the number of blocks that finalized in the minu
 
 If the status is `NOT ACTIVE` after the boundary, or the bond command timed out, look at the deploy before you send anything again. A timeout says nothing about the cause.
 
-Replace the value in angle brackets with the deploy ID from the output of `bond-validator`.
+Replace the value in angle brackets with the `Deploy ID` that the bond command printed.
 
 ```bash
 DEPLOY_ID='<deploy ID>'
@@ -259,7 +261,7 @@ Act on what the deploy shows.
   - The fee is at most `phlo_limit * phlo_price`, and the bond uses a phlo limit of 10,000,000.
   - Fund the vault again as in [Fund the Validator](/nodes/validator/#fund-the-validator) and bond again.
 - A block hash and no error mean that the deploy is in a block and has no verdict yet. Run `deploy-status` again and do not bond again.
-- If inclusion is still pending, check the original deploy ID and the submission endpoint. The public SDK submits over HTTPS to the validator route. The CLI requires a private gRPC endpoint. Reconcile the original deploy before retrying. [Submit the Bond](/nodes/validator/#submit-the-bond)
+- If the output has no block hash yet, the validator has not included the deploy. Run `deploy-status` again later with the same deploy ID and do not bond again while the deploy is pending.
 - `already bonded` means that the key is in the bond set. Do not repeat the bond. Wait for the boundary.
 
 If the bond is recorded and the validator stays `NOT ACTIVE` after the boundary, see [Report a Problem](#report-a-problem).

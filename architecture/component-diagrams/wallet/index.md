@@ -64,7 +64,7 @@ The SDK reads three addresses and a node profile for every network from its conf
 | `IndexerURL` | [GraphQL](/reference/glossary/#graphql) endpoint with transaction history |
 | `nodeApiProfile` | Node profile, `rust` for the Rust node. It selects the Rholang terms, the request body of balance queries and how the SDK reads deploy finalization |
 
-The wallet comes with TestNet preconfigured. Its addresses are listed on [Network Endpoints](/reference/endpoints/).
+The wallet comes with Testnet preconfigured. Its addresses are listed on [Network Endpoints](/reference/endpoints/).
 
 Which call goes to which address:
 

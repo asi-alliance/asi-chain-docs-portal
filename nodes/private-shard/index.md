@@ -1,6 +1,6 @@
 # Set Up a Private Shard
 
-Start a shard of your own on one machine with one validator and a read-only node, then add a second validator. The shard has its own [genesis](/reference/glossary/#genesis) and is not connected to ASI:Chain TestNet.
+Start a shard of your own on one machine with one validator and a read-only node, then add a second validator. The shard has its own [genesis](/reference/glossary/#genesis) and is not connected to ASI:Chain Testnet.
 
 ::: info Terminal
 The commands are written for bash.
@@ -14,7 +14,7 @@ In WSL keep key files in the Linux home directory, not under `/mnt/c`, because t
 
 ## Before You Start
 
-You need Docker, OpenSSL 3, curl and jq on one machine, with internet access because the node image tag comes from TestNet. Host ports `40403`, `40413` and `40453` must be free. The shard runs on that machine only. Run all steps in one bash terminal. If you open a new terminal, run the variable blocks of the steps you have already done again.
+You need Docker, OpenSSL 3, curl and jq on one machine, with internet access because the node image tag comes from Testnet. Host ports `40403`, `40413` and `40453` must be free. The shard runs on that machine only. Run all steps in one bash terminal. If you open a new terminal, run the variable blocks of the steps you have already done again.
 
 ## Required Decisions
 
@@ -72,7 +72,7 @@ client generate-vault-address --private-key-file /keys/private_key.hex
 
 Create the two genesis files in a directory named `genesis` inside an empty working folder, for example `~/shard`. Stay in this folder until you finish the page. The genesis wallet later funds the second validator, so its balance is large.
 
-- `bonds.txt` has one line per [bonded validator](/reference/glossary/#bonded-validator), `<public-key> <stake>`. The stake here is 1000000 atomic units, and the 1000 ASI minimum of TestNet does not apply to this shard.
+- `bonds.txt` has one line per [bonded validator](/reference/glossary/#bonded-validator), `<public-key> <stake>`. The stake here is 1000000 atomic units, and the 1000 ASI minimum of Testnet does not apply to this shard.
 - `wallets.txt` has one line per funded vault, `<vault-address>,<balance>`. The balance is in [atomic units](/reference/token-amounts/), and 10^24 is 1,000,000 ASI.
 
 ```bash
@@ -87,7 +87,7 @@ cat genesis/bonds.txt genesis/wallets.txt
 
 ### Start a Single-Node Shard
 
-A single node creates its own genesis with `--standalone`. The tag of `NODE_IMAGE` comes from TestNet, so the shard runs the same node build.
+A single node creates its own genesis with `--standalone`. The tag of `NODE_IMAGE` comes from Testnet, so the shard runs the same node build.
 
 ```bash
 NODE_TAG="$(curl -s https://rpc.testnet.asichain.io/api/status | jq -r .version.node | sed -E 's/.*\(([^)]+)\)/\1/')"
@@ -157,7 +157,7 @@ curl -s http://localhost:40453/api/status \
 
 ### Add a Validator
 
-A second validator joins the running shard and becomes active at an epoch boundary. Set the variables below. If you opened a new terminal, run this block again.
+A second validator joins the running shard and becomes active at an epoch boundary. Set the variables below. If you opened a new terminal, run this block again. [Run a Validator](/nodes/validator/) uses the same key directory, volume and container names. If that validator runs on the same machine, choose other names here.
 
 ```bash
 NODE_TAG="$(curl -s https://rpc.testnet.asichain.io/api/status | jq -r .version.node | sed -E 's/.*\(([^)]+)\)/\1/')"
@@ -373,6 +373,6 @@ The key directories `$HOME/shard-keys` and `$HOME/validator-keys` and the `genes
 
 <CardGrid columns="2">
 <DocCard title="Node Image" href="/nodes/image/">Image selection, ports and configuration flags</DocCard>
-<DocCard title="Run a Validator" href="/nodes/validator/">Create the key, start the node and submit the bond. Needs admission by the ASI:Chain team and 1001 ASI</DocCard>
+<DocCard title="Run a Validator" href="/nodes/validator/">Create the key, start the node and bond the validator with ASI from the faucet</DocCard>
 <DocCard title="Wallet CLI" href="/cli/usage/">Check balances against the shard's read-only node</DocCard>
 </CardGrid>

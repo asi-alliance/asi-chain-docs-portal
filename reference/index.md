@@ -1,9 +1,9 @@
 # Reference
 
-Look up the TestNet addresses, the container images and their tags, the Bridge API, token amounts, the links to ASI:Chain apps, packages and repositories, and the terms used across the documentation.
+Look up the Testnet addresses, the container images and their tags, the Bridge API, token amounts, the links to ASI:Chain apps, packages and repositories, and the terms used across the documentation.
 
 <CardGrid columns="2">
-<DocCard title="Network Endpoints" href="/reference/endpoints/">TestNet addresses</DocCard>
+<DocCard title="Network Endpoints" href="/reference/endpoints/">Testnet addresses</DocCard>
 <DocCard title="Bridge API" href="/reference/bridge-api/">Networks, limits, quotes and transfer status of the bridge</DocCard>
 <DocCard title="Container Images" href="/reference/container-images/">The published images and their tags</DocCard>
 <DocCard title="Token Amounts" href="/reference/token-amounts/">Decimals, atomic units and exact amounts</DocCard>

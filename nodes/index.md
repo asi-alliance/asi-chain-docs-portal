@@ -1,13 +1,13 @@
 # Run a Node
 
-Run a node on ASI:Chain TestNet as a [validator](/reference/glossary/#validator) or an [observer](/reference/glossary/#observer), or start a private [shard](/reference/glossary/#shard) of your own. Pick a role below.
+Run a node on ASI:Chain Testnet as a [validator](/reference/glossary/#validator) or an [observer](/reference/glossary/#observer), or start a private [shard](/reference/glossary/#shard) of your own. Pick a role below.
 
 ## Choose a Role
 
 <CardGrid columns="2">
-<DocCard title="Run a Validator" href="/nodes/validator/">Create the key, start the node and submit the bond. Needs admission by the ASI:Chain team and 1001 ASI</DocCard>
-<DocCard title="Run an Observer" href="/nodes/observer/">Follow TestNet and read chain data</DocCard>
-<DocCard title="Set Up a Private Shard" href="/nodes/private-shard/">Start your own test network on one machine, not connected to TestNet</DocCard>
+<DocCard title="Run a Validator" href="/nodes/validator/">Create the key, start the node and bond the validator with ASI from the faucet</DocCard>
+<DocCard title="Run an Observer" href="/nodes/observer/">Follow Testnet and read chain data</DocCard>
+<DocCard title="Set Up a Private Shard" href="/nodes/private-shard/">Start your own test network on one machine, not connected to Testnet</DocCard>
 </CardGrid>
 
 Start with an observer if you are new.

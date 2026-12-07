@@ -1,10 +1,10 @@
 # Node Image
 
-Select the node image and look up its settings and default ports. The image runs an [observer](/nodes/observer/) or a [validator](/nodes/validator/) of ASI:Chain TestNet, or a node of your own [private shard](/nodes/private-shard/).
+Select the node image and look up its settings and default ports. The image runs an [observer](/nodes/observer/) or a [validator](/nodes/validator/) of ASI:Chain Testnet, or a node of your own [private shard](/nodes/private-shard/).
 
 ## Select the Image
 
-A node that joins TestNet must run the same build as the network, because other builds can reject its blocks. The tags of `node-rust` hold the build date and the source commit, and no general tag points to the build of TestNet. The node of TestNet reports its own build in `/api/status`, and the guides on this site read the image tag from there. The command needs Docker, `curl` and `jq`.
+A node that joins Testnet must run the same build as the network, because other builds can reject its blocks. The tags of `node-rust` hold the build date and the source commit, and no general tag points to the build of Testnet. The node of Testnet reports its own build in `/api/status`, and the guides on this site read the image tag from there. The command needs Docker, `curl` and `jq`.
 
 ```bash
 NODE_TAG="$(curl -s https://rpc.testnet.asichain.io/api/status | jq -r .version.node | sed -E 's/.*\(([^)]+)\)/\1/')"
@@ -56,7 +56,7 @@ The upstream [shard overrides](https://github.com/asi-alliance/asi-chain-rust-no
 
 ## Network Settings
 
-- `--network-id` sets the network ID. The default is `testnet`, and TestNet uses `ASItestnet`. All nodes of a network must use the same value, or connections close with `Wrong network id` and the node gets no peers.
+- `--network-id` sets the network ID. The default is `testnet`, and Testnet uses `ASItestnet`. All nodes of a network must use the same value, or connections close with `Wrong network id` and the node gets no peers.
 - `--host` sets the public address that other nodes use to reach this one. By default the node guesses it from its public IP. A wrong address leaves `peers` at 0.
 - `--bootstrap` names the bootstrap peer as `rnode://<node-id>@<host>?protocol=40400&discovery=40404` and has no default. The `address` field of the peer's `GET /api/status` is this value in full.
 - `--shard-name` sets the shard name, `root` by default.
@@ -85,13 +85,13 @@ The image declares `EXPOSE` only for `40400` to `40404`. The node also listens o
 - `docker run -P` does not publish `40405`.
 - An explicit `-p 40405:40405` does.
 
-On TestNet open `40400` and `40404` to the internet and publish `40403` on `127.0.0.1` only, as the [Run an Observer](/nodes/observer/) and [Run a Validator](/nodes/validator/) guides do. Do not open the whole `40400:40405` range or copy all development mappings to a public host. Port `40403` serves all enabled API routes, so put a gateway in front of it if programs on other machines need it.
+On Testnet open `40400` and `40404` to the internet and publish `40403` on `127.0.0.1` only, as the [Run an Observer](/nodes/observer/) and [Run a Validator](/nodes/validator/) guides do. Do not open the whole `40400:40405` range or copy all development mappings to a public host. Port `40403` serves all enabled API routes, so put a gateway in front of it if programs on other machines need it.
 
 ## Next Steps
 
 <CardGrid columns="2">
-<DocCard title="Run an Observer" href="/nodes/observer/">Follow TestNet and read chain data</DocCard>
-<DocCard title="Run a Validator" href="/nodes/validator/">Create the key, start the node and submit the bond. Needs admission by the ASI:Chain team and 1001 ASI</DocCard>
-<DocCard title="Set Up a Private Shard" href="/nodes/private-shard/">Start your own test network on one machine, not connected to TestNet</DocCard>
+<DocCard title="Run an Observer" href="/nodes/observer/">Follow Testnet and read chain data</DocCard>
+<DocCard title="Run a Validator" href="/nodes/validator/">Create the key, start the node and bond the validator with ASI from the faucet</DocCard>
+<DocCard title="Set Up a Private Shard" href="/nodes/private-shard/">Start your own test network on one machine, not connected to Testnet</DocCard>
 <DocCard title="Container Images" href="/reference/container-images/">The published images and where to find their tags</DocCard>
 </CardGrid>

@@ -4,7 +4,7 @@ ASI has 18 decimal places, so 1 ASI is 1,000,000,000,000,000,000 atomic units. T
 
 ## Fees
 
-A deploy pays for its work in [phlo](/reference/glossary/#phlo). The fee is the phlo used multiplied by the phlo price, and the price is in atomic units of ASI per phlo. ASI:Chain TestNet sets these values:
+A deploy pays for its work in [phlo](/reference/glossary/#phlo). The fee is the phlo used multiplied by the phlo price, and the price is in atomic units of ASI per phlo. ASI:Chain Testnet sets these values:
 
 | Setting | Value |
 |---|---|
@@ -17,7 +17,7 @@ A deploy pays for its work in [phlo](/reference/glossary/#phlo). The fee is the 
 
 ## Faucet Amount
 
-The TestNet faucet sends 100 ASI (`100000000000000000000` atomic units) per request. It refuses an address whose balance is 1,000 ASI or more. `GET https://faucet.testnet.asichain.io/api/config` returns both values. See [Faucet](/faucet/usage/#rules).
+The Testnet faucet sends 100 ASI (`100000000000000000000` atomic units) per request. It refuses an address whose balance is 1,500 ASI or more. `GET https://faucet.testnet.asichain.io/api/config` returns both values. See [Faucet](/faucet/usage/#rules).
 
 ## Convert ASI and Atomic Units
 
