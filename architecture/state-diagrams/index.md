@@ -1,37 +1,55 @@
 # State Diagrams
 
-These pages show how the Rust node from [github.com/asi-alliance/asi-chain-rust-node](https://github.com/asi-alliance/asi-chain-rust-node/tree/dev) starts and what it does once it is running.
+Node lifecycle and state transitions.
 
-← [Back to Architecture Overview](/architecture/)
+← [Back to Architecture Overview](../)
 
-## Pages
+## Available Diagrams
 
-- [Node Startup](/architecture/state-diagrams/startup/) covers the steps from process start to the Running state and the four launch modes.
-- [Running Node](/architecture/state-diagrams/operations/) covers what a validator and a read-only node do after startup.
+### [Startup States](./startup/)
 
-## Lifecycle
+States during node initialization.
 
-The node runs a fixed sequence of startup steps. The launch mode it picks after loading storage decides how it reaches the [Running state](/reference/glossary/#running-state).
+- Initializing → Connecting → Bootstrapping → Syncing → Ready
+- Common startup issues and solutions
 
-A node started with `--standalone` skips the wait for the first peer. Once the node is Running, `GET /api/ready` returns 200 and `GET /api/status` reports `"isReady": true`.
+### [Operational States](./operations/)
 
-## Check the Current State
+Runtime states for active nodes.
 
-```bash
-# Readiness probe: 200 when Running, 503 before that
-curl -s -o /dev/null -w "%{http_code}\n" http://localhost:40403/api/ready
+- Validator consensus cycle (Proposing, Voting, Finalizing)
+- Observer monitoring state
+- Connection recovery
 
-# Role and readiness
-curl -s http://localhost:40403/api/status
+## Simplified Lifecycle
 
-# Log line written on the transition
-docker logs <container> 2>&1 | grep "transition to Running"
+```mermaid
+graph LR
+    Start[Start] --> Init[Initialize]
+    Init --> Sync[Synchronize]
+    Sync --> Run[Running]
+    Run --> |Validator| Cons[Consensus]
+    Run --> |Observer| Mon[Monitoring]
 ```
 
-## Next Steps
+::: warning
+The sync phase can take 1-12 hours for new nodes. See [Troubleshooting](/quick-start/troubleshooting/) for details.
+:::
 
-<CardGrid columns="2">
-<DocCard title="Component Diagrams" href="/architecture/component-diagrams/">Node, explorer and wallet components</DocCard>
-<DocCard title="Sequence Diagrams" href="/architecture/sequence-diagrams/">Interaction flows between the wallet and the nodes</DocCard>
-<DocCard title="Troubleshooting" href="/help/troubleshooting/">Checks for common node and wallet problems</DocCard>
-</CardGrid>
+## Monitoring Commands
+
+```bash
+# Check current state
+docker logs rnode.validator 2>&1 | tail -50
+
+# Monitor state changes
+docker logs -f rnode.validator 2>&1 | grep -E "state|sync|connected"
+```
+
+---
+
+## Related Documentation
+
+- [Component Diagrams](../component-diagrams/) - Node internals
+- [Sequence Diagrams](../sequence-diagrams/) - Interaction flows
+- [Troubleshooting](/quick-start/troubleshooting/) - Common issues

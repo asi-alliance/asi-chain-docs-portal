@@ -1,145 +1,113 @@
 # KeysManager
 
-[Source](https://github.com/asi-alliance/asi-chain-wallet-sdk/blob/dev/src/services/KeysManager/index.ts)
+[Source](https://github.com/asi-alliance/asi-chain-wallet-sdk/blob/main/src/services/KeysManager/index.ts)
 
-`KeysManager` generates secp256k1 keys, converts them to hex and derives [private keys](/reference/glossary/#private-key) for HD wallets. All methods are `static`.
+secp256k1 key generation and management utilities.
 
-## Import
-
-```ts
-import { KeysManager } from "@asichain/asi-wallet-sdk";
-```
-
-## Methods
-
-### generateRandomKey()
-
-```ts
-static generateRandomKey(length?: number): Uint8Array
-```
-
-Generates cryptographically secure random bytes.
-
-| Name | Type | Description |
-|------|------|-------------|
-| `length` | `number` | Optional. Number of bytes. Defaults to `32`. Must be a positive integer. |
-
-Returns `Uint8Array` with the random bytes.
-
-Throws `Error("PrivateKeyLength must be a positive integer")` if `length` is not a positive integer.
-
-### generateKeyPair()
-
-```ts
-static generateKeyPair(keyLength?: number): KeyPair
-```
-
-Generates a random secp256k1 key pair.
-
-| Name | Type | Description |
-|------|------|-------------|
-| `keyLength` | `number` | Optional. Private key length in bytes. Defaults to `32`. |
-
-Returns `KeyPair` as `{ privateKey, publicKey }`.
-
-Throws `Error("PrivateKeyLength must be a positive integer")` if `keyLength` is not a positive integer.
-
-### getKeyPairFromPrivateKey()
-
-```ts
-static getKeyPairFromPrivateKey(privateKey: Uint8Array): KeyPair
-```
-
-Derives a `KeyPair` from an existing private key.
-
-| Name | Type | Description |
-|------|------|-------------|
-| `privateKey` | `Uint8Array` | secp256k1 private key (32 bytes). |
-
-Returns `KeyPair` as `{ privateKey, publicKey }`.
-
-### getPublicKeyFromPrivateKey()
-
-```ts
-static getPublicKeyFromPrivateKey(privateKey: Uint8Array): Uint8Array
-```
-
-Derives the [public key](/reference/glossary/#public-key) from a private key.
-
-| Name | Type | Description |
-|------|------|-------------|
-| `privateKey` | `Uint8Array` | secp256k1 private key (32 bytes). |
-
-Returns `Uint8Array` with the uncompressed public key (65 bytes, starting with `0x04`).
-
-### convertKeyToHex()
-
-```ts
-static convertKeyToHex(key: Uint8Array): string
-```
-
-Converts a binary key to a lowercase hex string.
-
-| Name | Type | Description |
-|------|------|-------------|
-| `key` | `Uint8Array` | Key bytes to encode. |
-
-Returns `string` with the hex-encoded key.
-
-### getInitialHDPathFromOptions()
-
-```ts
-static getInitialHDPathFromOptions(hdWalletOptions: TCreateHDPathWalletOptions): Promise<Bip44Path>
-```
-
-Returns the BIP-44 path for a new HD wallet. With `{ index }` it builds a path from the default BIP-44 coin type of ASI, account 0, change 0 and that index, and with `{ customHDPath }` it returns that path unchanged.
-
-| Name | Type | Description |
-|------|------|-------------|
-| `hdWalletOptions` | `TCreateHDPathWalletOptions` | `{ index: number }` or `{ customHDPath: Bip44Path }`. |
-
-Returns `Promise<Bip44Path>`.
-
-### getPrivateDataFromSeed()
-
-```ts
-static getPrivateDataFromSeed(
-  seed: Uint8Array,
-  path: Bip44Path
-): Promise<IHDWalletPrivateKeyDataFromSeed>
-```
-
-Derives the private key at `path` from a BIP-39 seed.
-
-| Name | Type | Description |
-|------|------|-------------|
-| `seed` | `Uint8Array` | Seed bytes, for example from `KeyDerivation.mnemonicToSeed`. |
-| `path` | `Bip44Path` | Derivation path. |
-
-Returns `Promise<IHDWalletPrivateKeyDataFromSeed>` with `{ privateKey, path, index }`.
-
-## Types
-
-### KeyPair
+**Interface `KeyPair`:**
 
 | Field | Type | Description |
 |-------|------|-------------|
 | `privateKey` | `Uint8Array` | Private key (32 bytes). |
 | `publicKey` | `Uint8Array` | Derived public key. |
 
-### HD Wallet Key Data
+## `generateRandomKey`
 
 ```ts
-interface IBaseHDWalletPrivateKeyData {
-  path: Bip44Path
-  privateKey: Uint8Array
-}
-
-interface IHDWalletPrivateKeyDataFromSeed extends IBaseHDWalletPrivateKeyData {
-  index: number
-}
+generateRandomKey(length?: number): Uint8Array
 ```
 
-::: info Mnemonic Derivation Is in KeyDerivation
-`KeysManager` has no `deriveKeyFromMnemonic`. Use `KeyDerivation.deriveKeyFromMnemonic(mnemonic, bip44path)` from the [KeyDerivation](/wallet-sdk/api-reference/key-derivation/) page.
-:::
+Generates cryptographically secure random bytes.
+
+**Parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `length` | `number` | No | Number of bytes. Defaults to `32`. Must be a positive integer. |
+
+**Returns:** `Uint8Array` — random bytes.
+
+**Throws:** `Error("PrivateKeyLength must be a positive integer")` — if `length` is not a positive integer.
+
+## `generateKeyPair`
+
+```ts
+generateKeyPair(keyLength?: number): KeyPair
+```
+
+Generates a random secp256k1 key pair.
+
+**Parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `keyLength` | `number` | No | Private key length in bytes. Defaults to `32`. |
+
+**Returns:** `KeyPair` — `{ privateKey, publicKey }`.
+
+**Throws:** `Error("PrivateKeyLength must be a positive integer")` — if `keyLength` is invalid.
+
+## `getKeyPairFromPrivateKey`
+
+```ts
+getKeyPairFromPrivateKey(privateKey: Uint8Array): KeyPair
+```
+
+Derives a `KeyPair` from an existing private key.
+
+**Parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `privateKey` | `Uint8Array` | Yes | secp256k1 private key (32 bytes). |
+
+**Returns:** `KeyPair` — `{ privateKey, publicKey }`.
+
+## `getPublicKeyFromPrivateKey`
+
+```ts
+getPublicKeyFromPrivateKey(privateKey: Uint8Array): Uint8Array
+```
+
+Derives the public key from a private key.
+
+**Parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `privateKey` | `Uint8Array` | Yes | secp256k1 private key (32 bytes). |
+
+**Returns:** `Uint8Array` — compressed public key.
+
+## `convertKeyToHex`
+
+```ts
+convertKeyToHex(key: Uint8Array): string
+```
+
+Converts a binary key to a lowercase hex string.
+
+**Parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `key` | `Uint8Array` | Yes | Key bytes to encode. |
+
+**Returns:** `string` — hex-encoded key.
+
+## `deriveKeyFromMnemonic`
+
+```ts
+deriveKeyFromMnemonic(mnemonicWords: string[], options?: Bip44PathOptions): Promise<Uint8Array>
+```
+
+Convenience wrapper over `KeyDerivationService.deriveKeyFromMnemonic`.
+
+**Parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `mnemonicWords` | `string[]` | Yes | Mnemonic word array. |
+| `options` | `Bip44PathOptions` | No | BIP-44 path options. |
+
+**Returns:** `Promise<Uint8Array>` — derived private key (32 bytes).

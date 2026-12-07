@@ -1,65 +1,106 @@
-# Running Node
+# Node Operational States
 
-Once the Rust node is Running, it works as a validator or as a read-only node. This page shows when a validator proposes a block, which checks a block from a peer passes and how the node handles lost peers.
+Runtime states for active validator and observer nodes.
 
-← [Back to State Diagrams](/architecture/state-diagrams/)
+← [Back to State Diagrams](../)
 
-## Roles
+## Validator States
 
-A node in the Running state has one of two roles, and both use the same engine.
+Active validator nodes cycle through consensus states.
 
-| Role | `/api/status` | Behavior |
-|------|---------------|----------|
-| Validator | `isValidator: true` | Proposes blocks while it is bonded and in the active set, validates blocks from peers, serves the API |
-| Read-only | `isValidator: false`, `isReadOnly: true` | Receives and validates blocks, keeps the [DAG](/reference/glossary/#dag) and serves queries. Does not propose |
-
-`isValidator` reports only that the node has a validator key configured, not that it is bonded. A validator that is not yet bonded behaves like a read-only node. It skips proposing and picks up its bond without a restart once the bond takes effect at an epoch boundary.
-
-## Block Proposal
-
-A validator proposes through the heartbeat proposer, which is enabled by default.
-
-<Diagram name="block-proposal" caption="The checks a validator passes before it creates, signs and relays a block." />
-
-The proposer checks every `casper.heartbeat.check-interval` (3 seconds by default), and a deploy submission wakes it immediately. It proposes in these cases:
-
-- There are pending deploys.
-- New blocks from peers arrive. The proposer paces these proposals and skips them while the validator is too far ahead of the last finalized block.
-- The shard is stalled: the last finalized block is older than `max-lfb-age` (3 seconds by default).
-
-While the shard is stalled, every bonded validator proposes at most one empty recovery block per `stale-recovery-min-interval` until finalization resumes. That interval defaults to 1.5 times the check interval.
-
-The diagram has two gates. The synchrony constraint holds a validator back until it has seen blocks from validators holding at least the `synchrony-constraint-threshold` share of the other validators' stake since its own last block. The height constraint holds it back while its most recent block is more than `height-constraint-threshold` blocks above the last finalized block.
-
-A validator waits at least `self-propose-cooldown` (3 seconds by default) between its own proposals.
-
-A single-node development shard can set `casper.heartbeat.enabled = false` and rely on `autopropose` or on an operator calling the admin API.
-
-## Block Validation
-
-A block from a peer passes these checks in order. A block that fails a check is rejected. A block whose parents are not in the DAG yet waits in a buffer until they arrive.
-
-<Diagram name="block-validation" caption="The checks a block from a peer passes in order, and the points where it is rejected or buffered." />
-
-Voting is not a separate step. A validator endorses blocks by listing them in the justifications of its next block, and finalization is computed from the DAG by the clique oracle, so every node reaches it on its own.
-
-## Connection Loss
-
-Two background loops keep the peer list current.
-
-- The clear-connections loop checks peers every `cleanup-interval` (10 seconds) and drops a peer after `heartbeat-failure-threshold` (3) failed checks in a row. A single success resets the count.
-- The node discovery loop looks up new peers through [Kademlia](/reference/glossary/#kademlia), so a dropped peer can return when it answers again.
-
-In the `/api/status` answer, `peers` is the peer count and `lastFinalizedBlockNumber` is the last finalized block.
-
-```bash
-curl -s http://localhost:40403/api/status
+```mermaid
+flowchart TD
+    subgraph Consensus["Consensus Cycle"]
+        Active((Active))
+        Proposing[Proposing]
+        Voting[Voting]
+        Finalizing[Finalizing]
+        
+        Active --> |Create block| Proposing
+        Active --> |Validate block| Voting
+        Active --> |Commit block| Finalizing
+        
+        Proposing --> Active
+        Voting --> Active
+        Finalizing --> Active
+    end
+    
+    subgraph Recovery["Connection Recovery"]
+        Disconnected[Disconnected]
+        Reconnecting[Reconnecting]
+    end
+    
+    Active --> |Network loss| Disconnected
+    Disconnected --> |Auto retry| Reconnecting
+    Reconnecting --> |Restored| Active
 ```
 
-## Next Steps
+## Observer States
 
-<CardGrid columns="2">
-<DocCard title="Node Startup" href="/architecture/state-diagrams/startup/">What happens before Running</DocCard>
-<DocCard title="Component Diagrams" href="/architecture/component-diagrams/">Node, explorer and wallet components</DocCard>
-<DocCard title="Troubleshooting" href="/help/troubleshooting/">Checks for common node and wallet problems</DocCard>
-</CardGrid>
+Observer nodes monitor without participating in consensus.
+
+```mermaid
+flowchart LR
+    subgraph Normal["Normal Operation"]
+        Observer((Observer))
+    end
+    
+    subgraph Recovery["Connection Recovery"]
+        Disconnected[Disconnected]
+        Reconnecting[Reconnecting]
+    end
+    
+    Observer --> |Network loss| Disconnected
+    Disconnected --> |Auto retry| Reconnecting
+    Reconnecting --> |Restored| Observer
+```
+
+::: tip Observer Mode
+Observer nodes continuously receive and store blocks but do not participate in consensus voting.
+:::
+
+## State Descriptions
+
+### Active (Validator)
+
+| State | Trigger | Description |
+|-------|---------|-------------|
+| **Proposing** | Block slot | Creating new block proposal |
+| **Voting** | Received block | Validating peer's block |
+| **Finalizing** | Consensus reached | Committing finalized block |
+
+### Observer
+
+| State | Description |
+|-------|-------------|
+| **Observer** | Receiving and storing blocks |
+| **Disconnected** | Network connection lost |
+| **Reconnecting** | Attempting to restore connection |
+
+## Monitoring
+
+Check current node activity:
+
+```bash
+# Watch consensus activity
+docker logs -f validator 2>&1 | grep -E "propose|vote|finalized"
+
+# Check connection status
+docker logs validator 2>&1 | grep -i "connected\|disconnected"
+```
+
+## Connection Recovery
+
+| Scenario | Auto-Recovery |
+|----------|---------------|
+| Brief network drop | Yes, automatic |
+| Extended outage | Yes, with resync |
+| Bootstrap unreachable | Retry with backoff |
+
+---
+
+## Related Documentation
+
+- [Startup States](../startup/) - Node initialization
+- [Network Topology](../../network-topology/) - Node connections
+- [Troubleshooting](/quick-start/troubleshooting/) - Common issues

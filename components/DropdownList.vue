@@ -1,7 +1,7 @@
 <template>
     <div ref="dropdownHolder" class="dropdown-holder" @click="toggleVisibility">
         <div class="dropdown-title">
-            <div>{{ selectedItem?.title }}</div>
+            <div>{{ selectedItem.title }}</div>
             <div class="arrow-svg-container" :class="{ 'arrow-turn': isOptionsShown }">
                 <svg width="10px" height="6px" viewBox="0 0 10 6" fill="none">
                     <path d="M1 1L5 5L9 1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
@@ -22,8 +22,8 @@
 import type { PropType } from 'vue'
 
 export interface OptionType {
-    value: string,
-    title: string
+    value: String,
+    title: String
 }
 
 export default {
@@ -32,20 +32,12 @@ export default {
             type: Array as PropType<OptionType[]>,
             required: true,
         },
-        value: {
-            type: String,
-            required: true,
-        },
     },
     data() {
         return {
-            isOptionsShown: false as boolean
+            isOptionsShown: false as boolean,
+            selectedItem: this.options[0] as OptionType
         }
-    },
-    computed: {
-        selectedItem(): OptionType | undefined {
-            return this.options.find(option => option.value === this.value);
-        },
     },
     mounted() {
         window.addEventListener('click', this.closeOnBackdropClicks);
@@ -55,6 +47,7 @@ export default {
     },
     methods: {
         selectItem(item: OptionType): void {
+            this.selectedItem = item;
             this.$emit('select', item);
         },
         toggleVisibility(): void {
