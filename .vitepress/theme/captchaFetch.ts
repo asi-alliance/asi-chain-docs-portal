@@ -1,10 +1,10 @@
-import { Plugin } from "vue";
+import type { Plugin } from "vue";
 import { createCaptchaFetchHandler } from "waf-captcha-frontend";
 
-declare module '@vue/runtime-core' {
+declare module 'vue' {
     interface ComponentCustomProperties {
         $captcha: {
-            fetch: ReturnType<typeof createCaptchaFetchHandler> | null;
+            fetch: ReturnType<typeof createCaptchaFetchHandler> | undefined;
             isReady: boolean;
         };
     }
@@ -23,7 +23,7 @@ const initCaptcha = () => {
 
     if (!VITE_CAPTCHA_TOKEN || !VITE_JSAPI_URL) {
         console.warn('Captcha configuration missing');
-        return fetch;
+        return window.fetch.bind(window);
     }
 
     captchaInstance = createCaptchaFetchHandler({

@@ -1,90 +1,53 @@
-# Data Flow Diagrams
+# Data Flow
 
-How data moves through the ASI:Chain ecosystem.
+This page shows how chain data reaches the explorer and the wallet, and how a [deploy](/reference/glossary/#deploy) moves from signature to finalization.
 
-← [Back to Architecture Overview](../)
+## Indexing Path
 
-## Wallet Data Flow
+<Diagram name="data-pipeline" caption="The indexer copies node data into PostgreSQL, Hasura serves it as GraphQL, and the wallet and SDK also read the node directly." />
 
-Data flow from user actions to blockchain.
+The [indexer node client](https://github.com/asi-alliance/asi-chain-indexer/blob/dev/src/grpc_node_client.py) calls the node over gRPC and HTTP. PostgreSQL and [Hasura](/reference/glossary/#hasura) run as separate services. The explorer reads indexed data from Hasura. It does not extract chain blocks and does not own the database.
 
-```mermaid
-graph LR
-    User([User]) --> UI[Wallet UI]
-    UI --> Store[Redux Store]
-    Store --> Services[Services]
-    Services --> Nodes[Blockchain Nodes]
-    Nodes --> Services
-    Services --> Store
-    Store --> UI
-```
+The [indexer](/reference/glossary/#indexer) polls the node every `SYNC_INTERVAL`. Besides blocks it reads bonds and the node's pending deploys. A separate `metrics-cron` service refreshes the aggregated network metrics every three minutes.
 
-### Flow Details
+## Deploy Lifecycle
 
-| Layer | Input | Output |
-|-------|-------|--------|
-| UI | User actions | Display updates |
-| Store | State changes | Persisted state |
-| Services | API calls | Responses |
-| Nodes | Deploys/queries | Results |
+A deploy passes through separate states. Each one is visible through a different node endpoint, and a successful response at one step does not guarantee the next state.
 
-### Data Types
+<Diagram name="deploy-lifecycle" caption="The states of a deploy from signature to finalization, and what moves it to the next one." />
 
-| Type | Encryption | Storage |
-|------|------------|---------|
-| Private keys | AES-256 | Browser |
-| Transactions | Signed | Blockchain |
-| Balances | None | In-memory |
+| State | What it means | Where to look |
+|---|---|---|
+| Pending | The node accepted the deploy and holds it in its local queue. [Observers](/reference/glossary/#observer) always answer with an empty list | `GET /api/pending-deploys` |
+| In a block | A validator included the deploy, executed its [Rholang](/reference/glossary/#rholang) and signed the block | `GET /api/deploy/{deploy_id}` |
+| Finalized | The block that holds the deploy is finalized. A finalized block can still drop the effects of one of its deploys, and `deploy-finalization-status` shows that per deploy | `GET /api/is-finalized/{hash}`, `GET /api/deploy-finalization-status/{sig}` |
 
----
+A validator creates a block when its proposer triggers and both the synchrony and the height constraints hold. By default the heartbeat proposer checks every 3 seconds. Peers that receive the block validate it before adding it to their [DAG](/reference/glossary/#dag).
 
-## Explorer Data Flow
+A block can finalize while some of its deploys have their effects dropped during state merge. Poll `deploy-finalization-status` with the deploy signature rather than the block hash alone.
 
-Blockchain data to user interface.
+`GET /api/deploy/{deploy_id}` returns 404 while no block known to the node contains the deploy, so a 404 right after submission does not mean the deploy was lost.
 
-```mermaid
-graph LR
-    Node[ASI Node] --> Parser[Parser]
-    Parser --> DB[(SQLite)]
-    DB --> API[Flask API]
-    API --> Browser([Browser])
-```
+A successful API response or an indexed row alone does not prove a successful, finalized token transfer.
 
-### Indexing Pipeline
+## Node and GraphQL
 
-| Source | Process | Storage |
-|--------|---------|---------|
-| Docker logs | Parse blocks | blocks table |
-| RPC API | Get details | deployments table |
-| HTTP API | Query balance | Live query |
+Read these from the node:
 
----
+- The balance of an address through `GET /api/balance/{address}`, or with a Rholang query through `POST /api/explore-deploy`
+- Deploy status and finalization through `/api/deploy/{deploy_id}`, `/api/pending-deploys`, `/api/is-finalized/{hash}` and `/api/deploy-finalization-status/{sig}`
+- Blocks, the validators and the epoch through `/api/last-finalized-block`, `/api/blocks`, `/api/validators` and `/api/epoch`
 
-## Transaction Lifecycle
+Read these from the indexer through Hasura [GraphQL](/reference/glossary/#graphql):
 
-End-to-end transaction flow.
+- The transaction history of an address
+- Block and transfer lists and network statistics
 
-```mermaid
-graph TD
-    Create[Create Transaction] --> Sign[Sign Deploy]
-    Sign --> Submit[Submit to Validator]
-    Submit --> Validate[Validate]
-    Validate --> Block[Include in Block]
-    Block --> Finalize[Finalize]
-    Finalize --> Confirm[Confirmation]
-```
+The wallet reads balances through the SDK from the node, and its history from GraphQL.
 
-| Stage | Component |
-|-------|-----------|
-| Create/Sign | Wallet |
-| Submit/Validate | Validator |
-| Block | Consensus |
-| Finalize | Network |
+## Next Steps
 
----
-
-## Related Documentation
-
-- [Sequence Diagrams](../sequence-diagrams/) - Detailed interactions
-- [Component Diagrams](../component-diagrams/) - Internal structure
-- [Network Topology](../network-topology/) - Infrastructure
+<CardGrid columns="2">
+<DocCard title="Sequence Diagrams" href="/architecture/sequence-diagrams/">Interaction flows between the wallet and the nodes</DocCard>
+<DocCard title="Component Diagrams" href="/architecture/component-diagrams/">Node, explorer and wallet components</DocCard>
+</CardGrid>
