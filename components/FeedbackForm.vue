@@ -375,6 +375,9 @@ form {
 .form-field textarea {
     min-height: 70px;
     max-height: 150px;
+    resize: vertical;
+    scrollbar-width: thin;
+    scrollbar-color: var(--vp-c-brand-1) transparent;
 }
 
 .feedback-form-launcher {
