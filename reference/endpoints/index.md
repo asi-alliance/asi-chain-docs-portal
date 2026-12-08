@@ -36,9 +36,8 @@ External observers and validators both start with the bootstrap URI in [Network 
 
 | Published peers | Transport (TCP) | Discovery (TCP) |
 |---|---:|---:|
-| `bootstrap` | 40400 | 40404 |
 | `validator-1` through `validator-4` | 40410 | 40414 |
-| `observer-2` through `observer-5` | 40420 | 40424 |
+| `observer-5` and `observer-6` | 40420 | 40424 |
 
 An external node can use TCP 40400 and 40404 for either role. Allow inbound connections on its advertised host and port pair. On a shared machine, give each node its own volume, peer identity and port pair. Keep the diagnostic HTTP port on loopback. Node discovery and block sync use P2P. Wallet and SDK deploys use the public HTTPS validator address above. Client gRPC requires private operator access.
 
@@ -55,7 +54,7 @@ An external node can use TCP 40400 and 40404 for either role. Allow inbound conn
 | Phlo limit per deploy | 20,000,000 |
 | [Deploy](/reference/glossary/#deploy) lifespan | 300 blocks |
 | [Epoch](/reference/glossary/#epoch) length | 10 blocks, `GET /api/epoch` returns it |
-| [Bootstrap URI](/reference/glossary/#bootstrap-uri) | `rnode://4cadd9886def799dae30129419dd9fbd15da5dad@bootstrap.p2p.testnet.asichain.io?protocol=40400&discovery=40404` |
+| [Bootstrap URI](/reference/glossary/#bootstrap-uri) | `rnode://072e712e930d83d4d9a3cade3f5957604e15889a@observer-5.p2p.testnet.asichain.io?protocol=40420&discovery=40424` |
 | Node image | See [Select the Image](/nodes/image/#select-the-image) |
 
 The fees are explained on [Token Amounts](/reference/token-amounts/#fees), and the command that selects the node image is in [Select the Image](/nodes/image/#select-the-image).
