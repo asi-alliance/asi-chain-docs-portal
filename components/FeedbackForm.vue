@@ -66,7 +66,7 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import type {} from '../.vitepress/theme/captchaFetch';
+import { CaptchaCancelledError } from '../.vitepress/theme/captchaFetch';
 import DropdownList, { type OptionType } from './DropdownList.vue';
 import { endpoints } from '../utils/constants';
 
@@ -188,6 +188,9 @@ export default defineComponent({
                 this.isFormDisplayed = false;
                 await this.showAlert();
             } catch (error) {
+                if (error instanceof CaptchaCancelledError) {
+                    return;
+                }
                 console.error("error on feedback request: ", error);
                 this.isRequestErrored = true;
             } finally {
