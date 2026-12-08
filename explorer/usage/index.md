@@ -1,242 +1,155 @@
 # ASI Block Explorer
 
-A real-time blockchain explorer for the ASI Chain network providing insights into blocks, transactions, validators, and network statistics.
+The explorer shows blocks, transactions, validators and network statistics for ASI:Chain Testnet. Open it at [explorer.testnet.asichain.io](https://explorer.testnet.asichain.io).
 
-**Access the explorer**: [explorer.dev.asichain.io](https://explorer.dev.asichain.io)
+To check a faucet or wallet transfer, paste its [deploy ID](/reference/glossary/#deploy-id) or your address into the search box.
 
-::: tip REAL-TIME UPDATES
-The explorer automatically updates via WebSocket connection. Look for the green "Connected" indicator in the header to ensure you're receiving live updates.
+::: tip Live Updates
+New blocks appear without reloading the page. A green check icon in the header shows that the live connection is up.
 :::
 
 ## Navigation
 
-The explorer provides five main sections:
+The menu under the header has five sections: **Blocks**, **Transactions**, **Pending**, **Validators** and **Statistics**. The search box in the header works on every page, and the shortcut `Ctrl K` (`⌘K` on a Mac) opens the search.
 
-- **[Blocks](https://explorer.dev.asichain.io/)**: Main dashboard with recent blocks and live activity
-- **[Transactions](https://explorer.dev.asichain.io/transactions)**: Smart contract deployments and token transfers
-- **[Validators](https://explorer.dev.asichain.io/validators)**: Active validator information and stake distribution
-- **[Statistics](https://explorer.dev.asichain.io/statistics)**: Network performance metrics and analytics
-- **[Indexer](https://explorer.dev.asichain.io/indexer-status)**: Indexer synchronization status
+## Search
 
-## Blocks Page
+The search box in the header looks up blocks, heights, transactions and wallet addresses. Type a block number or hash, a deploy ID or transaction ID, or an address. The matches appear under the box in groups (**Height**, **Blocks** and **Transactions**), and each one shows its age. Move through them with the arrow keys, open one with Enter and close the list with Esc. **See all results** opens the full list.
 
-The [Blocks page](https://explorer.dev.asichain.io/) is the main dashboard showing network overview and recent blocks.
+![The search box with a block number and the matching height, blocks and transaction under it.](/images/explorer/search-results.webp){width=688 height=469}
 
-**Network Summary:**
+### Wallet Address
 
-Four key metrics displayed at the top:
-- **Latest Block**: Current block number
-- **Active Validators**: Number of validators currently validating (3)
-- **Avg Block Time**: Average time between blocks (20.0s)
-- **Network Status**: Overall network health
+When you type a wallet address, the box offers **View balance**. The address page shows the **Spendable Balance** that the [indexer](/reference/glossary/#indexer) has finalized, with the block it is finalized in. Pending and unfinalized transfers are not counted in it.
 
-**Live Activity Feed:**
+Under the balance, **Transfer history** lists the newest indexed transfers to and from the address with their height, sender, recipient, amount and a link to the transaction. The buttons **All transfers**, **Incoming** and **Outgoing** filter the list. The page names the last block that the history covers, and when the history is behind the balance, it warns that recent transfers may be missing. **Refresh** reloads the balance. If the balance is not there yet, check the **Pending** page and the indexer status on **Statistics**: the explorer shows a block only after the indexer has read it.
 
-Real-time feed showing recent network events:
-- **Block Proposals**: Block number, proposing validator, deployments count, time
-- **Deployments**: Deployer address, contract type, time
-- **Transfers**: Transfer amount, sender/recipient addresses, time
+![The wallet address page with the spendable balance in ASI and the start of the transfer history.](/images/explorer/address-page.webp){width=688 height=882}
 
-**Recent Blocks Table:**
+## Blocks
 
-Displays recent blocks with search and pagination:
-- Block number (clickable)
-- Block hash (abbreviated)
-- Validator public key (abbreviated)
-- Time (relative)
-- Status (✓ Confirmed)
+The **Blocks** page is the start page. The four cards at its top show the newest block number, the number of active validators, the average block time and the network status. **Live Activity** lists new blocks, deployments and transfers as they arrive.
 
-![Blocks Page](/images/explorer/blocks-page.png)
+Under the cards, the **Finalized Blocks** table lists the newest blocks with their height, abbreviated hash, abbreviated validator key, age and status. The search field above the table filters it by height or hash. The **Finalized only** checkbox, which is on by default, hides blocks that are not finalized yet. Without it, the **Status** column also shows **Unfinalized** blocks, and the legend under the checkbox explains the two states. **Clear filter** resets the table, and **← Previous** and **Next →** below it move through the pages.
 
-## Transactions Page
+Blocks form a [DAG](/reference/glossary/#dag): a block can have several parents, so one height can hold several blocks. The table then shows the height once, with a note such as `3 blocks`, and one row for each block.
 
-The [Transactions page](https://explorer.dev.asichain.io/transactions) displays all smart contract deployments and token transfers.
+![The Blocks page with the summary cards, Live Activity and the Finalized Blocks table.](/images/explorer/blocks-page.webp){width=688 height=1583}
 
-**Transaction Statistics:**
+## Block Heights
 
-Three summary cards:
-- **Deployments**: Total contract deployments
-- **Transfers**: Total token transfers
-- **Total**: Combined transactions
+Click a height to see all blocks at it. The page names the height and the number of sibling blocks, and lists each block with these columns:
 
-**Transaction Types:**
+- hash
+- proposer
+- number of parent and child blocks
+- age
+- number of deploys
+- **FINALIZED** or **UNFINALIZED** badge
 
-Tab navigation to filter:
-- **Deployments Tab**: Shows all smart contract deployments with deployer address, block number, timestamp, and status
-- **Transfers Tab**: Shows all token transfers with amount, sender/recipient addresses, timestamp, and status
+The buttons **All**, **Finalized** and **Unfinalized** filter the list. The links at the top move to the previous height, the highest height and the next height.
 
-**Transaction Cards:**
+## Block Details
 
-Each transaction displays:
-- Type badge (DEPLOY/TRANSFER)
-- Summary information
-- Block number and time
-- Status icon (✓ for confirmed)
+Click a block hash to open the details page. The top of the page repeats the height, proposer, age and status, and links to all blocks at that height. Below it, the **Block Details** list shows these fields:
 
-**Features:**
-- Search by ID, address, or block hash
-- Filter by type
-- Pagination controls
+- block hash, parent hashes, child hashes, state hash, state root hash and pre-state hash
+- proposer public key
+- timestamp and finalization status
+- version, sequence number, shard ID, fault tolerance and block size
+- deployment count
 
-![Transactions Page](/images/explorer/transactions-page.png)
+The **Advanced Information** section holds the block signature and its algorithm, the validator bonds map with the stake of every validator at that block, and the block justifications. At the bottom, **Transactions / Deployments** lists the deployments included in the block, each with its status, deploy ID and deployer.
 
-## Validators Page
+## Transactions
 
-The [Validators page](https://explorer.dev.asichain.io/validators) shows all active validators and their stake information.
+The **Transactions** page lists deployments and token transfers on three tabs, **All Deploys**, **Contract Deploys** and **Transfers**. Each tab shows how many records it holds. Every row has a type badge (DEPLOY or TRANSFER), a short description, the block number and the age. The field above the list searches by ID, address or block hash.
 
-**Validator Summary:**
+Click a row to open the transaction details. The header of that page has a button that downloads the transaction as JSON.
 
-Three key metrics:
-- **Total Validators**: Number of active validators (3)
-- **Total ASI Staked**: Combined stake across all validators
-- **Avg. Stake**: Average stake per validator
+![The Transactions page with the All Deploys, Contract Deploys and Transfers tabs and a list of deploys.](/images/explorer/transactions-page.webp){width=688 height=803}
 
-**Active Validators Table:**
+## Transaction Details
 
-Displays comprehensive validator information:
-- Public Key (abbreviated)
-- Stake (ASI) and Stake %
-- Blocks Proposed
-- First Seen, Last Seen, Last Active (block numbers)
-- Status (active/inactive with color coding)
+The details page has four tabs: **Overview**, **Code**, **Transfers** and **Block Info**.
 
-**Features:**
-- Live Updates indicator
-- "View History" button for historical validator data
-- Color-coded status (green for active)
+- **Overview** shows the deployer, type and timestamp. Under **Execution Details** it lists the **Transaction Fee** in ASI, which is the phlo cost times the phlo price, followed by the phlo cost, phlo price, phlo limit and the block after which the deploy is valid. **Blockchain Information** gives the height and hash of the block that contains the transaction, and a transfer deploy also gets a **Transfer Summary**.
+- **Code** shows the deployed [Rholang](/reference/glossary/#rholang) source.
+- **Transfers** lists the transfers made by that deployment. When the deployment started or completed native transfer calls, the tab also has a **Native Transfer Calls** block with the columns **Call**, **From**, **To**, **Requested Amount**, **Status** and **Completion**. A call is **Pending**, **Completed**, **Rejected** or **Coalesced**.
+- **Block Info** repeats the data of the block that holds the deploy, with a **View Full Block** link.
 
-![Validators Page](/images/explorer/validators-page.png)
+## Pending
+
+The **Pending** page is titled **Pending Deploys** and shows a counter. It lists the newest deploys, 20 at most, that sit in the node deploy buffers and are not in a block yet, and it refreshes every 5 seconds. If no deploy is waiting, the page shows `No deploys are waiting for a block.`
+
+The table has these columns:
+
+- **Deploy**, **Deployer** and **Submitted**
+- **Phlo Limit** and **Phlo Price**
+- **Status**, which is **Included**, **Pending** or **Retrying after rejection**
+
+Click a deploy to open its details page, which refreshes every 5 seconds until the deploy is in a block.
+
+## Validators
+
+The **Validators** page is titled **Active Validators**. A line under the title gives the consensus state, the participation, the number of validators in quarantine and the block the data is current as of. Three cards follow, **Total Validators**, **Total ASI Staked** and **Avg. Stake**. The table below lists every validator with these columns:
+
+- abbreviated public key
+- stake in ASI and share of the total stake
+- number of blocks it proposed among the last 1,000 blocks
+- block where it first appeared and last block where it appeared
+- block of its **Latest Stake Snapshot**
+- status
+
+In a narrow window the table keeps the key, the stake, its share and the status, and **Details** under the key shows the proposed blocks, the first and last block where the validator appeared and its **Latest stake snapshot**.
+
+Stakes are shown in full, without rounding.
+
+If some validators are not in the current bond set, the **Inactive Validators** section appears below the table and lists them. Their last recorded stake is not counted in the totals above.
+
+ASI has 18 decimal places. The explorer formats amounts using their recorded precision. See [Token Amounts](/reference/token-amounts/).
+
+The **View History** button opens the **Validator History** page.
+
+![The Validators page with the consensus line, summary cards and the table of validators and their stakes.](/images/explorer/validators-page.webp){width=688 height=699}
 
 ### Validator History
 
-The [Validator History page](https://explorer.dev.asichain.io/validator-history) shows validator status at specific block heights.
+**Validator History** shows the validator set at any block. Type a block number into the **Block** field, which shows the range it accepts. If several blocks share the height, a **Block hash** list lets you pick one of them. The page then shows the height, the block time, the proposer and the number of active validators, and a table with each validator's stake and share, where the block proposer is marked. Total, average, minimum and maximum stake for that block are listed under the table.
 
-**Block Selection:**
+![The Validator History page for one block with its block hash list, proposer, validator count and stake table.](/images/explorer/validators-history.webp){width=688 height=853}
 
-Select any block number to view validator state at that point in time.
+## Statistics
 
-**Validator Details:**
+The **Statistics** page is titled **Network Dashboard**. The buttons in the top right set the time range to 1h, 6h, 1d, 7d or 30d, and 1d is selected by default.
 
-For the selected block:
-- Block number and time
-- Block proposer
-- Active validators count
-- List of all validators with stake, stake percentage, and proposer indicator
+The cards show the newest block, the average block time, transactions per second, the active validators out of all validators and the consensus state. Below them, the **Performance Metrics** chart plots block time and transactions per second over the chosen range, and the **Network Activity** chart plots deployments and transfers.
 
-**Stake Summary:**
+The indexer is the service that reads blocks from the node and stores them in the database that the explorer queries. Three cards show how far it has progressed:
 
-Displays total stake, average stake, minimum stake, and maximum stake for the selected block.
+- **Indexer Status** reads **Synced** when the indexer has stored the blocks that the node has finalized, and the card notes that it checks every 5 seconds.
+- **Sync Progress** gives the progress in percent and how many blocks the indexer is behind the node.
+- **Last Indexed Block** gives its number and the time of the last update.
 
-![Validator History](/images/explorer/validators-history.png)
+![The Network Dashboard with the time range buttons, summary cards, indexer cards and two charts.](/images/explorer/statistics-page.webp){width=688 height=1962}
 
-## Statistics Page
+## Export
 
-The [Statistics page](https://explorer.dev.asichain.io/statistics) provides network performance metrics and analytics.
+The download button under the list, next to the page controls, saves a CSV file with up to 5,000 recent records.
 
-**Time Range Selector:**
+- On the **Blocks** page it saves `recent_blocks.csv`.
+- On the **Transactions** page it saves the records of the open tab, as `recent_deployments.csv` or `recent_transfers.csv`.
 
-Choose data timeframe:
-- 1h, 6h, 24h (default), 7d
+## Data Source
 
-**Network Health Overview:**
+The explorer does not read the node directly. The indexer reads blocks from the node and writes them into PostgreSQL. The explorer queries that database through a GraphQL API, and the **Statistics** page also shows the indexer status. A block therefore shows up in the explorer shortly after the node finalizes it. See [Data Flow](/architecture/data-flow/) for the whole path and [What Is ASI:Chain](/overview/) for the components.
 
-Overall health status with key metrics:
-- Block Time (20.0s)
-- Finality Time (40.0s)
-- Validator Uptime (100.0%)
-- Network Latency (150.0ms)
+## Next Steps
 
-**Network Metrics Cards:**
-
-Six detailed metric cards with trend indicators:
-- **Block Time**: Average time between blocks with mini sparkline
-- **Transactions/sec**: Network throughput (TPS)
-- **Active Validators**: Currently validating nodes count
-- **Network Health**: Overall network performance percentage
-- **Total Stake**: Total staked tokens
-- **Latest Block**: Most recent block number
-
-**Performance Charts:**
-
-Two interactive charts:
-- **Performance Metrics Chart**: Block Time and TPS over time
-- **Network Activity Chart**: Deployments and Transfers over time
-
-![Statistics Page](/images/explorer/statistics-page.png)
-
-## Indexer Status Page
-
-The [Indexer Status page](https://explorer.dev.asichain.io/indexer-status) displays the synchronization status of the blockchain indexer.
-
-**Sync Status:**
-
-Shows current synchronization state with color indicator:
-- Green: Synced (up to date)
-- Yellow: Syncing (catching up)
-- Red: Out of sync (behind)
-
-**Sync Progress Overview:**
-
-Four key metrics:
-- **Sync Progress**: Percentage complete with progress bar
-- **Last Indexed Block**: Block number and blocks behind
-- **Highest Block**: Latest block on network
-- **Last Update**: Time of last sync
-
-**Indexer Status Table:**
-
-Detailed status information showing last indexed block, highest block, and sync status.
-
-![Indexer Status](/images/explorer/indexer-status.png)
-
-## Search Functionality
-
-The universal search bar is available in the header on all pages.
-
-![Search Tab](/images/explorer/search-tab.png)
-
-**Search Types:**
-- Block numbers
-- Block hashes
-- Transaction IDs
-- Validator addresses
-- User addresses
-
-**Advanced Filters:**
-
-Click the funnel icon to access:
-- Filter by transaction type
-- Date range selection
-- Status filtering
-
-## Understanding the Data
-
-**Block Information:**
-- **Block Number**: Sequential identifier starting from #0
-- **Block Hash**: Unique cryptographic hash
-- **Validator**: Public key of block proposer
-- **Timestamp**: Relative time since block creation
-- **Status**: Confirmed or Pending
-
-**Transaction Information:**
-- **Deployment Transactions**: Smart contract deployments (DEPLOY badge)
-- **Transfer Transactions**: ASI token transfers (TRANSFER badge)
-- **Status**: ✓ Confirmed (in finalized block) or Pending
-
-**Validator Information:**
-- **Public Key**: Unique validator identifier (130+ characters)
-- **Stake**: Amount of ASI tokens locked
-- **Stake Percentage**: Validator's portion of total network stake
-- **Status**: Active or Inactive
-
-## Support Resources
-
-- **Documentation**: [docs.asichain.io](https://docs.asichain.io)
-- **Wallet**: [wallet.dev.asichain.io](https://wallet.dev.asichain.io)
-- **Network Indexer**: [explorer.dev.asichain.io/indexer-status](https://explorer.dev.asichain.io/indexer-status)
-- **Faucet**: [faucet.dev.asichain.io](https://faucet.dev.asichain.io)
-- **GitHub**: [asi-alliance/asi-chain-explorer](https://github.com/asi-alliance/asi-chain-explorer)
-
----
-
-**Note**: The explorer is updated in real-time as new blocks are produced on the ASI Chain network. Data shown is pulled directly from the blockchain and reflects the current state of the network.
+<CardGrid columns="2">
+<DocCard title="ASI Wallet" href="/wallet/usage/">Open the wallet at wallet.testnet.asichain.io</DocCard>
+<DocCard title="Faucet" href="/faucet/usage/">Request tokens at faucet.testnet.asichain.io</DocCard>
+<DocCard title="Data Flow" href="/architecture/data-flow/">The path from the node to the explorer</DocCard>
+<DocCard title="What Is ASI:Chain" href="/overview/">The components of the network</DocCard>
+<DocCard title="Explorer Source" href="https://github.com/asi-alliance/asi-chain-explorer/tree/dev">github.com/asi-alliance/asi-chain-explorer</DocCard>
+</CardGrid>
