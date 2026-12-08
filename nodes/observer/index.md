@@ -47,7 +47,7 @@ NODE_IMAGE="public.ecr.aws/l2u2v4a8/asi-chain/node-rust:$NODE_TAG"
 NETWORK_ID='ASItestnet'
 SHARD_NAME='testnet'
 PUBLIC_HOST='<public IP or DNS name of this machine>'
-BOOTSTRAP_URI='rnode://4cadd9886def799dae30129419dd9fbd15da5dad@bootstrap.p2p.testnet.asichain.io?protocol=40400&discovery=40404'
+BOOTSTRAP_URI='rnode://072e712e930d83d4d9a3cade3f5957604e15889a@observer-5.p2p.testnet.asichain.io?protocol=40420&discovery=40424'
 ```
 
 ### Start the Observer
