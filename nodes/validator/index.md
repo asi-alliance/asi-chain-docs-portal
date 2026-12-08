@@ -195,7 +195,7 @@ The line `Balance for <address>: <atomic units>` must show at least `10010000000
 
 ### Submit the Bond
 
-The [Wallet SDK](/wallet-sdk/overview/) signs the bond with the validator key and sends it over HTTPS to the validator API of Testnet. Open the Create the Script section below and run its code block. It saves `bond.mjs` to `$HOME/validator-bond`, and the next code block runs the script in a Node.js container that installs the SDK.
+The [Wallet SDK](/wallet-sdk/overview/) signs the bond with the validator key and sends it over HTTPS to the validator API of Testnet. Open the Create the Script section below and run its code block. It saves `bond.mjs` to `$HOME/validator-bond`, and the next code block runs the script in a Node.js container that installs the SDK. A successful run ends with the three lines shown after it.
 
 ::: details Create the Script
 ```bash
@@ -269,7 +269,14 @@ docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e BOND_ACTION=bond \
   "$NODEJS_IMAGE" sh -c 'npm install --silent --no-audit --no-fund @asichain/asi-wallet-sdk@2.3.0 && node bond.mjs'
 ```
 
-The script prints the vault address and the `Deploy ID`, and its last line is `State: Finalized`. [Wait for Activation](#wait-for-activation) shows whether the contract took the stake. After `Timeout` or `Error`, set `DEPLOY_ID` to the printed deploy ID and check the deploy before you bond again. The deploy is in the chain when `deploy-status` shows `State: Finalized` and `Rejection count: 0`.
+```text
+Address:   <ASI address of the validator>
+Deploy ID: <deploy ID>
+State:     Finalized
+```
+
+::: tip If the State Is Timeout or Error
+Check the deploy before you bond again. Replace the value in angle brackets with the printed deploy ID. The deploy is in the chain when the output shows `State: Finalized` and `Rejection count: 0`.
 
 ```bash
 DEPLOY_ID='<deploy ID>'
@@ -277,10 +284,11 @@ client deploy-status --sig "$DEPLOY_ID" --http "$OBSERVER_HTTP"
 ```
 
 ![Terminal output of deploy-status for the bond with State Finalized and Rejection count 0.](/images/nodes/validator-deploy-status.webp){.console width=680 height=275}
+:::
 
 ### Wait for Activation
 
-The bond takes effect at the next [epoch](/reference/glossary/#epoch) boundary. Repeat the command to follow the bond. Its output has these lines:
+`State: Finalized` means only that the bond deploy is in a finalized block. The `BONDED` line of the command below shows whether the contract accepted the stake, and the bond takes effect at the next [epoch](/reference/glossary/#epoch) boundary. Repeat the command to follow the bond. Its output has these lines:
 
 - `BONDED: stake …` shows that the bond is in the chain.
 - `ACTIVE: participating in consensus` appears after the epoch boundary. Until then the line reads `NOT ACTIVE`. If it stays so after the boundary, see [Bond Does Not Activate](/help/troubleshooting/#bond-does-not-activate).
