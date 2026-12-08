@@ -58,7 +58,7 @@ The upstream [shard overrides](https://github.com/asi-alliance/asi-chain-rust-no
 
 - `--network-id` sets the network ID. The default is `testnet`, and Testnet uses `ASItestnet`. All nodes of a network must use the same value, or connections close with `Wrong network id` and the node gets no peers.
 - `--host` sets the public address that other nodes use to reach this one. By default the node guesses it from its public IP. A wrong address leaves `peers` at 0.
-- `--bootstrap` names the bootstrap peer as `rnode://<node-id>@<host>?protocol=40400&discovery=40404` and has no default. The `address` field of the peer's `GET /api/status` is this value in full.
+- `--bootstrap` takes the peer's full URI, `rnode://<node-id>@<host>?protocol=<protocol-port>&discovery=<discovery-port>`, and has no default. The peer reports this URI in the `address` field of its `GET /api/status`. For Testnet, copy the Bootstrap URI from [Network Endpoints](/reference/endpoints/#network-settings).
 - `--shard-name` sets the shard name, `root` by default.
 - `--native-token-name`, `--native-token-symbol` and `--native-token-decimals` set the native token. They are fixed at genesis, and a node restarted with other values stops. For ASI pass these values on every node of the shard:
 
