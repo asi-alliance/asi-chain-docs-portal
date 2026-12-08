@@ -1,67 +1,21 @@
 # Technical Architecture
 
-Technical diagrams for the ASI:Chain ecosystem.
+This section explains how the parts of ASI:Chain fit together. It is reference material. To use the network, start with [Get Started](/quick-start/).
 
-## Documentation Structure
+The wallet, the Wallet SDK, the CLI and the [faucet](/reference/glossary/#faucet) send requests to the node, and the explorer and the wallet read indexed chain data through [GraphQL](/reference/glossary/#graphql). The node is written in Rust and combines [CBC Casper](/reference/glossary/#cbc-casper) consensus, [Rholang](/reference/glossary/#rholang) execution and [RSpace++](/reference/glossary/#rspace) storage with P2P, gRPC and HTTP services.
 
-### [Component Diagrams](./component-diagrams/)
+<Diagram name="architecture-overview" caption="Clients call the node, the indexer copies chain data into PostgreSQL, and Hasura serves it to the explorer and the wallet." />
 
-Internal architecture of each major component:
+The [indexer](/reference/glossary/#indexer) calls node APIs directly through its Python gRPC/HTTP client and writes the results to PostgreSQL. [Hasura](/reference/glossary/#hasura) exposes PostgreSQL as a GraphQL API. The explorer is only a frontend and does not index or store data.
 
-- [Wallet Architecture](./component-diagrams/wallet/) - UI, state, services
-- [Explorer Architecture](./component-diagrams/explorer/) - Parsing, storage, API
-- [Node Architecture](./component-diagrams/node/) - Core, ports, P2P
+## Next Steps
 
-### [Sequence Diagrams](./sequence-diagrams/)
+<CardGrid columns="2">
+<DocCard title="Network Topology" href="/architecture/network-topology/">For running a node: roles, ports, access and firewall rules</DocCard>
+<DocCard title="Data Flow" href="/architecture/data-flow/">Deploy lifecycle and which data comes from the node or from GraphQL</DocCard>
+<DocCard title="Component Diagrams" href="/architecture/component-diagrams/">Node, explorer and wallet components</DocCard>
+<DocCard title="Sequence Diagrams" href="/architecture/sequence-diagrams/">Interaction flows between the wallet and the nodes</DocCard>
+<DocCard title="State Diagrams" href="/architecture/state-diagrams/">How the Rust node starts and what it does once it runs</DocCard>
+</CardGrid>
 
-Interaction flows between components:
-
-- [Transaction Flow](./sequence-diagrams/transaction/) - Send tokens lifecycle
-- [Balance Query](./sequence-diagrams/balance/) - Check balance flow
-
-### [State Diagrams](./state-diagrams/)
-
-Node lifecycle and state transitions:
-
-- [Startup States](./state-diagrams/startup/) - Initialization process
-- [Operational States](./state-diagrams/operations/) - Runtime states
-
-### [Data Flow](./data-flow/)
-
-Data movement through the system:
-
-- Wallet data flow
-- Explorer indexing pipeline
-
-### [Network Topology](./network-topology/)
-
-Network infrastructure:
-
-- Bootstrap and validator nodes
-- Port configuration
-- External services
-
-## Quick Navigation
-
-| Need to understand... | See |
-|----------------------|-----|
-| How wallet works | [Wallet Architecture](./component-diagrams/wallet/) |
-| Transaction lifecycle | [Transaction Flow](./sequence-diagrams/transaction/) |
-| Node states | [State Diagrams](./state-diagrams/) |
-| Network setup | [Network Topology](./network-topology/) |
-
-## Diagram Technology
-
-All diagrams use **Mermaid** syntax for easy maintenance and version control.
-
-::: tip
-If diagrams don't render, ensure JavaScript is enabled in your browser.
-:::
-
----
-
-## Related Documentation
-
-- [General Overview](/general/overview/) - High-level ecosystem
-- [DevNet Structure](/shard-nodes/devnet-structure/) - Network entities
-- [Validator Setup](/quick-start/join-validator/) - Deployment guide
+The images that run these components are listed on [Container Images](/reference/container-images/).

@@ -1,140 +1,67 @@
-# ASI Node Architecture
+# Node Components
 
-The ASI Scala Node is the core blockchain engine running in Docker.
+The maintained Rust source at [github.com/asi-alliance/asi-chain-rust-node](https://github.com/asi-alliance/asi-chain-rust-node/tree/dev) separates node services, consensus, contract execution, storage and networking into Rust crates.
 
-← [Back to Component Diagrams](../)
+← [Back to Component Diagrams](/architecture/component-diagrams/)
 
-## High-Level Overview
+## Components
 
-```mermaid
-graph TB
-    subgraph "ASI Node"
-        Core[Node Core]
-        API[API Layer]
-        P2P[P2P Network]
-    end
-    
-    subgraph "External"
-        Bootstrap[Bootstrap Node]
-        Peers[Peer Nodes]
-        Clients[API Clients]
-    end
-    
-    Bootstrap --> P2P
-    Peers <-.-> P2P
-    Clients --> API
-    API --> Core
-    P2P --> Core
-```
+<Diagram name="node-components" caption="API calls enter the node crate, peer traffic goes through comm, and casper drives the Rholang interpreter and block storage." />
 
-## Port Configuration
+[Node Image](/nodes/image/) covers the runtime binary, the entrypoint, defaults, ports, access boundaries and the native-token flags.
 
-Each node exposes multiple ports for different protocols.
+## API
 
-```mermaid
-graph LR
-    subgraph "Node Ports"
-        N[Node]
-    end
-    
-    N --> P1[":40400 Protocol/P2P"]
-    N --> P2[":40401 gRPC ext"]
-    N --> P3[":40402 gRPC int"]
-    N --> P4[":40403 HTTP API"]
-    N --> P5[":40404 Discovery"]
-    N --> P6[":40405 Admin"]
-```
+The HTTP API listens on port 40403.
 
-| Port | Protocol | Purpose | Access |
-|------|----------|---------|--------|
-| 40400 | TCP | Protocol / P2P communication | Public |
-| 40401 | TCP | Public gRPC API | Public |
-| 40402 | TCP | Internal gRPC API | Localhost |
-| 40403 | HTTP | Deploy and query REST API | Public |
-| 40404 | UDP | Kademlia peer discovery | Public |
-| 40405 | HTTP | Admin API | Localhost only |
+- Most routes are under `/api`.
+- `/status`, `/version` and `/metrics` (Prometheus metrics) sit at the root, as does the `/ws/events` WebSocket event stream.
+- Swagger UI is at `/swagger-ui`.
 
-## Core Services
+These routes take `?view=full|summary`:
 
-The node core handles consensus and smart contract execution.
+- the block routes: `/api/block/{hash}`, `/api/last-finalized-block` and the `/api/blocks` routes
+- `/api/deploy/{deploy_id}`
 
-```mermaid
-graph TD
-    subgraph "Core Services"
-        CE[Consensus Engine]
-        RR[Rholang Runtime]
-        ST[Storage]
-    end
-    
-    CE --> |validates| Blocks[Blocks]
-    RR --> |executes| Deploys[Smart Contracts]
-    ST --> |persists| State[Blockchain State]
-```
+Single-item routes default to `full`, list routes to `summary`.
 
-| Service | Function |
-|---------|----------|
-| Consensus Engine | CBC Casper block validation and finalization |
-| Rholang Runtime | Smart contract execution environment |
-| Storage Layer | Block and state persistence (LMDB) |
+| Endpoints | Purpose |
+|---|---|
+| `GET /api/status`<br>`GET /api/ready` | Node identity, sync state, `isReady`; readiness probe that returns 200 once the node is Running and 503 before that |
+| `GET /api/prepare-deploy`<br>`POST /api/prepare-deploy` | Data needed to build a deploy |
+| `POST /api/deploy` | Submit a signed deploy |
+| `POST /api/explore-deploy`<br>`POST /api/explore-deploy-by-block-hash`<br>`POST /api/data-at-name-by-block-hash` | Read-only [Rholang](/reference/glossary/#rholang) execution and data reads |
+| `GET /api/last-finalized-block`<br>`GET /api/block/{hash}`<br>`GET /api/blocks`<br>`GET /api/blocks/{start}/{end}`<br>`GET /api/blocks/{depth}` | Blocks |
+| `GET /api/deploy/{deploy_id}`<br>`GET /api/is-finalized/{hash}`<br>`GET /api/deploy-finalization-status/{sig}`<br>`GET /api/pending-deploys` | Deploy status and finalization |
+| `GET /api/balance/{address}`<br>`GET /api/registry/{uri}` | Balance and registry lookups |
+| `GET /api/validators`<br>`GET /api/validator/{pubkey}`<br>`GET /api/bond-status/{pubkey}`<br>`GET /api/epoch`<br>`GET /api/epoch/rewards` | Validators, bonds and epochs |
+| `POST /api/estimate-cost` | Cost estimate for a deploy |
+| `/api/v1/*` | Versioned variants of the status, deploy, explore-deploy and block routes |
 
-## API Layer
+The node also listens on other ports:
 
-HTTP and gRPC interfaces for client interaction.
+- The admin HTTP API on port 40405 has `POST /api/propose` and the admin variants under `/api/v1`.
+- The external gRPC server on 40401 serves only the Deploy service.
+- The internal gRPC server on 40402 serves Repl, Deploy, Propose and Lsp.
+- Peer transport uses port 40400 and discovery uses port 40404.
 
-```mermaid
-graph LR
-    subgraph "HTTP API"
-        D[/api/deploy]
-        E[/api/explore-deploy]
-        B[/api/blocks]
-        S[/status]
-    end
-```
+## Configuration
 
-| Endpoint | Method | Purpose |
-|----------|--------|---------|
-| `/api/deploy` | POST | Submit signed deploy |
-| `/api/explore-deploy` | POST | Read-only query |
-| `/api/blocks` | GET | Block information |
-| `/status` | GET | Node status |
+The node reads HOCON configuration files. The embedded `defaults.conf` is the base. A file at `<data-dir>/f1r3fly.conf`, or the path given with `--config-file`, overrides it, and command-line flags override both.
 
-## P2P Networking
+- `network-id` defaults to `testnet`, but Testnet uses `ASItestnet`. The value must be the same on every node of a network.
+- The TLS key at `<data-dir>/node.key.pem` determines the node ID, so deleting the data directory gives the node a new identity.
+- The heartbeat proposer is on by default and checks every 3 seconds.
+- In Docker the data directory is `/var/lib/rnode`.
 
-Nodes communicate using the Kademlia protocol.
+## Logs
 
-```mermaid
-graph TD
-    subgraph "P2P Flow"
-        BT[Connect to Bootstrap]
-        PD[Peer Discovery]
-        SY[Synchronization]
-        BG[Block Gossip]
-    end
-    
-    BT --> PD
-    PD --> SY
-    SY --> BG
-```
+The node logs through `tracing`. Three flags control it:
 
-| Phase | Description |
-|-------|-------------|
-| Bootstrap | Initial connection to known node |
-| Discovery | Find and connect to peers |
-| Sync | Download missing blocks |
-| Gossip | Propagate new blocks/deploys |
+| Flag | Values |
+|---|---|
+| `--log-level <EXPR>` | An `EnvFilter` expression such as `info`; the `RUST_LOG` environment variable wins if set |
+| `--log-format <FORMAT>` | `json` (default) or `pretty` |
+| `--log-sink <SINK>` | `stdout` (default), `file` or `both`; the file is `<data-dir>/logs/node.log` |
 
-## Configuration Files
-
-| File | Purpose |
-|------|---------|
-| `rnode.conf` | Network and node settings |
-| `logback.xml` | Logging configuration |
-| Validator keys | Private key for signing |
-
----
-
-## Related Documentation
-
-- [Validator Setup](/quick-start/join-validator/) - How to run a validator
-- [Observer Setup](/quick-start/join-observer/) - Read-only node setup
-- [Node Lifecycle](../../state-diagrams/) - Node states
+With `--log-sink=stdout`, `docker logs` shows the output.

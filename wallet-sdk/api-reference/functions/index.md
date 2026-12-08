@@ -1,100 +1,159 @@
 # Functions
 
-[Source](https://github.com/asi-alliance/asi-chain-wallet-sdk/blob/main/src/utils/functions/index.ts)
+[Source](https://github.com/asi-alliance/asi-chain-wallet-sdk/blob/dev/src/utils/functions/index.ts)
 
-Amount conversion helpers between human-readable ASI values and atomic integer representation.
+These functions convert amounts between human-readable values and atomic integers. A few small helpers come with them. All of them are plain functions exported from the package root.
 
-1 ASI = `100_000_000` atomic units (`ASI_BASE_UNIT` = `10^8`).
+An [atomic amount](/reference/glossary/#atomic-units) is a `bigint` count of the smallest token unit. ASI uses 18 decimal places, so one ASI is `1_000_000_000_000_000_000` atomic units.
 
-## `toAtomicAmount`
+Every conversion takes `decimals` as a required argument. Pass the precision of the network or asset. For ASI it is `18`.
 
-```ts
-toAtomicAmount(amount: number | string): bigint
-```
-
-Converts a human-readable ASI amount to atomic units. Handles thousands separators (commas, spaces), truncates excess fractional digits (with a console warning), and supports negative values.
-
-**Parameters:**
-
-| Name | Type | Required | Description |
-|------|------|----------|-------------|
-| `amount` | `number \| string` | Yes | Decimal amount (e.g., `"1,234.56"` or `1234.56`). |
-
-**Returns:** `bigint` — atomic amount.
-
-**Throws:**
-- `Error("Cannot process empty amount")` — if string is empty.
-- `Error("Invalid amount format")` — if the format cannot be parsed.
-- `Error("Invalid number")` — if a numeric input is not finite.
-
-## `fromAtomicAmountToString`
+## Import
 
 ```ts
-fromAtomicAmountToString(atomicAmount: bigint): string
+import {
+  buildUrl,
+  fromAtomicAmount,
+  fromAtomicAmountToNumber,
+  genRandomHex,
+  generateRandomId,
+  isSameAddress,
+  normalizeAddress,
+  parseAtomicAmount,
+  toExactAtomicAmount,
+} from "@asichain/asi-wallet-sdk";
 ```
 
-Converts atomic units to a normalized decimal string. Trailing zeros are trimmed.
+## Functions
 
-**Parameters:**
-
-| Name | Type | Required | Description |
-|------|------|----------|-------------|
-| `atomicAmount` | `bigint` | Yes | Atomic amount. |
-
-**Returns:** `string` — decimal string (e.g., `"1234.56789012"`).
-
-## `fromAtomicAmountToNumber`
+### toExactAtomicAmount()
 
 ```ts
-fromAtomicAmountToNumber(atomicAmount: bigint): number
+toExactAtomicAmount(amount: string, decimals: number): bigint
 ```
 
-Converts atomic units to a JavaScript `number`. Logs a warning if the integer part exceeds `Number.MAX_SAFE_INTEGER`.
+Converts a decimal string to atomic units without rounding.
 
-**Parameters:**
+- It trims surrounding whitespace.
+- It accepts a leading `-` and rejects thousands separators.
+- Trailing zeros beyond `decimals` are allowed, so `toExactAtomicAmount("1.50", 1)` is `15n`.
 
-| Name | Type | Required | Description |
-|------|------|----------|-------------|
-| `atomicAmount` | `bigint` | Yes | Atomic amount. |
+| Name | Type | Description |
+|------|------|-------------|
+| `amount` | `string` | Decimal amount, for example `"1234.56"`. |
+| `decimals` | `number` | Number of decimal places of the token. |
 
-**Returns:** `number`.
+Returns `bigint`.
 
-## `fromAtomicAmount`
+It throws:
+
+- `RangeError("Decimals must be a non-negative safe integer")` when `decimals` is not a non-negative safe integer.
+- `Error("Invalid amount format")` when the string is not a decimal number.
+- `RangeError("Amount has more than <decimals> decimal places")` when a non-zero digit follows the first `decimals` fractional digits.
+
+### fromAtomicAmount()
 
 ```ts
-fromAtomicAmount(atomicAmount: bigint): string
+fromAtomicAmount(atomicAmount: bigint, decimals: number): string
 ```
 
-Alias for `fromAtomicAmountToString`.
+Converts atomic units to a decimal string with trailing zeros trimmed, for example `1500000000000000000n` with 18 decimals gives `"1.5"`. Negative amounts keep their sign.
 
-**Parameters:**
+| Name | Type | Description |
+|------|------|-------------|
+| `atomicAmount` | `bigint` | Atomic amount. |
+| `decimals` | `number` | Number of decimal places of the token. |
 
-| Name | Type | Required | Description |
-|------|------|----------|-------------|
-| `atomicAmount` | `bigint` | Yes | Atomic amount. |
+Returns `string`.
 
-**Returns:** `string` — decimal string.
+### fromAtomicAmountToNumber()
 
-## `genRandomHex`
+```ts
+fromAtomicAmountToNumber(atomicAmount: bigint, decimals: number): number
+```
+
+Converts atomic units to a JavaScript `number`.
+
+When the integer part is larger than `Number.MAX_SAFE_INTEGER`, it logs a warning and returns an imprecise value. Fraction digits can also be lost below that value.
+
+Use `fromAtomicAmount` when exact digits matter. Do not use this function for signing, balance comparisons or fee calculations.
+
+| Name | Type | Description |
+|------|------|-------------|
+| `atomicAmount` | `bigint` | Atomic amount. |
+| `decimals` | `number` | Number of decimal places of the token. |
+
+Returns `number`.
+
+### parseAtomicAmount()
+
+```ts
+parseAtomicAmount(value: unknown): bigint | null
+```
+
+Reads an atomic amount from a value that came from outside, such as a node response. It returns a `bigint` for a non-negative safe integer or a string of digits only. Everything else gives `null`, including negative numbers, fractions and strings like `"1.5"`.
+
+### genRandomHex()
 
 ```ts
 genRandomHex(size: number): string
 ```
 
-Generates a random hex string of the specified length. Uses `Math.random()` — not cryptographically secure; intended for non-security purposes such as generating identifiers.
+Returns a random hex string of `size` characters. It uses `Math.random()`, so it is not cryptographically secure. Use it for identifiers only.
 
-**Parameters:**
+### generateRandomId()
 
-| Name | Type | Required | Description |
-|------|------|----------|-------------|
-| `size` | `number` | Yes | Number of hex characters to generate. |
+```ts
+generateRandomId(): string
+```
 
-**Returns:** `string` — random hex string of the given length.
+Returns an identifier of the form `res_<timestamp>_<8 hex characters>`. It is built on `genRandomHex` and has the same limits.
+
+### normalizeAddress()
+
+```ts
+normalizeAddress(address: string | undefined): string
+```
+
+`normalizeAddress` trims the string and lowercases it, and returns `""` for `undefined`.
+
+### isSameAddress()
+
+```ts
+isSameAddress(address: string | undefined, other: string | undefined): boolean
+```
+
+`isSameAddress` normalizes both addresses with `normalizeAddress` and compares them. It returns `false` when the first one is empty.
+
+### buildUrl()
+
+```ts
+buildUrl(pathPrefix: string, params?: IUrlParams): string
+```
+
+`buildUrl` replaces `:name` segments of `pathPrefix` with the values from `params.path` (URL-encoded) and appends `params.query` as a query string. Query values that are `undefined` or `null` are skipped. `params.pathSegments` appends encoded segments to the path, skipping empty ones.
 
 ## Example
 
 ```ts
-const atomic = toAtomicAmount("1,234.56789012"); // BigInt(123456789012)
-const str = fromAtomicAmountToString(atomic);    // "1234.56789012"
-const num = fromAtomicAmountToNumber(atomic);    // 1234.56789012
+import {
+  fromAtomicAmount,
+  parseAtomicAmount,
+  toExactAtomicAmount,
+} from "@asichain/asi-wallet-sdk";
+
+const atomic = toExactAtomicAmount("1234.56789012", 18);
+
+console.log(atomic); // 1234567890120000000000n
+console.log(fromAtomicAmount(atomic, 18)); // "1234.56789012"
+// Keep the string from fromAtomicAmount when you need the exact amount.
+console.log(parseAtomicAmount("42")); // 42n
+console.log(parseAtomicAmount("1.5")); // null
 ```
+
+The package also exports other helpers that the SDK uses internally. Their signatures are in the package typings. For example:
+
+- `getErrorMessage`
+- `runProtected`
+- `selectByField`
+- `withSchemaVersion`
