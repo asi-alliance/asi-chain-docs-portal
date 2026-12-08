@@ -28,7 +28,7 @@ A bonded validator has locked a stake in the bond set of the shard, but it may n
 
 ## Bootstrap URI
 
-A bootstrap node is the node that a new node contacts first to find the other peers. The bootstrap URI is its address in the form `rnode://<node-id>@<host>?protocol=40400&discovery=40404`. See [Network Settings](/nodes/image/#network-settings).
+A bootstrap peer is the first node a joining node contacts to discover other peers. Its URI takes the form `rnode://<node-id>@<host>?protocol=<protocol-port>&discovery=<discovery-port>`, using the ports the peer advertises. See the [Testnet Bootstrap URI](/reference/endpoints/#network-settings) and the [node's network settings](/nodes/image/#network-settings).
 
 ## Bridge
 
