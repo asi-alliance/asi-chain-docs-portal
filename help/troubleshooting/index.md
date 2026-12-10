@@ -130,7 +130,7 @@ The most common messages are listed below with their fixes.
 
 - `The data dir must be a directory and have read and write permissions` means the volume belongs to `root`. Change its owner to `daemon` (uid 1) with the `chown` command from [Run an Observer](/nodes/observer/#start-the-observer).
 - `unexpected argument '--profile' found` or `the argument '--profile <PROFILE>' cannot be used multiple times` means you passed your own `--profile`. The image entrypoint already adds `--profile=docker`, so remove yours.
-- `Failed to parse bootstrap peer address: Parse error: missing node ID` means the bootstrap URI lacks the node ID. The form is `rnode://<node-id>@<host>?protocol=40400&discovery=40404`.
+- `Failed to parse bootstrap peer address: Parse error: missing node ID` means the bootstrap URI lacks the node ID. Use the full peer address, `rnode://<node-id>@<host>?protocol=<protocol-port>&discovery=<discovery-port>`. For Testnet, copy the Bootstrap URI from [Network Endpoints](/reference/endpoints/#network-settings).
 - `No such device or address` with `--validator-private-key-path` means the node asked for the key password and found no terminal. Set the `F1R3NODE_VALIDATOR_PASSWORD` environment variable.
 - `Could not decrypt PEM file` means that the password does not match the key file.
 - `malformedframing` with the same option means the file is not an encrypted PEM key. The hex file written by the ASI client is not accepted there. Convert it as in [Convert the Key](/nodes/validator/#convert-the-key).
