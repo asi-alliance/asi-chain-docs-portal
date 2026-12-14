@@ -4,21 +4,19 @@ Select the node image and look up its settings and default ports. The image runs
 
 ## Select the Image
 
-A node that joins Testnet must run the same build as the network, because other builds can reject its blocks. The tags of `node-rust` hold the build date and the source commit, and no general tag points to the build of Testnet. The node of Testnet reports its own build in `/api/status`, and the guides on this site read the image tag from there. The command needs Docker, `curl` and `jq`.
+A node that joins Testnet must run the same build as the network, because other builds can reject its blocks. The tags of `node-rust` hold the build date and the source commit, and no general tag points to the build of Testnet. The build of Testnet is published as a node release on GitHub, [v0.4.46-testnet.20261204-ae0a739](https://github.com/asi-alliance/asi-chain-rust-node/releases/tag/v0.4.46-testnet.20261204-ae0a739), with the image and its digest. The guides on this site use the image of that release. The commands need only Docker.
 
 ```bash
-NODE_TAG="$(curl -s https://rpc.testnet.asichain.io/api/status | jq -r .version.node | sed -E 's/.*\(([^)]+)\)/\1/')"
-NODE_IMAGE="public.ecr.aws/l2u2v4a8/asi-chain/node-rust:$NODE_TAG"
-echo "$NODE_IMAGE"
+NODE_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/node-rust:0.4.46-dev.20261204-ae0a739fa34e'
 docker pull --platform linux/amd64 "$NODE_IMAGE"
 docker image inspect "$NODE_IMAGE" --format '{{json .Config.Labels}}'
 docker run --rm --platform linux/amd64 --network none "$NODE_IMAGE" --version
 docker run --rm --platform linux/amd64 --network none "$NODE_IMAGE" run --help
 ```
 
-The image is published under `public.ecr.aws/l2u2v4a8/asi-chain/node-rust`, and the [catalog](/reference/container-images/) lists the images of the other components. A node that is already running does not change when a new build appears. Remove the container and start it again with the image that the command selects.
+The image is published under `public.ecr.aws/l2u2v4a8/asi-chain/node-rust`, and the [catalog](/reference/container-images/) lists the images of the other components. A node that is already running does not change when a new build appears. Remove the container and start it again with the image of the new Testnet release.
 
-`echo` prints the image name, `docker image inspect` prints the labels, and `--version` prints the node version. None of the commands starts a network. The `org.opencontainers.image.revision` label holds the source commit. The image is published for `linux/amd64` only, so keep `--platform` on Apple silicon and other ARM hosts.
+`docker image inspect` prints the labels, and `--version` prints the node version. None of the commands starts a network. The `org.opencontainers.image.revision` label holds the source commit. The image is published for `linux/amd64` only, so keep `--platform` on Apple silicon and other ARM hosts.
 
 ## Runtime and Configuration
 

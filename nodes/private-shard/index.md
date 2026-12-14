@@ -14,7 +14,7 @@ In WSL keep key files in the Linux home directory, not under `/mnt/c`, because t
 
 ## Before You Start
 
-You need Docker, OpenSSL 3, curl and jq on one machine, with internet access because the node image tag comes from Testnet. Host ports `40403`, `40413` and `40453` must be free. The shard runs on that machine only. Run all steps in one bash terminal. If you open a new terminal, run the variable blocks of the steps you have already done again.
+You need Docker, OpenSSL 3, curl and jq on one machine, with internet access to download the images. Host ports `40403`, `40413` and `40453` must be free. The shard runs on that machine only. Run all steps in one bash terminal. If you open a new terminal, run the variable blocks of the steps you have already done again.
 
 ## Required Decisions
 
@@ -87,11 +87,10 @@ cat genesis/bonds.txt genesis/wallets.txt
 
 ### Start a Single-Node Shard
 
-A single node creates its own genesis with `--standalone`. The tag of `NODE_IMAGE` comes from Testnet, so the shard runs the same node build.
+A single node creates its own genesis with `--standalone`. `NODE_IMAGE` is the image of the Testnet release [v0.4.46-testnet.20261204-ae0a739](https://github.com/asi-alliance/asi-chain-rust-node/releases/tag/v0.4.46-testnet.20261204-ae0a739), the same build as Testnet.
 
 ```bash
-NODE_TAG="$(curl -s https://rpc.testnet.asichain.io/api/status | jq -r .version.node | sed -E 's/.*\(([^)]+)\)/\1/')"
-NODE_IMAGE="public.ecr.aws/l2u2v4a8/asi-chain/node-rust:$NODE_TAG"
+NODE_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/node-rust:0.4.46-dev.20261204-ae0a739fa34e'
 VALIDATOR_PRIVATE_KEY="$(tr -d '\n' < "$KEY_DIR/private_key.hex")"
 docker network create shard-net
 docker volume create shard-data
@@ -160,8 +159,7 @@ curl -s http://localhost:40453/api/status \
 A second validator joins the running shard and becomes active at an epoch boundary. Set the variables below. If you opened a new terminal, run this block again. [Run a Validator](/nodes/validator/) uses the same key directory, volume and container names. If that validator runs on the same machine, choose other names here.
 
 ```bash
-NODE_TAG="$(curl -s https://rpc.testnet.asichain.io/api/status | jq -r .version.node | sed -E 's/.*\(([^)]+)\)/\1/')"
-NODE_IMAGE="public.ecr.aws/l2u2v4a8/asi-chain/node-rust:$NODE_TAG"
+NODE_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/node-rust:0.4.46-dev.20261204-ae0a739fa34e'
 CLIENT_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/client:dev'
 KEY_DIR="$HOME/validator-keys"
 BOOTSTRAP="$(curl -s http://localhost:40403/api/status | jq -r .address)"
