@@ -310,7 +310,7 @@ docker logs --tail 100 validator
 docker restart validator
 ```
 
-1. To move to a new image, take the image of the new Testnet release from [asi-chain-rust-node releases](https://github.com/asi-alliance/asi-chain-rust-node/releases), set `NODE_IMAGE` to it in [Set the Variables](#set-the-variables) and run `docker pull --platform linux/amd64 "$NODE_IMAGE"`.
+1. To move to a new image, open the release of the new Testnet build on [asi-chain-rust-node releases](https://github.com/asi-alliance/asi-chain-rust-node/releases), set `NODE_IMAGE` to its image in [Set the Variables](#set-the-variables) and run `docker pull --platform linux/amd64 "$NODE_IMAGE"`.
 2. Remove the container with `docker rm -f validator`.
 3. Type the password again and run the `docker run -d` command of [Start the Node](#start-the-node). Keep the volume `validator-data`. It holds the key and the node identity.
 

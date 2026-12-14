@@ -112,7 +112,7 @@ A validator and an observer need at least 4 CPU cores, 16 GB of memory and a 500
 
 ### Which Container Registry Should I Use?
 
-`public.ecr.aws/l2u2v4a8/asi-chain/`. [Container Images](/reference/container-images/) lists the node, indexer, explorer, wallet, faucet, faucet API, Wallet CLI and ASI client images with the tag to use for each. [Select the Image](/nodes/image/#select-the-image) shows how to read the node build that Testnet runs.
+`public.ecr.aws/l2u2v4a8/asi-chain/`. [Container Images](/reference/container-images/) lists the node, indexer, explorer, wallet, faucet, faucet API, Wallet CLI and ASI client images with the tag to use for each. [Select the Image](/nodes/image/#select-the-image) gives the node image of the Testnet release.
 
 ### Where Do I Find a Node Address?
 

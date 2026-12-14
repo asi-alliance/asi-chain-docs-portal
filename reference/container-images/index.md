@@ -21,7 +21,7 @@ The `dev` and `pre-dev` tags move with every build. The Source column shows wher
 
 ## Node Build of Testnet
 
-The node image of Testnet has no general tag. The build of Testnet is published as a node release, [v0.4.46-testnet.20261204-ae0a739](https://github.com/asi-alliance/asi-chain-rust-node/releases/tag/v0.4.46-testnet.20261204-ae0a739), with the image and its digest. [Select the Image](/nodes/image/#select-the-image) pulls it, and [Run an Observer](/nodes/observer/) runs it.
+The node image of Testnet has no general tag. The build of Testnet is published as a node release, [v0.4.46-testnet.20261204-ae0a739](https://github.com/asi-alliance/asi-chain-rust-node/releases/tag/v0.4.46-testnet.20261204-ae0a739), with the image and its digest. To pull it, follow [Select the Image](/nodes/image/#select-the-image). To run the node, follow [Run an Observer](/nodes/observer/).
 
 ## Pull and Inspect
 

@@ -57,7 +57,7 @@ An external node can use TCP 40400 and 40404 for either role. Allow inbound conn
 | [Bootstrap URI](/reference/glossary/#bootstrap-uri) | `rnode://072e712e930d83d4d9a3cade3f5957604e15889a@observer-5.p2p.testnet.asichain.io?protocol=40420&discovery=40424` |
 | Node image | See [Select the Image](/nodes/image/#select-the-image) |
 
-The fees are explained on [Token Amounts](/reference/token-amounts/#fees), and the command that selects the node image is in [Select the Image](/nodes/image/#select-the-image).
+The fees are explained on [Token Amounts](/reference/token-amounts/#fees), and the node image of Testnet is in [Select the Image](/nodes/image/#select-the-image).
 
 ## Wallet and SDK Roles
 
