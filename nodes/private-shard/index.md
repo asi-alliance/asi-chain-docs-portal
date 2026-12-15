@@ -359,6 +359,10 @@ To use the shard from the [Wallet CLI](/cli/usage/), point it at the read-only n
 
 The commands below remove the containers, volumes and the network.
 
+::: warning
+If you gave the validator other names in [Add a Validator](#add-a-validator), replace `validator` and `validator-data` below with those names. As written, the commands remove the container and volume of a [Run a Validator](/nodes/validator/) node on this machine, because that guide uses the same names.
+:::
+
 ```bash
 docker rm -f validator my-shard-obs my-shard
 docker volume rm validator-data shard-obs-data shard-data
