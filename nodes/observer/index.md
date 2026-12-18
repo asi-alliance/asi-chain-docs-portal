@@ -39,11 +39,10 @@ The values of the network are already filled in. Replace only the value in angle
 
 - `PUBLIC_HOST` is the public IP address or DNS name at which other nodes reach this machine. Find the IP address with `curl -4 -s https://ifconfig.me`. Behind a home router, forward TCP `40400` and `40404` to this machine.
 - `NETWORK_ID`, `SHARD_NAME` and `BOOTSTRAP_URI` identify Testnet and its entry node.
-- `NODE_IMAGE` is the node build that Testnet reports in `/api/status`.
+- `NODE_IMAGE` is the node image from the Testnet release [v0.4.46-testnet.20261204-ae0a739](https://github.com/asi-alliance/asi-chain-rust-node/releases/tag/v0.4.46-testnet.20261204-ae0a739).
 
 ```bash
-NODE_TAG="$(curl -s https://rpc.testnet.asichain.io/api/status | jq -r .version.node | sed -E 's/.*\(([^)]+)\)/\1/')"
-NODE_IMAGE="public.ecr.aws/l2u2v4a8/asi-chain/node-rust:$NODE_TAG"
+NODE_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/node-rust:0.4.46-dev.20261204-ae0a739fa34e'
 NETWORK_ID='ASItestnet'
 SHARD_NAME='testnet'
 PUBLIC_HOST='<public IP or DNS name of this machine>'
@@ -100,7 +99,7 @@ docker logs --tail 100 observer
 docker restart observer
 ```
 
-1. To move to a new image, run the first two lines of the block in [Set the Variables](#set-the-variables) again. They set `NODE_TAG` and `NODE_IMAGE` to the build that the network runs now. Then run `docker pull --platform linux/amd64 "$NODE_IMAGE"`.
+1. To move to a new image, open the release of the new Testnet build on [asi-chain-rust-node releases](https://github.com/asi-alliance/asi-chain-rust-node/releases). Testnet builds are published as pre-releases, so GitHub does not mark them Latest. Their titles contain Public Testnet build, and their tags look like `v0.4.46-testnet.20261204-ae0a739`. Set `NODE_IMAGE` to its image in [Set the Variables](#set-the-variables) and run `docker pull --platform linux/amd64 "$NODE_IMAGE"`.
 2. Remove the container with `docker rm -f observer`.
 3. Run the `docker run -d` command of [Start the Observer](#start-the-observer) again. Keep the volume `observer-data`. It holds the node identity.
 

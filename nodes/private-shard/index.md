@@ -14,7 +14,7 @@ In WSL keep key files in the Linux home directory, not under `/mnt/c`, because t
 
 ## Before You Start
 
-You need Docker, OpenSSL 3, curl and jq on one machine, with internet access because the node image tag comes from Testnet. Host ports `40403`, `40413` and `40453` must be free. The shard runs on that machine only. Run all steps in one bash terminal. If you open a new terminal, run the variable blocks of the steps you have already done again.
+You need Docker, OpenSSL 3, curl and jq on one machine, with internet access to download the images. The shard runs on that machine only. Host ports `40503`, `40513` and `40553` must be free. The shard has its own ports and names, so a node of [Run a Validator](/nodes/validator/) or [Run an Observer](/nodes/observer/) can run on the same machine. Run all steps in one bash terminal. If you open a new terminal, run the variable blocks of the steps you have already done again.
 
 ## Required Decisions
 
@@ -45,7 +45,7 @@ A test shard on one machine needs only the network ID, the shard name and the na
 - The vault address starts with `1111`.
 
 ```bash
-CLIENT_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/client:dev'
+CLIENT_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/client:0.3.2-rust-dev.20261210-e1c8c65c79f1'
 KEY_DIR="$HOME/shard-keys"
 client() {
   docker run --rm --platform linux/amd64 --read-only --cap-drop ALL \
@@ -87,21 +87,20 @@ cat genesis/bonds.txt genesis/wallets.txt
 
 ### Start a Single-Node Shard
 
-A single node creates its own genesis with `--standalone`. The tag of `NODE_IMAGE` comes from Testnet, so the shard runs the same node build.
+A single node creates its own genesis with `--standalone`. `NODE_IMAGE` is the image of the Testnet release [v0.4.46-testnet.20261204-ae0a739](https://github.com/asi-alliance/asi-chain-rust-node/releases/tag/v0.4.46-testnet.20261204-ae0a739), the same build as Testnet.
 
 ```bash
-NODE_TAG="$(curl -s https://rpc.testnet.asichain.io/api/status | jq -r .version.node | sed -E 's/.*\(([^)]+)\)/\1/')"
-NODE_IMAGE="public.ecr.aws/l2u2v4a8/asi-chain/node-rust:$NODE_TAG"
+NODE_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/node-rust:0.4.46-dev.20261204-ae0a739fa34e'
 VALIDATOR_PRIVATE_KEY="$(tr -d '\n' < "$KEY_DIR/private_key.hex")"
 docker network create shard-net
 docker volume create shard-data
-docker run --rm --platform linux/amd64 -u root --entrypoint sh \
-  -v shard-data:/var/lib/rnode "$NODE_IMAGE" -c 'chown daemon:daemon /var/lib/rnode'
+docker run --rm -u root --platform linux/amd64 --entrypoint chown \
+  -v shard-data:/var/lib/rnode "$NODE_IMAGE" daemon:daemon /var/lib/rnode
 
 docker run -d --name my-shard --network shard-net --platform linux/amd64 \
   -v shard-data:/var/lib/rnode \
   -v "$PWD/genesis:/var/lib/rnode/genesis:ro" \
-  -p 40403:40403 \
+  -p 127.0.0.1:40503:40403 \
   "$NODE_IMAGE" run --standalone \
   --network-id my-shard-net --shard-name my-shard \
   --host my-shard --no-upnp --allow-private-addresses \
@@ -120,7 +119,7 @@ docker run -d --name my-shard --network shard-net --platform linux/amd64 \
 Half a minute after the container starts, the node reports the values you chose. If `curl` has no answer yet, repeat it after a few seconds, and `docker logs my-shard` shows what the node does. `address` is the bootstrap address of the shard, and the next steps read it from here.
 
 ```bash
-curl -s http://localhost:40403/api/status \
+curl -s http://127.0.0.1:40503/api/status \
   | jq '{address, networkId, shardId, nativeTokenDecimals, isReady}'
 ```
 
@@ -131,14 +130,14 @@ curl -s http://localhost:40403/api/status \
 A validator does not answer balance queries, which wallets, the SDK and the Wallet CLI send. So start a read-only node next to it. It is the [observer](/nodes/observer/) of this shard and connects through the `address` of the validator.
 
 ```bash
-BOOTSTRAP="$(curl -s http://localhost:40403/api/status | jq -r .address)"
+BOOTSTRAP="$(curl -s http://127.0.0.1:40503/api/status | jq -r .address)"
 docker volume create shard-obs-data
-docker run --rm --platform linux/amd64 -u root --entrypoint sh \
-  -v shard-obs-data:/var/lib/rnode "$NODE_IMAGE" -c 'chown daemon:daemon /var/lib/rnode'
+docker run --rm -u root --platform linux/amd64 --entrypoint chown \
+  -v shard-obs-data:/var/lib/rnode "$NODE_IMAGE" daemon:daemon /var/lib/rnode
 
 docker run -d --name my-shard-obs --network shard-net --platform linux/amd64 \
   -v shard-obs-data:/var/lib/rnode \
-  -p 40453:40403 \
+  -p 127.0.0.1:40553:40403 \
   "$NODE_IMAGE" run \
   --network-id my-shard-net --shard-name my-shard \
   --host my-shard-obs --no-upnp --allow-private-addresses \
@@ -149,7 +148,7 @@ docker run -d --name my-shard-obs --network shard-net --platform linux/amd64 \
 Half a minute after the container starts, the command below will report `"isReadOnly": true`, `"peers": 1` and the finalized block height of the validator. If `peers` stays at 0, see [No Peer Connection](/help/troubleshooting/#no-peer-connection).
 
 ```bash
-curl -s http://localhost:40453/api/status \
+curl -s http://127.0.0.1:40553/api/status \
   | jq '{isReadOnly, peers, lastFinalizedBlockNumber}'
 ```
 
@@ -157,14 +156,13 @@ curl -s http://localhost:40453/api/status \
 
 ### Add a Validator
 
-A second validator joins the running shard and becomes active at an epoch boundary. Set the variables below. If you opened a new terminal, run this block again. [Run a Validator](/nodes/validator/) uses the same key directory, volume and container names. If that validator runs on the same machine, choose other names here.
+A second validator joins the running shard and becomes active at an epoch boundary. Set the variables below. If you opened a new terminal, run this block again.
 
 ```bash
-NODE_TAG="$(curl -s https://rpc.testnet.asichain.io/api/status | jq -r .version.node | sed -E 's/.*\(([^)]+)\)/\1/')"
-NODE_IMAGE="public.ecr.aws/l2u2v4a8/asi-chain/node-rust:$NODE_TAG"
-CLIENT_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/client:dev'
-KEY_DIR="$HOME/validator-keys"
-BOOTSTRAP="$(curl -s http://localhost:40403/api/status | jq -r .address)"
+NODE_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/node-rust:0.4.46-dev.20261204-ae0a739fa34e'
+CLIENT_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/client:0.3.2-rust-dev.20261210-e1c8c65c79f1'
+KEY_DIR="$HOME/shard-validator-keys"
+BOOTSTRAP="$(curl -s http://127.0.0.1:40503/api/status | jq -r .address)"
 
 client() {
   docker run --rm --platform linux/amd64 --network shard-net --read-only \
@@ -221,16 +219,16 @@ rm -f "$KEY_DIR/ec.conf" "$KEY_DIR/key.der" "$KEY_DIR/key.pem"
 
 The first block creates the data volume, gives the node access to it and copies `f1r3fly.key` into it. The second asks for the key password and starts the node in `shard-net`.
 
-- The node publishes host port `40413`, because the shard uses `40403` and `40453`.
+- The node publishes host port `40513`, because the shard uses `40503` and `40553`.
 - Like the other nodes of the shard, it needs `--allow-private-addresses` and `--no-upnp`.
 
 ```bash
-docker volume create validator-data
+docker volume create shard-validator-data
 docker run --rm -u root --platform linux/amd64 --entrypoint chown \
-  -v validator-data:/var/lib/rnode "$NODE_IMAGE" daemon:daemon /var/lib/rnode
+  -v shard-validator-data:/var/lib/rnode "$NODE_IMAGE" daemon:daemon /var/lib/rnode
 test -f "$KEY_DIR/f1r3fly.key" && \
 docker run --rm -u root --platform linux/amd64 --entrypoint install \
-  -v validator-data:/var/lib/rnode \
+  -v shard-validator-data:/var/lib/rnode \
   -v "$KEY_DIR/f1r3fly.key:/tmp/f1r3fly.key:ro" \
   "$NODE_IMAGE" -o daemon -g daemon -m 600 /tmp/f1r3fly.key /var/lib/rnode/f1r3fly.key \
   || echo 'f1r3fly.key is missing, run the OpenSSL commands of Convert the Key again'
@@ -240,12 +238,12 @@ docker run --rm -u root --platform linux/amd64 --entrypoint install \
 read -rsp 'Key password: ' F1R3NODE_VALIDATOR_PASSWORD; echo
 export F1R3NODE_VALIDATOR_PASSWORD
 
-docker run -d --name validator --network shard-net --platform linux/amd64 \
+docker run -d --name shard-validator --network shard-net --platform linux/amd64 \
   -e F1R3NODE_VALIDATOR_PASSWORD \
-  -v validator-data:/var/lib/rnode \
-  -p 127.0.0.1:40413:40403 \
+  -v shard-validator-data:/var/lib/rnode \
+  -p 127.0.0.1:40513:40403 \
   "$NODE_IMAGE" run --network-id my-shard-net --shard-name my-shard \
-  --host validator --bootstrap "$BOOTSTRAP" \
+  --host shard-validator --bootstrap "$BOOTSTRAP" \
   --allow-private-addresses --no-upnp \
   --validator-public-key "$VALIDATOR_PUBLIC_KEY" \
   --validator-private-key-path /var/lib/rnode/f1r3fly.key \
@@ -261,12 +259,12 @@ Ask the new validator for its state and repeat until it is synchronized. `/api/r
 - a `"lastFinalizedBlockNumber"` that grows from one run to the next
 
 ```bash
-curl -s -w ' HTTP %{http_code}\n' http://127.0.0.1:40413/api/ready
-curl -s http://127.0.0.1:40413/api/status \
+curl -s -w ' HTTP %{http_code}\n' http://127.0.0.1:40513/api/ready
+curl -s http://127.0.0.1:40513/api/status \
   | jq '{isReady, peers, lastFinalizedBlockNumber}'
 ```
 
-![Terminal output of the two checks on port 40413. The ready route answers HTTP 200, and jq prints isReady true, the number of peers and the last finalized block.](/images/nodes/shard-validator-checks.webp){.console width=680 height=235}
+![Terminal output of the two checks on port 40513. The ready route answers HTTP 200, and jq prints isReady true, the number of peers and the last finalized block.](/images/nodes/shard-validator-checks.webp){.console width=680 height=235}
 
 ### Fund the New Validator
 
@@ -278,11 +276,11 @@ client transfer --to-address "$VALIDATOR_ADDRESS" --amount 1000000000000 \
   --private-key-file /keys/private_key.hex \
   --grpc http://my-shard:40401 --http http://my-shard:40403 \
   --observer http://my-shard-obs:40403 --shard-id my-shard --max-wait 300
-KEY_DIR="$HOME/validator-keys"
+KEY_DIR="$HOME/shard-validator-keys"
 client wallet-balance --address "$VALIDATOR_ADDRESS" --http http://my-shard-obs:40403
 ```
 
-![Terminal output of the block. The transfer from the genesis wallet prints its deploy ID and block hash and ends with Transfer complete, and wallet-balance shows 1000000000000 for the new validator.](/images/nodes/shard-fund.webp){.console width=680 height=495}
+![Terminal output of the block. The transfer from the genesis wallet prints its deploy ID and block hash and ends with Transfer complete, and wallet-balance shows 1000000000000 for the new validator.](/images/nodes/shard-fund.webp){.console width=680 height=535}
 
 The balance shows `1000000000000`.
 
@@ -298,7 +296,7 @@ client bond-validator --stake 1000000 \
   --phlo-price 1 --max-wait 300
 ```
 
-![Terminal output of bond-validator with the stake, the phlo limit, the deploy ID, the block hash, the total time and Bonding complete.](/images/nodes/shard-validator-bond.webp){.console width=680 height=295}
+![Terminal output of bond-validator with the stake, the phlo limit, the deploy ID, the block hash, the total time and Bonding complete.](/images/nodes/shard-validator-bond.webp){.console width=680 height=335}
 
 Replace the value in single quotes with the deploy ID and check the deploy. The bond is in the chain when `deploy-status` shows `State: Finalized` and `Rejection count: 0`.
 
@@ -326,7 +324,7 @@ client validator-status --public-key "$VALIDATOR_PUBLIC_KEY" \
 
 </Steps>
 
-For more validators, repeat [Add a Validator](#add-a-validator) with a new container name, volume, key directory and host port, or see the compose layout in the upstream [shard topology](https://github.com/asi-alliance/asi-chain-rust-node/blob/dev/docker/shard.yml). Set the native-token flags of every node to `ASI`, `ASI` and `18`.
+For more validators, repeat [Add a Validator](#add-a-validator) with a new container name, volume, key directory and host port, or see the compose layout in the upstream [shard topology](https://github.com/asi-alliance/asi-chain-rust-node/blob/v0.4.46-testnet.20261204-ae0a739/docker/shard.yml). Set the native-token flags of every node to `ASI`, `ASI` and `18`.
 
 ::: details Keep the Genesis Validator Key Off the Command Line
 [Start a Single-Node Shard](#start-a-single-node-shard) passes the hex key with `--validator-private-key`, and `docker inspect` shows it. To avoid that, create an encrypted key with `keygen` before the first start and let the node read it from the volume. The `keygen` command asks twice for a password, so run it in a terminal. It writes `f1r3fly.key`, `f1r3fly.pub.pem` and `f1r3fly.pub.hex` into the volume. The public key in `f1r3fly.pub.hex` is upper-case hex, and `bonds.txt` accepts it as it is.
@@ -355,19 +353,19 @@ The password stays in the container environment, so `docker inspect` shows it to
 
 ## Use the Shard
 
-To use the shard from the [Wallet CLI](/cli/usage/), point it at the read-only node `http://localhost:40453`.
+To use the shard from the [Wallet CLI](/cli/usage/), point it at the read-only node `http://127.0.0.1:40553`.
 
 ## Stop and Clean Up
 
 The commands below remove the containers, volumes and the network.
 
 ```bash
-docker rm -f validator my-shard-obs my-shard
-docker volume rm validator-data shard-obs-data shard-data
+docker rm -f shard-validator my-shard-obs my-shard
+docker volume rm shard-validator-data shard-obs-data shard-data
 docker network rm shard-net
 ```
 
-The key directories `$HOME/shard-keys` and `$HOME/validator-keys` and the `genesis` folder stay until you delete them.
+The key directories `$HOME/shard-keys` and `$HOME/shard-validator-keys` and the `genesis` folder stay until you delete them.
 
 ## Next Steps
 

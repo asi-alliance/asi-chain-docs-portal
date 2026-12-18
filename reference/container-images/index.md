@@ -17,11 +17,15 @@ The namespace is `public.ecr.aws/l2u2v4a8/asi-chain/`, and all listed images are
 | Wallet CLI | `wallet-cli` | `dev` | [asi-chain-wallet-cli](https://github.com/asi-alliance/asi-chain-wallet-cli/tree/dev) |
 | ASI client | `client` | `dev` | [asi-chain-client](https://github.com/asi-alliance/asi-chain-client/tree/rust-dev) |
 
-The `dev` and `pre-dev` tags move with every build. The Source column shows where to find the code, and the `org.opencontainers.image.source` and `org.opencontainers.image.revision` labels of an image give the exact repository and commit of that build. The ECR Public gallery at [gallery.ecr.aws/l2u2v4a8](https://gallery.ecr.aws/l2u2v4a8) shows all tags of every image.
+The `dev` and `pre-dev` tags move with every build. The node guides use the ASI client with the tag `0.3.2-rust-dev.20261210-e1c8c65c79f1`.
+
+The Source column shows where to find the code. The `org.opencontainers.image.source` and `org.opencontainers.image.revision` labels of an image give the exact repository and commit of that build.
+
+The ECR Public gallery at [gallery.ecr.aws/l2u2v4a8](https://gallery.ecr.aws/l2u2v4a8) shows all tags of every image.
 
 ## Node Build of Testnet
 
-The node image of Testnet has no general tag. Run the command from [Select the Image](/nodes/image/#select-the-image) to get its name, and follow [Run an Observer](/nodes/observer/) to run the node.
+The node image of Testnet has no general tag. The build of Testnet is published as a node release, [v0.4.46-testnet.20261204-ae0a739](https://github.com/asi-alliance/asi-chain-rust-node/releases/tag/v0.4.46-testnet.20261204-ae0a739), with the image and its digest. To pull it, follow [Select the Image](/nodes/image/#select-the-image). To run the node, follow [Run an Observer](/nodes/observer/) or [Run a Validator](/nodes/validator/).
 
 ## Pull and Inspect
 
