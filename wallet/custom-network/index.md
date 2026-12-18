@@ -70,7 +70,7 @@ For a node on your own machine, the values depend on the ports the node publishe
 
 An observer is read-only and rejects deploys. For transfers and deploys, point **Validator URL** at a node that accepts them.
 
-If balances do not load, the node may be a validator that refuses balance queries (the error is `readonly_node_required`). In that case, set Read-only URL to a read-only node, for example the one from [Set Up a Private Shard](/nodes/private-shard/#start-a-read-only-node) on port `40453`.
+If balances do not load, the node may be a validator that refuses balance queries (the error is `readonly_node_required`). In that case, set Read-only URL to a read-only node, for example the one from [Set Up a Private Shard](/nodes/private-shard/#start-a-read-only-node) on port `40553`.
 
 Check the node before you save the network.
 

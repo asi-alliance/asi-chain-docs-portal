@@ -4,11 +4,12 @@ Select the node image and look up its settings and default ports. The image runs
 
 ## Select the Image
 
-A node that joins Testnet must run the same build as the network, because other builds can reject its blocks. The tags of `node-rust` hold the build date and the source commit, and no general tag points to the build of Testnet. The build of Testnet is published as a node release on GitHub, [v0.4.46-testnet.20261204-ae0a739](https://github.com/asi-alliance/asi-chain-rust-node/releases/tag/v0.4.46-testnet.20261204-ae0a739), with the image and its digest. The guides on this site use the image of that release. The commands need only Docker.
+A node that joins Testnet must run the same build as the network, because other builds can reject its blocks. The tags of `node-rust` hold the build date and the source commit, and no general tag points to the build of Testnet. The build of Testnet is published as a node release on GitHub, [v0.4.46-testnet.20261204-ae0a739](https://github.com/asi-alliance/asi-chain-rust-node/releases/tag/v0.4.46-testnet.20261204-ae0a739), with the image and its digest. The guides on this site use the image of that release. Its tag contains `dev` because the release is cut from the `dev` branch of the node, and it is the build that Testnet runs. The commands need only Docker.
 
 ```bash
 NODE_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/node-rust:0.4.46-dev.20261204-ae0a739fa34e'
 docker pull --platform linux/amd64 "$NODE_IMAGE"
+docker image inspect "$NODE_IMAGE" --format '{{index .RepoDigests 0}}'
 docker image inspect "$NODE_IMAGE" --format '{{json .Config.Labels}}'
 docker run --rm --platform linux/amd64 --network none "$NODE_IMAGE" --version
 docker run --rm --platform linux/amd64 --network none "$NODE_IMAGE" run --help
@@ -16,13 +17,13 @@ docker run --rm --platform linux/amd64 --network none "$NODE_IMAGE" run --help
 
 The image is published under `public.ecr.aws/l2u2v4a8/asi-chain/node-rust`, and the [catalog](/reference/container-images/) lists the images of the other components. A node that is already running does not change when a new build appears. Remove the container and start it again with the image of the new Testnet release.
 
-`docker image inspect` prints the labels, and `--version` prints the node version. None of the commands starts a network. The `org.opencontainers.image.revision` label holds the source commit. The image is published for `linux/amd64` only, so keep `--platform` on Apple silicon and other ARM hosts.
+The first `docker image inspect` prints the digest, which must match the digest in the release. The second prints the labels, and `--version` prints the node version. None of the commands starts a network. The `org.opencontainers.image.revision` label holds the source commit. The image is published for `linux/amd64` only, so keep `--platform` on Apple silicon and other ARM hosts.
 
 ## Runtime and Configuration
 
 ::: details Runtime details
 
-The [Dockerfile](https://github.com/asi-alliance/asi-chain-rust-node/blob/dev/node/Dockerfile) and [entrypoint](https://github.com/asi-alliance/asi-chain-rust-node/blob/dev/node/docker-entrypoint-rust.sh) define:
+The [Dockerfile](https://github.com/asi-alliance/asi-chain-rust-node/blob/v0.4.46-testnet.20261204-ae0a739/node/Dockerfile) and [entrypoint](https://github.com/asi-alliance/asi-chain-rust-node/blob/v0.4.46-testnet.20261204-ae0a739/node/docker-entrypoint-rust.sh) define:
 
 | Item | Value |
 |---|---|
@@ -43,12 +44,12 @@ unexpected argument '--profile' found
 the argument '--profile <PROFILE>' cannot be used multiple times
 ```
 
-The built-in defaults are in [defaults.conf](https://github.com/asi-alliance/asi-chain-rust-node/blob/dev/node/src/main/resources/defaults.conf).
+The built-in defaults are in [defaults.conf](https://github.com/asi-alliance/asi-chain-rust-node/blob/v0.4.46-testnet.20261204-ae0a739/node/src/main/resources/defaults.conf).
 
 - The node reads `/var/lib/rnode/f1r3fly.conf` when it exists.
 - `run --config-file /path/to/node.conf` selects a file explicitly and takes priority.
 
-The upstream [shard overrides](https://github.com/asi-alliance/asi-chain-rust-node/blob/dev/docker/conf/default.conf) show the structure. Do not use the development keys in `docker/certs` and the genesis files in `docker/genesis` to join another network.
+The upstream [shard overrides](https://github.com/asi-alliance/asi-chain-rust-node/blob/v0.4.46-testnet.20261204-ae0a739/docker/conf/default.conf) show the structure. Do not use the development keys in `docker/certs` and the genesis files in `docker/genesis` to join another network.
 
 :::
 
