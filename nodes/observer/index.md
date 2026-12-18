@@ -99,7 +99,7 @@ docker logs --tail 100 observer
 docker restart observer
 ```
 
-1. To move to a new image, open the release of the new Testnet build on [asi-chain-rust-node releases](https://github.com/asi-alliance/asi-chain-rust-node/releases), set `NODE_IMAGE` to its image in [Set the Variables](#set-the-variables) and run `docker pull --platform linux/amd64 "$NODE_IMAGE"`.
+1. To move to a new image, open the release of the new Testnet build on [asi-chain-rust-node releases](https://github.com/asi-alliance/asi-chain-rust-node/releases). Testnet builds are published as pre-releases, so GitHub does not mark them Latest. Their titles contain Public Testnet build, and their tags look like `v0.4.46-testnet.20261204-ae0a739`. Set `NODE_IMAGE` to its image in [Set the Variables](#set-the-variables) and run `docker pull --platform linux/amd64 "$NODE_IMAGE"`.
 2. Remove the container with `docker rm -f observer`.
 3. Run the `docker run -d` command of [Start the Observer](#start-the-observer) again. Keep the volume `observer-data`. It holds the node identity.
 

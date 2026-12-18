@@ -14,7 +14,7 @@ In WSL keep key files in the Linux home directory, not under `/mnt/c`, because t
 
 ## Before You Start
 
-You need Docker, OpenSSL 3 and jq, plus:
+You need Docker, OpenSSL 3, curl and jq, plus:
 
 - A public IP address or DNS name of this machine.
 - TCP ports `40400` and `40404` open to the internet.
@@ -50,7 +50,7 @@ The values of the network are already filled in. Replace the two values in angle
 
 ```bash
 NODE_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/node-rust:0.4.46-dev.20261204-ae0a739fa34e'
-CLIENT_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/client:dev'
+CLIENT_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/client:0.3.2-rust-dev.20261210-e1c8c65c79f1'
 NODEJS_IMAGE='node:22-slim'
 NETWORK_ID='ASItestnet'
 SHARD_NAME='testnet'
@@ -310,7 +310,7 @@ docker logs --tail 100 validator
 docker restart validator
 ```
 
-1. To move to a new image, open the release of the new Testnet build on [asi-chain-rust-node releases](https://github.com/asi-alliance/asi-chain-rust-node/releases), set `NODE_IMAGE` to its image in [Set the Variables](#set-the-variables) and run `docker pull --platform linux/amd64 "$NODE_IMAGE"`.
+1. To move to a new image, open the release of the new Testnet build on [asi-chain-rust-node releases](https://github.com/asi-alliance/asi-chain-rust-node/releases). Testnet builds are published as pre-releases, so GitHub does not mark them Latest. Their titles contain Public Testnet build, and their tags look like `v0.4.46-testnet.20261204-ae0a739`. Set `NODE_IMAGE` to its image in [Set the Variables](#set-the-variables) and run `docker pull --platform linux/amd64 "$NODE_IMAGE"`.
 2. Remove the container with `docker rm -f validator`.
 3. Type the password again and run the `docker run -d` command of [Start the Node](#start-the-node). Keep the volume `validator-data`. It holds the key and the node identity.
 
