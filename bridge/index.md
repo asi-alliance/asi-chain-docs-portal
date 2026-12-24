@@ -1,6 +1,6 @@
 # Bridge
 
-The [bridge](/reference/glossary/#bridge) moves ASI between ASI:Chain Testnet and the Ethereum test network [Ethereum Sepolia](/reference/glossary/#ethereum-sepolia). This page explains what it moves, how to add ASIb to a wallet, how a transfer runs from the lock to the payout, and what limits apply. The addresses and limits that the bridge uses are published by its [Bridge API](/reference/bridge-api/).
+The [bridge](/reference/glossary/#bridge) moves ASI between ASI:Chain Testnet and the Ethereum test network [Ethereum Sepolia](/reference/glossary/#ethereum-sepolia). This page explains what it moves, how to send ASI from the wallet, how to add ASIb to a wallet, how a transfer runs from the lock to the payout, and what limits apply. The addresses and limits that the bridge uses are published by its [Bridge API](/reference/bridge-api/).
 
 ## What the Bridge Does
 
@@ -18,6 +18,47 @@ The bridge has two routes, from ASI:Chain to Ethereum Sepolia and from Ethereum 
 | Ethereum Sepolia | `sepolia` | `11155111` | ASIb, an ERC-20 token | 18 |
 
 `11155111` is the chain ID of Ethereum Sepolia. Each network has its own vault. All assets have 18 decimals, so 1 ASI and 1 ASIb are both 10<sup>18</sup> [atomic units](/reference/glossary/#atomic-units), and the bridge converts nothing on the way. These are test tokens and have no real value.
+
+## Send ASI to Ethereum Sepolia
+
+The bridge is a page of the [ASI Wallet](/wallet/usage/). You need an account with ASI and an Ethereum wallet, such as MetaMask, in the same browser. The ASIb arrives at the address of that Ethereum wallet.
+
+<Steps>
+
+### Open the Bridge
+
+Unlock the wallet at [wallet.testnet.asichain.io](https://wallet.testnet.asichain.io), open the menu and choose **Bridge**. Pick the account to send from, and the page shows its balance.
+
+### Connect the Ethereum Wallet
+
+Click **Connect EVM wallet** and choose your wallet in the list. The form then shows its address as **Recipient address**. After a page reload, connect the wallet again.
+
+### Enter the Amount
+
+Keep **ASI Testnet** as **Source** and **Sepolia** as **Destination**, and enter the **Amount**. **Available to bridge** is the balance minus the **Maximum ASI fee** of 2 ASI, and **Recipient gets** shows the amount that arrives. Click **Lock on ASI Testnet**.
+
+### Confirm the Lock
+
+Check the addresses, the amount and the maximum fee in **Confirm Transaction**, then click **Confirm & Send**.
+
+### Follow the Transfer
+
+The transfer appears under **Bridge transfers**. Its status starts at **Waiting for source confirmation** and ends at **Delivered**, when the ASIb is paid out. **Check status** refreshes it.
+
+</Steps>
+
+![The Bridge page with ASI Testnet as the source, Sepolia as the destination, the recipient address of the connected Ethereum wallet and an amount of 1 ASI.](/images/bridge/bridge-form.light.webp){.light-only width=648 height=843}
+![The Bridge page with ASI Testnet as the source, Sepolia as the destination, the recipient address of the connected Ethereum wallet and an amount of 1 ASI.](/images/bridge/bridge-form.dark.webp){.dark-only width=648 height=843}
+
+**Confirm Transaction** shows the sending account and address, the recipient address on Ethereum Sepolia, the amount, the maximum fee and the maximum total.
+
+![The Confirm Transaction window with the sending account, both addresses, an amount of 1 ASI, a maximum fee of 2 ASI and a maximum total of 3 ASI.](/images/bridge/bridge-confirm.light.webp){.light-only width=548 height=721}
+![The Confirm Transaction window with the sending account, both addresses, an amount of 1 ASI, a maximum fee of 2 ASI and a maximum total of 3 ASI.](/images/bridge/bridge-confirm.dark.webp){.dark-only width=548 height=721}
+
+When the status is **Delivered**, the card shows the lock deploy on ASI:Chain as **Source** and the payout transaction on Ethereum Sepolia as **Destination**. To see the ASIb in your Ethereum wallet, add the token as described in the next section.
+
+![The Bridge transfers card with a transfer of 1 ASI from ASI Testnet to Sepolia in the Delivered status, with its source and destination transactions.](/images/bridge/bridge-transfers.light.webp){.light-only width=648 height=436}
+![The Bridge transfers card with a transfer of 1 ASI from ASI Testnet to Sepolia in the Delivered status, with its source and destination transactions.](/images/bridge/bridge-transfers.dark.webp){.dark-only width=648 height=436}
 
 ## Add ASIb to Your Wallet
 
