@@ -68,9 +68,19 @@ Wallets on Ethereum Sepolia, such as MetaMask, do not list ASIb until you add it
 0xac46432018e2712dac0512D9AE008DF6B29d4D81
 ```
 
-1. Switch the wallet to Ethereum Sepolia, chain ID `11155111`.
-2. Add a custom token with the contract address above. In MetaMask, this is Import tokens.
-3. The wallet reads the symbol ASIb and 18 decimals from the contract. Check them and confirm.
+1. Add a custom token on Ethereum Sepolia, chain ID `11155111`, with the contract address above.
+2. The wallet reads the symbol ASIb and 18 decimals from the contract. Check them and save the token.
+3. Open the token list of Ethereum Sepolia. ASIb is there with your balance.
+
+In MetaMask, open the three-dot menu above the token list on the **Tokens** tab, choose **Manage tokens** and then **Add a custom token**. Pick **Sepolia** as the **Network** and paste the address into **Token contract address**. MetaMask fills in **Token symbol** and **Token decimal** from the contract, and **Save** adds the token.
+
+![The MetaMask form Add a custom token with Sepolia as the network, the ASIb contract address, the symbol ASIb and 18 decimals.](/images/bridge/metamask-custom-token.light.webp){.light-only width=480 height=720}
+![The MetaMask form Add a custom token with Sepolia as the network, the ASIb contract address, the symbol ASIb and 18 decimals.](/images/bridge/metamask-custom-token.dark.webp){.dark-only width=480 height=720}
+
+MetaMask lists test networks in the network filter above the token list only when **Show test networks** is on. The switch is in **Manage networks** at the bottom of that filter. Choose **Sepolia** in the filter, and ASIb appears in the token list.
+
+![MetaMask with Sepolia chosen in the network filter and ASIb in the token list with a balance of 1 ASIb.](/images/bridge/metamask-token-list.light.webp){.light-only width=480 height=586}
+![MetaMask with Sepolia chosen in the network filter and ASIb in the token list with a balance of 1 ASIb.](/images/bridge/metamask-token-list.dark.webp){.dark-only width=480 height=586}
 
 The same address is the `tokenAddress` of the `sepolia` network in the `/config` response of the [Bridge API](/reference/bridge-api/#read-the-network-settings).
 
