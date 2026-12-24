@@ -1,6 +1,6 @@
 # Bridge
 
-The [bridge](/reference/glossary/#bridge) moves ASI between ASI:Chain Testnet and the Ethereum test network [Ethereum Sepolia](/reference/glossary/#ethereum-sepolia). This page explains what it moves, how a transfer runs from the lock to the payout, and what limits apply. The addresses and limits that the bridge uses are published by its [Bridge API](/reference/bridge-api/).
+The [bridge](/reference/glossary/#bridge) moves ASI between ASI:Chain Testnet and the Ethereum test network [Ethereum Sepolia](/reference/glossary/#ethereum-sepolia). This page explains what it moves, how to add ASIb to a wallet, how a transfer runs from the lock to the payout, and what limits apply. The addresses and limits that the bridge uses are published by its [Bridge API](/reference/bridge-api/).
 
 ## What the Bridge Does
 
@@ -18,6 +18,20 @@ The bridge has two routes, from ASI:Chain to Ethereum Sepolia and from Ethereum 
 | Ethereum Sepolia | `sepolia` | `11155111` | ASIb, an ERC-20 token | 18 |
 
 `11155111` is the chain ID of Ethereum Sepolia. Each network has its own vault. All assets have 18 decimals, so 1 ASI and 1 ASIb are both 10<sup>18</sup> [atomic units](/reference/glossary/#atomic-units), and the bridge converts nothing on the way. These are test tokens and have no real value.
+
+## Add ASIb to Your Wallet
+
+Wallets on Ethereum Sepolia, such as MetaMask, do not list ASIb until you add its contract. After a transfer from ASI:Chain, the ASIb is already at your address, and the wallet shows it once you add the token. The ASIb contract on Ethereum Sepolia has this address:
+
+```text
+0xac46432018e2712dac0512D9AE008DF6B29d4D81
+```
+
+1. Switch the wallet to Ethereum Sepolia, chain ID `11155111`.
+2. Add a custom token with the contract address above. In MetaMask, this is Import tokens.
+3. The wallet reads the symbol ASIb and 18 decimals from the contract. Check them and confirm.
+
+The same address is the `tokenAddress` of the `sepolia` network in the `/config` response of the [Bridge API](/reference/bridge-api/#read-the-network-settings).
 
 ## How a Transfer Works
 
