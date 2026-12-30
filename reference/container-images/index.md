@@ -8,7 +8,7 @@ The namespace is `public.ecr.aws/l2u2v4a8/asi-chain/`, and all listed images are
 
 | Component | Image | Tag | Source |
 |---|---|---|---|
-| Node | `node-rust` | see below | [asi-chain-rust-node](https://github.com/asi-alliance/asi-chain-rust-node/tree/dev) |
+| Node and Deploy Queue | [`node-rust`](https://gallery.ecr.aws/l2u2v4a8/asi-chain/node-rust) | `0.4.46-pr11.20261230-e76231e82a3e` | [asi-chain-rust-node at `e76231e82a3e`](https://github.com/asi-alliance/asi-chain-rust-node/tree/e76231e82a3ebdf198acd173d4c500a47cd3fc8a) |
 | Indexer | `indexer` | `dev` | [asi-chain-indexer](https://github.com/asi-alliance/asi-chain-indexer/tree/dev) |
 | Explorer frontend | `explorer` | `dev` | [asi-chain-explorer](https://github.com/asi-alliance/asi-chain-explorer/tree/dev) |
 | Wallet frontend | `wallet` | `pre-dev` | [asi-chain-wallet](https://github.com/asi-alliance/asi-chain-wallet/tree/dev) |
@@ -25,7 +25,7 @@ The ECR Public gallery at [gallery.ecr.aws/l2u2v4a8](https://gallery.ecr.aws/l2u
 
 ## Node Build of Testnet
 
-The node image of Testnet has no general tag. The build of Testnet is published as a node release, [v0.4.46-testnet.20261204-ae0a739](https://github.com/asi-alliance/asi-chain-rust-node/releases/tag/v0.4.46-testnet.20261204-ae0a739), with the image and its digest. To pull it, follow [Select the Image](/nodes/image/#select-the-image). To run the node, follow [Run an Observer](/nodes/observer/) or [Run a Validator](/nodes/validator/).
+We recommend the [PR #11 image](https://github.com/asi-alliance/asi-chain-rust-node/pull/11) for [external Testnet validators](/nodes/validator/) and [new observers](/nodes/observer/). The image includes both the Rust node and the Deploy Queue. [Select the Image](/nodes/image/#select-the-image) gives the manifest digest, source revision and Docker commands to verify the build.
 
 ## Pull and Inspect
 

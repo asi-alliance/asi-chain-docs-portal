@@ -2,6 +2,8 @@
 
 Run a [validator node](/nodes/roles/) on ASI:Chain Testnet, check that it follows the network, then [bond](/reference/glossary/#bond) the validator with the [Wallet SDK](/wallet-sdk/overview/). The stake is at least 1,000 ASI, and the fee of the bond [deploy](/reference/glossary/#deploy) comes on top.
 
+For an **external Testnet validator**, we recommend [`0.4.46-pr11.20261230-e76231e82a3e` on ECR Public](https://gallery.ecr.aws/l2u2v4a8/asi-chain/node-rust). The commands below use the [verified digest](/nodes/image/#select-the-image). If you already run a validator, go directly to [Upgrade an Existing Validator](#upgrade-an-existing-validator).
+
 ::: info Terminal
 The commands are written for bash.
 
@@ -49,7 +51,7 @@ The values of the network are already filled in. Replace the two values in angle
 - `STAKE_ATOMIC_UNITS` is the stake in [atomic units](/reference/token-amounts/), at least `1000000000000000000000`, which is 1,000 ASI.
 
 ```bash
-NODE_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/node-rust:0.4.46-dev.20261204-ae0a739fa34e'
+NODE_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/node-rust@sha256:2a7b1ae29c8edf6fd90e41583a581fd95eee53d10da7827b83d238432365b11a'
 CLIENT_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/client:0.3.2-rust-dev.20261210-e1c8c65c79f1'
 NODEJS_IMAGE='node:22-slim'
 NETWORK_ID='ASItestnet'
@@ -303,22 +305,32 @@ client validator-status --public-key "$VALIDATOR_PUBLIC_KEY" --http "$OBSERVER_H
 
 ## Manage the Node
 
-The first command shows the log, and the second restarts the node.
+Use these commands to read the log or restart the current container. A restart keeps the current image.
 
 ```bash
 docker logs --tail 100 validator
 docker restart validator
 ```
 
-1. To move to a new image, open the release of the new Testnet build on [asi-chain-rust-node releases](https://github.com/asi-alliance/asi-chain-rust-node/releases). Testnet builds are published as pre-releases, so GitHub does not mark them Latest. Their titles contain Public Testnet build, and their tags look like `v0.4.46-testnet.20261204-ae0a739`. Set `NODE_IMAGE` to its image in [Set the Variables](#set-the-variables) and run `docker pull --platform linux/amd64 "$NODE_IMAGE"`.
-2. Remove the container with `docker rm -f validator`.
-3. Type the password again and run the `docker run -d` command of [Start the Node](#start-the-node). Keep the volume `validator-data`. It holds the key and the node identity.
-
-To withdraw the stake, run the `docker run` command of [Submit the Bond](#submit-the-bond) with `BOND_ACTION=withdraw` instead of `BOND_ACTION=bond`. After the next epoch boundary `validator-status` reports `NOT BONDED` together with the block after which the stake returns to the vault.
-
 ::: tip Observer on the Same Host
 Give the validator its own ports. In [Start the Node](#start-the-node) replace the three port mappings with `-p 40410:40410 -p 40414:40414 -p 127.0.0.1:40413:40403`, add `--protocol-port=40410 --discovery-port=40414` after `run` and open TCP `40410` and `40414` instead of `40400` and `40404`. The checks then use port `40413`. See [Peer Connections](/reference/endpoints/#peer-connections).
 :::
+
+### Upgrade an Existing Validator
+
+1. Confirm the upgrade window with the network operators. Record your current image digest, network settings and latest signed block hash and sequence number.
+2. [Pull and verify the image](/nodes/image/#pull-and-verify) and [review any custom configuration](/nodes/image/#existing-nodes). In a new shell, restore the [variables](#set-the-variables) and set `VALIDATOR_PUBLIC_KEY` to your existing public key.
+3. Run [`docker stop --timeout -1 validator`](https://docs.docker.com/reference/cli/docker/container/stop/) and wait for a clean exit. Back up the stopped `validator-data` volume and your configuration. Confirm the last signed block with an independent peer, including any block signed during shutdown. Resolve any discrepancy before continuing.
+4. Remove only the stopped container with `docker rm validator`. Repeat [Start the Node](#start-the-node) with the new `NODE_IMAGE`, the existing key, the same volume and your original network settings. Skip key creation and bonding.
+5. [Check synchronization](#check-synchronization) and [validator status](#wait-for-activation). Verify that your first new block references your last signed block, increments your sequence number by one and finalizes on an independent observer.
+
+::: warning Keep a single signer
+Run only one instance with your validator key. If you need to roll back after signing, preserve the latest data and reconcile the signing history with peers. Starting from the pre-upgrade backup alone risks signing twice at the same sequence number.
+:::
+
+### Withdraw the Stake
+
+To withdraw the stake, run the `docker run` command of [Submit the Bond](#submit-the-bond) with `BOND_ACTION=withdraw` instead of `BOND_ACTION=bond`. After the next epoch boundary `validator-status` reports `NOT BONDED` together with the block after which the stake returns to the vault.
 
 ## Next Steps
 

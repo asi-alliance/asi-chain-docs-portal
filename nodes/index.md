@@ -2,6 +2,8 @@
 
 Run a node on ASI:Chain Testnet as a [validator](/reference/glossary/#validator) or an [observer](/reference/glossary/#observer), or start a private [shard](/reference/glossary/#shard) of your own. Pick a role below.
 
+For external validators and new nodes, use the [recommended image from ECR Public](/nodes/image/#select-the-image). The setup guides pin its digest.
+
 ## Choose a Role
 
 <CardGrid columns="2">

@@ -1,33 +1,53 @@
 # Node Image
 
-Select the node image and look up its settings and default ports. The image runs an [observer](/nodes/observer/) or a [validator](/nodes/validator/) of ASI:Chain Testnet, or a node of your own [private shard](/nodes/private-shard/).
+Use this guide to choose a build, verify the download and check the node's runtime settings.
 
 ## Select the Image
 
-A node that joins Testnet must run the same build as the network, because other builds can reject its blocks. The tags of `node-rust` hold the build date and the source commit, and no general tag points to the build of Testnet. The build of Testnet is published as a node release on GitHub, [v0.4.46-testnet.20261204-ae0a739](https://github.com/asi-alliance/asi-chain-rust-node/releases/tag/v0.4.46-testnet.20261204-ae0a739), with the image and its digest. The guides on this site use the image of that release. Its tag contains `dev` because the release is cut from the `dev` branch of the node, and it is the build that Testnet runs. The commands need only Docker.
+For **external validators on ASI:Chain Testnet**, we recommend the image below from [ECR Public](https://gallery.ecr.aws/l2u2v4a8/asi-chain/node-rust). The [validator](/nodes/validator/), [new observer](/nodes/observer/) and [private shard](/nodes/private-shard/) guides all use this build. You can pull the candidate before the GitHub release is published.
+
+| Build | Value |
+|---|---|
+| Image with fixed tag | `public.ecr.aws/l2u2v4a8/asi-chain/node-rust:0.4.46-pr11.20261230-e76231e82a3e` |
+| Manifest digest | `sha256:2a7b1ae29c8edf6fd90e41583a581fd95eee53d10da7827b83d238432365b11a` |
+| Source | [`e76231e82a3ebdf198acd173d4c500a47cd3fc8a`](https://github.com/asi-alliance/asi-chain-rust-node/commit/e76231e82a3ebdf198acd173d4c500a47cd3fc8a) from [PR #11](https://github.com/asi-alliance/asi-chain-rust-node/pull/11) |
+| Platform | `linux/amd64` |
+
+### Pull and Verify
+
+The examples [pin the image by digest](https://docs.docker.com/reference/cli/docker/image/pull/#pull-an-image-by-digest-immutable-identifier) so every operator gets the same build. Keep `--platform linux/amd64` on ARM hosts and make sure Docker can emulate that platform.
 
 ```bash
-NODE_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/node-rust:0.4.46-dev.20261204-ae0a739fa34e'
+NODE_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/node-rust@sha256:2a7b1ae29c8edf6fd90e41583a581fd95eee53d10da7827b83d238432365b11a'
 docker pull --platform linux/amd64 "$NODE_IMAGE"
-docker image inspect "$NODE_IMAGE" --format '{{index .RepoDigests 0}}'
-docker image inspect "$NODE_IMAGE" --format '{{json .Config.Labels}}'
+docker image inspect "$NODE_IMAGE" --format '{{index .Config.Labels "org.opencontainers.image.revision"}}'
+```
+
+Check that the digest from `docker pull` and the commit from `docker image inspect` match the table before starting the node. Avoid `dev` and `latest` when joining Testnet.
+
+To check the binary and its options offline, run these commands.
+
+```bash
 docker run --rm --platform linux/amd64 --network none "$NODE_IMAGE" --version
 docker run --rm --platform linux/amd64 --network none "$NODE_IMAGE" run --help
 ```
 
-The image is published under `public.ecr.aws/l2u2v4a8/asi-chain/node-rust`, and the [catalog](/reference/container-images/) lists the images of the other components. A node that is already running does not change when a new build appears. Remove the container and start it again with the image of the new Testnet release.
+### Existing Nodes
 
-The first `docker image inspect` prints the digest, which must match the digest in the release. The second prints the labels, and `--version` prints the node version. None of the commands starts a network. The `org.opencontainers.image.revision` label holds the source commit. The image is published for `linux/amd64` only, so keep `--platform` on Apple silicon and other ARM hosts.
+Pulling the image leaves running containers unchanged. Follow the [validator upgrade steps](/nodes/validator/#upgrade-an-existing-validator) or the [observer instructions](/nodes/observer/#manage-the-node) for your role.
+
+If you use a custom configuration, remove the obsolete `casper.enable-cold-gc-bookkeeping` setting. Start with `casper.enable-cold-gc-sweep = false`. With history pruning enabled, a sweep can delete unreachable data on the first pass. Review [cold store pruning](https://github.com/asi-alliance/asi-chain-rust-node/blob/e76231e82a3ebdf198acd173d4c500a47cd3fc8a/docs/node/README.md#cold-store-pruning) before enabling deletion.
 
 ## Runtime and Configuration
 
 ::: details Runtime details
 
-The [Dockerfile](https://github.com/asi-alliance/asi-chain-rust-node/blob/v0.4.46-testnet.20261204-ae0a739/node/Dockerfile) and [entrypoint](https://github.com/asi-alliance/asi-chain-rust-node/blob/v0.4.46-testnet.20261204-ae0a739/node/docker-entrypoint-rust.sh) define:
+The [node Dockerfile](https://github.com/asi-alliance/asi-chain-rust-node/blob/e76231e82a3ebdf198acd173d4c500a47cd3fc8a/node/Dockerfile) and [entrypoint](https://github.com/asi-alliance/asi-chain-rust-node/blob/e76231e82a3ebdf198acd173d4c500a47cd3fc8a/node/docker-entrypoint-rust.sh) define the following settings.
 
 | Item | Value |
 |---|---|
-| Binary | `/opt/docker/bin/node` |
+| Node binary | `/opt/docker/bin/node` |
+| Deploy Queue binary | `/opt/docker/bin/deploy-queue` (run separately) |
 | Entrypoint | `/opt/docker/bin/docker-entrypoint.sh`, which adds `--profile=docker` |
 | Default command | `run` |
 | Runtime user | `daemon` (uid 1) |
@@ -44,12 +64,12 @@ unexpected argument '--profile' found
 the argument '--profile <PROFILE>' cannot be used multiple times
 ```
 
-The built-in defaults are in [defaults.conf](https://github.com/asi-alliance/asi-chain-rust-node/blob/v0.4.46-testnet.20261204-ae0a739/node/src/main/resources/defaults.conf).
+The built-in defaults are in [defaults.conf](https://github.com/asi-alliance/asi-chain-rust-node/blob/e76231e82a3ebdf198acd173d4c500a47cd3fc8a/node/src/main/resources/defaults.conf).
 
 - The node reads `/var/lib/rnode/f1r3fly.conf` when it exists.
 - `run --config-file /path/to/node.conf` selects a file explicitly and takes priority.
 
-The upstream [shard overrides](https://github.com/asi-alliance/asi-chain-rust-node/blob/v0.4.46-testnet.20261204-ae0a739/docker/conf/default.conf) show the structure. Do not use the development keys in `docker/certs` and the genesis files in `docker/genesis` to join another network.
+The upstream [shard overrides](https://github.com/asi-alliance/asi-chain-rust-node/blob/e76231e82a3ebdf198acd173d4c500a47cd3fc8a/docker/conf/default.conf) show the structure. Do not use the development keys in `docker/certs` and the genesis files in `docker/genesis` to join another network.
 
 :::
 
