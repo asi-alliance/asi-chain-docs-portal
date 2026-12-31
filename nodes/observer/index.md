@@ -39,10 +39,10 @@ The values of the network are already filled in. Replace only the value in angle
 
 - `PUBLIC_HOST` is the public IP address or DNS name at which other nodes reach this machine. Find the IP address with `curl -4 -s https://ifconfig.me`. Behind a home router, forward TCP `40400` and `40404` to this machine.
 - `NETWORK_ID`, `SHARD_NAME` and `BOOTSTRAP_URI` identify Testnet and its entry node.
-- `NODE_IMAGE` is the node image from the Testnet release [v0.4.46-testnet.20261204-ae0a739](https://github.com/asi-alliance/asi-chain-rust-node/releases/tag/v0.4.46-testnet.20261204-ae0a739).
+- `NODE_IMAGE` pins the [Public Testnet pre-release](https://github.com/asi-alliance/asi-chain-rust-node/releases/tag/v0.4.46-testnet.20261230-e76231e) by [manifest digest](/nodes/image/#select-the-image). We recommend this build for new observers.
 
 ```bash
-NODE_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/node-rust:0.4.46-dev.20261204-ae0a739fa34e'
+NODE_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/node-rust@sha256:2a7b1ae29c8edf6fd90e41583a581fd95eee53d10da7827b83d238432365b11a'
 NETWORK_ID='ASItestnet'
 SHARD_NAME='testnet'
 PUBLIC_HOST='<public IP or DNS name of this machine>'
@@ -99,9 +99,13 @@ docker logs --tail 100 observer
 docker restart observer
 ```
 
-1. To move to a new image, open the release of the new Testnet build on [asi-chain-rust-node releases](https://github.com/asi-alliance/asi-chain-rust-node/releases). Testnet builds are published as pre-releases, so GitHub does not mark them Latest. Their titles contain Public Testnet build, and their tags look like `v0.4.46-testnet.20261204-ae0a739`. Set `NODE_IMAGE` to its image in [Set the Variables](#set-the-variables) and run `docker pull --platform linux/amd64 "$NODE_IMAGE"`.
-2. Remove the container with `docker rm -f observer`.
-3. Run the `docker run -d` command of [Start the Observer](#start-the-observer) again. Keep the volume `observer-data`. It holds the node identity.
+::: warning Archive observers
+If your observer serves historical queries or an indexer, check replay speed and client lag on an isolated copy of your data before upgrading. Wait until the new build can keep up with finalization under your usual load. Keep history pruning disabled on archives.
+:::
+
+1. Record your current image digest and [pull and verify the new image](/nodes/image/#pull-and-verify). Review your [custom configuration](/nodes/image/#existing-nodes) and restore the [network variables](#set-the-variables) in your shell.
+2. Run `docker stop --timeout -1 observer` and wait for a clean exit. Back up `observer-data` and your configuration. Remove only the stopped container with `docker rm observer`.
+3. Repeat the `docker run -d` command in [Start the Observer](#start-the-observer) with the new `NODE_IMAGE` and the existing `observer-data` volume. [Check the node](#check-the-node) before sending it traffic.
 
 ## Who Reads the Observer
 
