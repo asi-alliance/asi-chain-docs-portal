@@ -4,11 +4,30 @@ This page shows how chain data reaches the explorer and the wallet, and how a [d
 
 ## Indexing Path
 
-<Diagram name="data-pipeline" caption="The indexer copies node data into PostgreSQL, Hasura serves it as GraphQL, and the wallet and SDK also read the node directly." />
+<Diagram name="data-pipeline" caption="Arrows show who makes each request. The Rust Indexer reads an observer for blocks and can poll validators separately for pending deploys." />
 
-The [indexer node client](https://github.com/asi-alliance/asi-chain-indexer/blob/dev/src/grpc_node_client.py) calls the node over gRPC and HTTP. PostgreSQL and [Hasura](/reference/glossary/#hasura) run as separate services. The explorer reads indexed data from Hasura. It does not extract chain blocks and does not own the database.
+### From the Observer to PostgreSQL
 
-The [indexer](/reference/glossary/#indexer) polls the node every `SYNC_INTERVAL`. Besides blocks it reads bonds and the node's pending deploys. A separate `metrics-cron` service refreshes the aggregated network metrics every three minutes.
+1. The [node client](https://github.com/asi-alliance/asi-chain-indexer/blob/5ebc8b887d947ad92e6443cb59cb2db361b1bd32/crates/indexer/src/node/mod.rs#L245-L355) asks the observer for the last finalized block and reads ranges of heights over gRPC. It can check whether a block body is available over HTTP.
+2. The [sync loop](https://github.com/asi-alliance/asi-chain-indexer/blob/5ebc8b887d947ad92e6443cb59cb2db361b1bd32/crates/indexer/src/sync.rs#L414-L590) can fetch blocks ahead of time. The writer saves a **cursor** in PostgreSQL after completing each height. It resumes there after a restart. Several blocks can share a height. The block hash identifies each one, and `block_parents` records the ordered parent links.
+3. [Hasura](/reference/glossary/#hasura) serves indexed history from PostgreSQL over GraphQL. Explorer reads [sync status](/architecture/component-diagrams/explorer/#indexer-status) separately through its HTTP proxy.
+
+### What the Intervals Control
+
+These [default settings](https://github.com/asi-alliance/asi-chain-indexer/blob/5ebc8b887d947ad92e6443cb59cb2db361b1bd32/crates/indexer/src/config.rs#L117-L130) apply to separate tasks.
+
+| Task | Default behavior |
+|---|---|
+| [Block sync](https://github.com/asi-alliance/asi-chain-indexer/blob/5ebc8b887d947ad92e6443cb59cb2db361b1bd32/crates/indexer/src/main.rs#L274-L370) | The writer waits `SYNC_INTERVAL` (5 seconds) after each cycle. Processing time adds to that interval. |
+| Validator maintenance | The writer [refreshes validator data](https://github.com/asi-alliance/asi-chain-indexer/blob/5ebc8b887d947ad92e6443cb59cb2db361b1bd32/crates/indexer/src/tasks.rs#L227-L263) when the cursor changes or after `MAINTENANCE_INTERVAL` (60 seconds) while idle. |
+| [Pending deploys](https://github.com/asi-alliance/asi-chain-indexer/blob/5ebc8b887d947ad92e6443cb59cb2db361b1bd32/crates/indexer/src/tasks.rs#L305-L391) | Polling is off by default. With `PENDING_DEPLOYS_NODES` set, the Indexer polls the listed validators over gRPC and merges their local snapshots. `PENDING_DEPLOYS_INTERVAL` defaults to 1 second. |
+| [Network metrics](https://github.com/asi-alliance/asi-chain-indexer/blob/5ebc8b887d947ad92e6443cb59cb2db361b1bd32/docker-compose.yml#L118-L150) | In the Compose stack, the separate `metrics-cron` service refreshes the network aggregates at startup and every 3 minutes. |
+
+### Interpreting Transfer History
+
+By default the writer reads replay reports to verify native transfers during indexing. With [replay workers](https://github.com/asi-alliance/asi-chain-indexer/blob/5ebc8b887d947ad92e6443cb59cb2db361b1bd32/docs/configuration.md#durable-transfer-replay) enabled, the writer saves a replay job with each non-genesis block. The cursor can catch up while transfer jobs are still pending. Check `transfer_replay` in `GET /status` for unfinished work.
+
+With `ENABLE_ASI_TRANSFER_EXTRACTION=false`, the Indexer can record a recognized transfer request from the deploy source as `unverified`. Check the execution result and finality before treating the funds as received.
 
 ## Deploy Lifecycle
 

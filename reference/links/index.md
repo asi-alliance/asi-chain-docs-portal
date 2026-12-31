@@ -1,6 +1,6 @@
 # Useful Links
 
-Open the ASI:Chain applications, the npm package and the source repositories.
+Find ASI:Chain applications, packages, GitHub releases and source repositories.
 
 ## Applications
 
@@ -17,6 +17,16 @@ The network settings of the wallet and the SDK are on [Network Endpoints](/refer
 
 The Wallet SDK is published on npm as [@asichain/asi-wallet-sdk](https://www.npmjs.com/package/@asichain/asi-wallet-sdk).
 
+## GitHub Releases
+
+| Component | Releases | Guide |
+|---|---|---|
+| ASI Chain Client | [v0.3.3](https://github.com/asi-alliance/asi-chain-client/releases/tag/v0.3.3) · [All releases](https://github.com/asi-alliance/asi-chain-client/releases) | [Run a validator](/nodes/validator/) · [Set up a private shard](/nodes/private-shard/) |
+| Wallet CLI | [v0.2.1](https://github.com/asi-alliance/asi-chain-wallet-cli/releases/tag/v0.2.1) · [All releases](https://github.com/asi-alliance/asi-chain-wallet-cli/releases) | [Run the CLI](/cli/usage/) |
+| Faucet | [v0.3.0](https://github.com/asi-alliance/asi-chain-faucet/releases/tag/v0.3.0) · [All releases](https://github.com/asi-alliance/asi-chain-faucet/releases) | [Request Testnet ASI](/faucet/usage/) |
+
+See [Container Images](/reference/container-images/) for fixed image tags, digests and source commits.
+
 ## Source Code
 
 | Component | Repository |
@@ -32,7 +42,7 @@ The Wallet SDK is published on npm as [@asichain/asi-wallet-sdk](https://www.npm
 | Faucet | [github.com/asi-alliance/asi-chain-faucet](https://github.com/asi-alliance/asi-chain-faucet) |
 | Documentation | [github.com/asi-alliance/asi-chain-docs-portal](https://github.com/asi-alliance/asi-chain-docs-portal) |
 
-The pages of this portal describe the `dev` branch of each repository. The default branch of a repository can differ from it, so select `dev` when you build from source.
+When a guide specifies a tag or commit, use that revision to reproduce the build. For ongoing development, select the repository's `dev` branch.
 
 ## Report a Problem
 

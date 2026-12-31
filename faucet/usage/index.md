@@ -11,10 +11,20 @@ For the short path from a new wallet to a balance, see [Get Testnet ASI](/quick-
 ## Rules
 
 - One request sends 100 ASI.
-- There is no waiting time between requests. You can ask again as soon as the earlier request has finished.
 - A request is accepted only while the balance of the address is below 1,500 ASI.
+- Only one claim can be pending for an address. Retrying a pending claim resumes it with the original deploy ID.
 
 The page shows the current terms above the **FAUCET** button.
+
+Each [Faucet v0.3.0](https://github.com/asi-alliance/asi-chain-faucet/releases/tag/v0.3.0) API process applies these limits independently.
+
+| Request | Minimum interval |
+|---|---|
+| Transfer from the same client IP | 15 seconds |
+| Transfer to the same address | 30 seconds |
+| Balance preview from the same client IP | 60 seconds |
+
+Both transfer limits apply to each attempt. If the API returns HTTP 429, wait for the interval in `Retry-After`. See the [API reference](https://github.com/asi-alliance/asi-chain-faucet/blob/v0.3.0/server/API.md) for retry rules.
 
 ## Request Tokens
 
@@ -64,11 +74,11 @@ The balance of the address is equal to or above 1,500 ASI. Send some tokens to a
 
 ### The Balance Cannot Be Loaded
 
-If the page shows `Unable to acquire address balance. Please try again…`, check the address for typos and try again. Copy the address from the wallet instead of typing it.
+If the page says the balance preview is temporarily unavailable, wait until **CHECK BALANCE** is available and try again. The faucet checks eligibility separately when you request tokens.
 
 ### The Status Stays at Deploying
 
-The network may be busy. Wait for the next check. If the page has stopped checking, clear the field and paste the deploy ID back before you request tokens a second time. While the first request is pending, a second request resumes it and does not send more tokens. Once it has finished, every accepted request sends the configured amount again.
+Keep the original deploy ID. If the page stops checking, paste that ID into **TX status check** or look it up in the [explorer](/explorer/usage/). If the claim is still pending and **RETRY CLAIM** appears, wait for any indicated delay before retrying.
 
 ### The Balance Does Not Change
 
@@ -81,5 +91,6 @@ The balance updates when the status becomes `Finalized`. If it shows the old val
 <DocCard title="Send ASI" href="/wallet/usage/#send">Transfer the tokens you received</DocCard>
 <DocCard title="ASI Block Explorer" href="/explorer/usage/">Look up the transfer at explorer.testnet.asichain.io</DocCard>
 <DocCard title="Get Testnet ASI" href="/quick-start/get-asi/">The short path from a new wallet to a balance</DocCard>
-<DocCard title="Faucet Source" href="https://github.com/asi-alliance/asi-chain-faucet/tree/dev">github.com/asi-alliance/asi-chain-faucet</DocCard>
+<DocCard title="Faucet v0.3.0" href="https://github.com/asi-alliance/asi-chain-faucet/releases/tag/v0.3.0">Release notes, upgrade steps and container images</DocCard>
+<DocCard title="Faucet Source" href="https://github.com/asi-alliance/asi-chain-faucet/tree/v0.3.0">Browse the frontend and API at the release tag</DocCard>
 </CardGrid>

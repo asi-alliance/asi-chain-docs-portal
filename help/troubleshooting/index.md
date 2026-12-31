@@ -41,7 +41,7 @@ The wallet is at [wallet.testnet.asichain.io](https://wallet.testnet.asichain.io
 
 #### Fix
 
-- If the explorer shows the transaction as finalized, the balance appears after the next refresh. If the explorer does not show it after 15 minutes, request the tokens again.
+- If the explorer shows the transaction as finalized, refresh the balance. If a faucet transfer is missing, [check the original deploy ID](#the-tokens-have-not-arrived) before retrying.
 - The built-in Testnet entry cannot be edited, and your own network is added with the Custom Network form described on [Custom Network Connection](/wallet/custom-network/).
 
 See [ASI Wallet](/wallet/usage/) for the screens.
@@ -76,7 +76,7 @@ The faucet page checks the transfer status every 30 seconds and stops after 15 m
 
 #### Fix
 
-If the first request is still pending, a second request resumes it and does not send more tokens. Once the first request is finalized or has failed, a new request sends another 100 ASI as long as your balance is below 1,500 ASI.
+If the claim is still pending, wait for any delay shown on the page and use **RETRY CLAIM** when available. The faucet resumes the original claim. A new claim after finalization is subject to the [balance and request limits](/faucet/usage/#rules).
 
 </Panel>
 

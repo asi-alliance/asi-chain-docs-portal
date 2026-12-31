@@ -38,14 +38,14 @@ A test shard on one machine needs only the network ID, the shard name and the na
 
 ### Create the Genesis Key
 
-- The ASI client is a command-line tool in a Docker image, which the `client` function below runs.
+- The `client` function runs [ASI Chain Client v0.3.3](https://github.com/asi-alliance/asi-chain-client/releases/tag/v0.3.3) in Docker. See [Container Images](/reference/container-images/#node-build-of-testnet) for the fixed tag and manifest digest.
 - The genesis validator needs a key pair and the genesis wallet needs a [vault address](/reference/glossary/#vault-address). Both come from the ASI client, and one key serves both roles, which is enough for a test shard.
 - `generate-key-pair --save` writes `private_key.hex` and `public_key.hex` into `$KEY_DIR`.
 - The [public key](/reference/glossary/#public-key) has 130 hex characters and starts with `04`.
 - The vault address starts with `1111`.
 
 ```bash
-CLIENT_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/client:0.3.2-rust-dev.20261210-e1c8c65c79f1'
+CLIENT_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/client:0.3.3-rust-dev.20261226-0c90f0b06db0'
 KEY_DIR="$HOME/shard-keys"
 client() {
   docker run --rm --platform linux/amd64 --read-only --cap-drop ALL \
@@ -160,7 +160,7 @@ A second validator joins the running shard and becomes active at an epoch bounda
 
 ```bash
 NODE_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/node-rust@sha256:2a7b1ae29c8edf6fd90e41583a581fd95eee53d10da7827b83d238432365b11a'
-CLIENT_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/client:0.3.2-rust-dev.20261210-e1c8c65c79f1'
+CLIENT_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/client:0.3.3-rust-dev.20261226-0c90f0b06db0'
 KEY_DIR="$HOME/shard-validator-keys"
 BOOTSTRAP="$(curl -s http://127.0.0.1:40503/api/status | jq -r .address)"
 
