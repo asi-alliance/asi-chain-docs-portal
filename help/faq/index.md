@@ -76,7 +76,7 @@ Create a wallet account, copy its address and paste it into the faucet at [fauce
 
 ### Is There a Waiting Period Between Requests?
 
-There is no fixed waiting time. While your earlier request is pending, a new request resumes it, returns the same deploy ID and sends no more tokens. Once that transfer is finalized or has failed, a new request sends 100 ASI again. If the faucet is still handling another request for the same address, it answers 409, so try again a few seconds later. After the node refuses a request because its queue is full, the faucet answers early retries with 503 and the remaining wait, so wait that long before you ask again. See [Faucet](/faucet/usage/#rules) for the amount and the balance limit.
+Yes. The [Faucet rules](/faucet/usage/#rules) limit requests by IP address and recipient. Wait for the delay shown on the page. A retry of a pending claim uses the original deploy ID. If the API returns `409`, another request for that address is in progress. For `429` or `503`, follow the `Retry-After` header when present.
 
 ### The Tokens Have Not Arrived. What Should I Do?
 
