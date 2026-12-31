@@ -4,16 +4,12 @@ The Wallet CLI creates wallets, shows balances, sends tokens and exports the dep
 
 ## Published Image
 
-```text
-public.ecr.aws/l2u2v4a8/asi-chain/wallet-cli:dev
-```
+This guide uses [Wallet CLI v0.2.1](https://github.com/asi-alliance/asi-chain-wallet-cli/releases/tag/v0.2.1) from [ECR Public](https://gallery.ecr.aws/l2u2v4a8/asi-chain/wallet-cli). Compare the digest printed by `docker pull` with the [release digest](/reference/container-images/#application-images). The `client` image in the node guides is a separate tool for node operators.
 
-Do not use the `client` image from the node pages here. It is a different tool.
-
-To check that the image runs, pull it and show the help text with `--network none`, which needs no network:
+Pull the image, then check the CLI help offline.
 
 ```bash
-WALLET_IMAGE=public.ecr.aws/l2u2v4a8/asi-chain/wallet-cli:dev
+WALLET_IMAGE=public.ecr.aws/l2u2v4a8/asi-chain/wallet-cli:v0.2.1
 docker pull --platform linux/amd64 "$WALLET_IMAGE"
 docker run --rm --platform linux/amd64 --network none "$WALLET_IMAGE" --help
 docker run --rm --platform linux/amd64 --network none "$WALLET_IMAGE" send --help
@@ -116,7 +112,7 @@ SHARD_ID=my-shard
 The image reads its settings from the environment and keeps wallet files and exports in directories under `/app`. Pass the `.env` file from [Configuration](#configuration) with `--env-file` and mount the directories as volumes:
 
 ```bash
-WALLET_IMAGE=public.ecr.aws/l2u2v4a8/asi-chain/wallet-cli:dev
+WALLET_IMAGE=public.ecr.aws/l2u2v4a8/asi-chain/wallet-cli:v0.2.1
 mkdir -p credentials exports
 sudo chown 10001:10001 credentials exports
 docker run --rm --platform linux/amd64 \
@@ -150,7 +146,7 @@ The container runs as UID `10001`, and the `chown` makes both directories writab
 
 ## Build from Source
 
-Skip this section if you use the published image. The steps below build the `dev` branch from source.
+Skip this section if you use the published image. The steps below build the same [`v0.2.1` source tag](https://github.com/asi-alliance/asi-chain-wallet-cli/tree/v0.2.1) as the image.
 
 <Steps>
 
@@ -171,7 +167,7 @@ The repository pins a nightly Rust toolchain in `rust-toolchain.toml`, and `rust
 ### Clone and Build
 
 ```bash
-git clone --branch dev https://github.com/asi-alliance/asi-chain-wallet-cli.git
+git clone --branch v0.2.1 --single-branch https://github.com/asi-alliance/asi-chain-wallet-cli.git
 cd asi-chain-wallet-cli
 cargo build --release --locked
 ```
@@ -231,7 +227,9 @@ When the node refuses the deploy, the error starts with `Transfer not accepted f
 - `Cause: validator`, the queue is full for that reason. Wait, then run `send` again, which signs with a current block height.
 - `Cause: validator_idle`, `Cause: shard` and `Cause: storage` need the same action as `Cause: validator`: wait, then run `send` again.
 
-Add `--retry-deployer-share` to let `send` handle the first case. On a `deployer_share` refusal that carries a retry time, it waits and sends the same signed transfer once more. If the transfer would expire before the wait ends, it skips the retry and shows the original error. Other refusals are never retried.
+If the validator explicitly refuses the deploy with `QueueFull` and gives no recognized cause, follow the CLI prompt to run `send` again at the current block height. If the request times out or the outcome is unknown, check the original deploy ID first. Each new `send` signs a separate transfer.
+
+Use `--retry-deployer-share` to retry a `deployer_share` refusal automatically. If the validator supplies a retry time, the CLI waits and resends the same signed transfer once. If the transfer would expire before the wait ends, the CLI skips the retry and shows the original error. Other refusals are never retried automatically.
 
 ```bash
 ./target/release/asi-chain-wallet-cli send --to <RECIPIENT_ADDRESS> --amount <AMOUNT_IN_ATOMIC_UNITS> --retry-deployer-share
