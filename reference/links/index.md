@@ -21,10 +21,11 @@ The Wallet SDK is published on npm as [@asichain/asi-wallet-sdk](https://www.npm
 
 | Component | Releases | Guide |
 |---|---|---|
+| ASI Chain Client | [v0.3.3](https://github.com/asi-alliance/asi-chain-client/releases/tag/v0.3.3) · [All releases](https://github.com/asi-alliance/asi-chain-client/releases) | [Run a validator](/nodes/validator/) · [Set up a private shard](/nodes/private-shard/) |
 | Wallet CLI | [v0.2.1](https://github.com/asi-alliance/asi-chain-wallet-cli/releases/tag/v0.2.1) · [All releases](https://github.com/asi-alliance/asi-chain-wallet-cli/releases) | [Run the CLI](/cli/usage/) |
 | Faucet | [v0.3.0](https://github.com/asi-alliance/asi-chain-faucet/releases/tag/v0.3.0) · [All releases](https://github.com/asi-alliance/asi-chain-faucet/releases) | [Request Testnet ASI](/faucet/usage/) |
 
-See [Container Images](/reference/container-images/#application-images) for fixed image tags, digests and source commits.
+See [Container Images](/reference/container-images/) for fixed image tags, digests and source commits.
 
 ## Source Code
 

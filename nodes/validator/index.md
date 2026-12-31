@@ -45,6 +45,8 @@ Run all steps in one bash terminal. In a new terminal, run the block of Set the 
 
 ### Set the Variables
 
+Use [ASI Chain Client v0.3.3](https://github.com/asi-alliance/asi-chain-client/releases/tag/v0.3.3) to create the validator key, derive the vault address and check the balance and validator status. The Wallet SDK [submits the bond](#submit-the-bond).
+
 The values of the network are already filled in. Replace the two values in angle brackets:
 
 - `PUBLIC_HOST` is the public IP address or DNS name of this machine.
@@ -52,7 +54,7 @@ The values of the network are already filled in. Replace the two values in angle
 
 ```bash
 NODE_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/node-rust@sha256:2a7b1ae29c8edf6fd90e41583a581fd95eee53d10da7827b83d238432365b11a'
-CLIENT_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/client:0.3.2-rust-dev.20261210-e1c8c65c79f1'
+CLIENT_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/client:0.3.3-rust-dev.20261226-0c90f0b06db0'
 NODEJS_IMAGE='node:22-slim'
 NETWORK_ID='ASItestnet'
 SHARD_NAME='testnet'
@@ -75,6 +77,8 @@ docker pull --platform linux/amd64 "$CLIENT_IMAGE"
 docker pull --platform linux/amd64 "$NODE_IMAGE"
 docker pull "$NODEJS_IMAGE"
 ```
+
+Compare the digest printed by `docker pull` for `CLIENT_IMAGE` with the [client digest in Container Images](/reference/container-images/#node-build-of-testnet).
 
 ### Create the Validator Key
 
