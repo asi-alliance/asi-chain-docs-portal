@@ -8,12 +8,14 @@ On **December 31, 2026**, we checked each versioned tag against its manifest dig
 
 ### Testnet Node and Client {#node-build-of-testnet}
 
-We recommend the [Public Testnet pre-release](https://github.com/asi-alliance/asi-chain-rust-node/releases/tag/v0.4.46-testnet.20261230-e76231e) for [external validators](/nodes/validator/) and [new observers](/nodes/observer/). The [node image](https://gallery.ecr.aws/l2u2v4a8/asi-chain/node-rust) includes Deploy Queue. The validator and private shard guides use the separate ASI client **0.3.2** for key operations.
+We recommend the [Public Testnet pre-release](https://github.com/asi-alliance/asi-chain-rust-node/releases/tag/v0.4.46-testnet.20261230-e76231e) for [external validators](/nodes/validator/) and [new observers](/nodes/observer/). The [node image](https://gallery.ecr.aws/l2u2v4a8/asi-chain/node-rust) includes Deploy Queue.
+
+The [validator](/nodes/validator/#set-the-variables) and [private shard](/nodes/private-shard/#create-the-genesis-key) guides use [ASI Chain Client v0.3.3](https://github.com/asi-alliance/asi-chain-client/releases/tag/v0.3.3). The [client image on ECR Public](https://gallery.ecr.aws/l2u2v4a8/asi-chain/client) uses the full build tag shown below.
 
 | Component | Tag and digest |
 |---|---|
 | Node and Deploy Queue<br>[`e76231e82a3e`](https://github.com/asi-alliance/asi-chain-rust-node/commit/e76231e82a3ebdf198acd173d4c500a47cd3fc8a) | `node-rust:0.4.46-pr11.20261230-e76231e82a3e`<br>`sha256:2a7b1ae29c8edf6fd90e41583a581fd95eee53d10da7827b83d238432365b11a` |
-| ASI client for node guides<br>[`e1c8c65c79f1`](https://github.com/asi-alliance/asi-chain-client/commit/e1c8c65c79f1489432b646557868b6aa4b4c0789) | `client:0.3.2-rust-dev.20261210-e1c8c65c79f1`<br>`sha256:db33157bb51f31835d9fc765782a5eac67001481759fdcbd68b4b6fe8e8a75e4` |
+| ASI Chain Client<br>[`0c90f0b06db0`](https://github.com/asi-alliance/asi-chain-client/commit/0c90f0b06db0c796c87e30a2cb7cfc2b4956e0aa) | `client:0.3.3-rust-dev.20261226-0c90f0b06db0`<br>`sha256:f2e309937153017926288cdfd3de9b282bf1f6a0d14d2a355a3d304ade1e9336` |
 
 [Select the Image](/nodes/image/#select-the-image) shows how to verify the node before starting it.
 
@@ -40,11 +42,12 @@ The Faucet release reuses the frontend image from `8577faa682c1`. Its `web/` dir
 | Faucet frontend<br>[`8577faa682c1`](https://github.com/asi-alliance/asi-chain-faucet/commit/8577faa682c107ff6a9febf929044753e976270a) | `faucet:0.1.0-dev.20261215-8577faa682c1`<br>`sha256:da6a2e54a962ab48461007dcd3fd125575ce98101b9c886c1d779a26c4369d08` |
 | Faucet API<br>[`50ed5157660c`](https://github.com/asi-alliance/asi-chain-faucet/commit/50ed5157660cdbdf6aa63582bfcc7ea49f4ec3ca) | `faucet-api:0.1.0-dev.20261231-50ed5157660c`<br>`sha256:f1848f9d2f0c0417b22ab2eae840efe5490afd82a1aadf2389fac583b68255a1` |
 | Wallet CLI<br>[`19883143ac3c`](https://github.com/asi-alliance/asi-chain-wallet-cli/commit/19883143ac3c31bca997207d4abdfe0795824b33) | `wallet-cli:0.2.1-dev.20261231-19883143ac3c`<br>`sha256:82b1fede719f568299839c1f71add9c7e8de1ed0c226da55d72415582a7b255c` |
-| Standalone ASI client<br>[`0c90f0b06db0`](https://github.com/asi-alliance/asi-chain-client/commit/0c90f0b06db0c796c87e30a2cb7cfc2b4956e0aa) | `client:0.3.3-rust-dev.20261226-0c90f0b06db0`<br>`sha256:f2e309937153017926288cdfd3de9b282bf1f6a0d14d2a355a3d304ade1e9336` |
 
 ### Moving Tags
 
-On the snapshot date, `dev` matched the development builds of Indexer, Explorer, both Faucet images, Wallet CLI and the standalone ASI client **0.3.3**. The Wallet CLI and Faucet API release images have different digests from their development builds.
+On the snapshot date, `client:dev` matched the **v0.3.3** image in [Testnet Node and Client](#node-build-of-testnet).
+
+For Indexer, Explorer, both Faucet images and Wallet CLI, `dev` matched the development builds above. The Wallet CLI and Faucet API release images have different digests from their development builds.
 
 The Wallet tag `pre-dev` matched the candidate from the linked fork. The Wallet development build comes from the ASI Alliance repository.
 
