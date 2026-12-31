@@ -25,7 +25,7 @@ The ECR Public gallery at [gallery.ecr.aws/l2u2v4a8](https://gallery.ecr.aws/l2u
 
 ## Node Build of Testnet
 
-We recommend the [PR #11 image](https://github.com/asi-alliance/asi-chain-rust-node/pull/11) for [external Testnet validators](/nodes/validator/) and [new observers](/nodes/observer/). The image includes both the Rust node and the Deploy Queue. [Select the Image](/nodes/image/#select-the-image) gives the manifest digest, source revision and Docker commands to verify the build.
+We recommend the [Public Testnet pre-release](https://github.com/asi-alliance/asi-chain-rust-node/releases/tag/v0.4.46-testnet.20261230-e76231e) for [external Testnet validators](/nodes/validator/) and [new observers](/nodes/observer/). The image includes both the Rust node and the Deploy Queue. [Select the Image](/nodes/image/#select-the-image) gives the manifest digest, source revision and Docker commands to verify the build.
 
 ## Pull and Inspect
 

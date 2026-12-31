@@ -39,7 +39,7 @@ The values of the network are already filled in. Replace only the value in angle
 
 - `PUBLIC_HOST` is the public IP address or DNS name at which other nodes reach this machine. Find the IP address with `curl -4 -s https://ifconfig.me`. Behind a home router, forward TCP `40400` and `40404` to this machine.
 - `NETWORK_ID`, `SHARD_NAME` and `BOOTSTRAP_URI` identify Testnet and its entry node.
-- `NODE_IMAGE` pins the [recommended build for a new observer](/nodes/image/#select-the-image) by digest.
+- `NODE_IMAGE` pins the [Public Testnet pre-release](https://github.com/asi-alliance/asi-chain-rust-node/releases/tag/v0.4.46-testnet.20261230-e76231e) by [manifest digest](/nodes/image/#select-the-image). We recommend this build for new observers.
 
 ```bash
 NODE_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/node-rust@sha256:2a7b1ae29c8edf6fd90e41583a581fd95eee53d10da7827b83d238432365b11a'

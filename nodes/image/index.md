@@ -8,9 +8,10 @@ ASI:Chain Public Testnet uses the [ECR Public image](https://gallery.ecr.aws/l2u
 
 | Build | Value |
 |---|---|
+| Public Testnet pre-release | [`v0.4.46-testnet.20261230-e76231e`](https://github.com/asi-alliance/asi-chain-rust-node/releases/tag/v0.4.46-testnet.20261230-e76231e) |
 | Image with fixed tag | `public.ecr.aws/l2u2v4a8/asi-chain/node-rust:0.4.46-pr11.20261230-e76231e82a3e` |
 | Manifest digest | `sha256:2a7b1ae29c8edf6fd90e41583a581fd95eee53d10da7827b83d238432365b11a` |
-| Source | [`e76231e82a3ebdf198acd173d4c500a47cd3fc8a`](https://github.com/asi-alliance/asi-chain-rust-node/commit/e76231e82a3ebdf198acd173d4c500a47cd3fc8a) from [PR #11](https://github.com/asi-alliance/asi-chain-rust-node/pull/11) |
+| Source commit | [`e76231e82a3ebdf198acd173d4c500a47cd3fc8a`](https://github.com/asi-alliance/asi-chain-rust-node/commit/e76231e82a3ebdf198acd173d4c500a47cd3fc8a) |
 | Platform | `linux/amd64` |
 
 ### Pull and Verify

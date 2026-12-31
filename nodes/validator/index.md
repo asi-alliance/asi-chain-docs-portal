@@ -2,7 +2,7 @@
 
 Run a [validator node](/nodes/roles/) on ASI:Chain Testnet, check that it follows the network, then [bond](/reference/glossary/#bond) the validator with the [Wallet SDK](/wallet-sdk/overview/). The stake is at least 1,000 ASI, and the fee of the bond [deploy](/reference/glossary/#deploy) comes on top.
 
-For an **external Testnet validator**, we recommend [`0.4.46-pr11.20261230-e76231e82a3e` on ECR Public](https://gallery.ecr.aws/l2u2v4a8/asi-chain/node-rust). The commands below use the [verified digest](/nodes/image/#select-the-image). If you already run a validator, go directly to [Upgrade an Existing Validator](#upgrade-an-existing-validator).
+For **external validators**, we recommend the [Public Testnet pre-release](https://github.com/asi-alliance/asi-chain-rust-node/releases/tag/v0.4.46-testnet.20261230-e76231e). The commands below pin [`0.4.46-pr11.20261230-e76231e82a3e` on ECR Public](https://gallery.ecr.aws/l2u2v4a8/asi-chain/node-rust) by [manifest digest](/nodes/image/#select-the-image). If you already run a validator, go directly to [Upgrade an Existing Validator](#upgrade-an-existing-validator).
 
 ::: info Terminal
 The commands are written for bash.
