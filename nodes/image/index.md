@@ -4,7 +4,7 @@ Use this guide to choose a build, verify the download and check the node's runti
 
 ## Select the Image
 
-For **external validators on ASI:Chain Testnet**, we recommend the image below from [ECR Public](https://gallery.ecr.aws/l2u2v4a8/asi-chain/node-rust). The [validator](/nodes/validator/), [new observer](/nodes/observer/) and [private shard](/nodes/private-shard/) guides all use this build. You can pull the candidate before the GitHub release is published.
+ASI:Chain Public Testnet uses the [ECR Public image](https://gallery.ecr.aws/l2u2v4a8/asi-chain/node-rust) below. We recommend this build for **[external Testnet validators](/nodes/validator/)** and [new observers](/nodes/observer/). The [private shard guide](/nodes/private-shard/) uses the same image.
 
 | Build | Value |
 |---|---|
