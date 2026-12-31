@@ -4,9 +4,11 @@ This section explains how the parts of ASI:Chain fit together. It is reference m
 
 The wallet, the Wallet SDK, the CLI and the [faucet](/reference/glossary/#faucet) send requests to the node, and the explorer and the wallet read indexed chain data through [GraphQL](/reference/glossary/#graphql). The node is written in Rust and combines [CBC Casper](/reference/glossary/#cbc-casper) consensus, [Rholang](/reference/glossary/#rholang) execution and [RSpace++](/reference/glossary/#rspace) storage with P2P, gRPC and HTTP services.
 
-<Diagram name="architecture-overview" caption="Clients call the node, the indexer copies chain data into PostgreSQL, and Hasura serves it to the explorer and the wallet." />
+<Diagram name="architecture-overview" caption="The Rust Indexer reads the node and writes to PostgreSQL. Explorer queries Hasura for history and the Indexer for sync status." />
 
-The [indexer](/reference/glossary/#indexer) calls node APIs directly through its Python gRPC/HTTP client and writes the results to PostgreSQL. [Hasura](/reference/glossary/#hasura) exposes PostgreSQL as a GraphQL API. The explorer is only a frontend and does not index or store data.
+The [Rust Indexer](https://github.com/asi-alliance/asi-chain-indexer/blob/5ebc8b887d947ad92e6443cb59cb2db361b1bd32/README.md#architecture) reads an observer over gRPC and HTTP. It stores blocks, parent links, deployments and transfers in PostgreSQL. The Indexer can run on its own. In the Explorer stack, [Hasura](/reference/glossary/#hasura) exposes selected tables, views and functions over GraphQL.
+
+[Data Flow](/architecture/data-flow/#indexing-path) explains how indexing progresses and why the latest indexed height and transfer history can differ.
 
 ## Next Steps
 
