@@ -87,10 +87,10 @@ cat genesis/bonds.txt genesis/wallets.txt
 
 ### Start a Single-Node Shard
 
-A single node creates its own genesis with `--standalone`. `NODE_IMAGE` is the image of the Testnet release [v0.4.46-testnet.20261204-ae0a739](https://github.com/asi-alliance/asi-chain-rust-node/releases/tag/v0.4.46-testnet.20261204-ae0a739), the same build as Testnet.
+A single node creates its own genesis with `--standalone`. Use the [recommended node image](/nodes/image/#select-the-image) for every node you start on this shard.
 
 ```bash
-NODE_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/node-rust:0.4.46-dev.20261204-ae0a739fa34e'
+NODE_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/node-rust@sha256:2a7b1ae29c8edf6fd90e41583a581fd95eee53d10da7827b83d238432365b11a'
 VALIDATOR_PRIVATE_KEY="$(tr -d '\n' < "$KEY_DIR/private_key.hex")"
 docker network create shard-net
 docker volume create shard-data
@@ -159,7 +159,7 @@ curl -s http://127.0.0.1:40553/api/status \
 A second validator joins the running shard and becomes active at an epoch boundary. Set the variables below. If you opened a new terminal, run this block again.
 
 ```bash
-NODE_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/node-rust:0.4.46-dev.20261204-ae0a739fa34e'
+NODE_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/node-rust@sha256:2a7b1ae29c8edf6fd90e41583a581fd95eee53d10da7827b83d238432365b11a'
 CLIENT_IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/client:0.3.2-rust-dev.20261210-e1c8c65c79f1'
 KEY_DIR="$HOME/shard-validator-keys"
 BOOTSTRAP="$(curl -s http://127.0.0.1:40503/api/status | jq -r .address)"
@@ -324,7 +324,7 @@ client validator-status --public-key "$VALIDATOR_PUBLIC_KEY" \
 
 </Steps>
 
-For more validators, repeat [Add a Validator](#add-a-validator) with a new container name, volume, key directory and host port, or see the compose layout in the upstream [shard topology](https://github.com/asi-alliance/asi-chain-rust-node/blob/v0.4.46-testnet.20261204-ae0a739/docker/shard.yml). Set the native-token flags of every node to `ASI`, `ASI` and `18`.
+For more validators, repeat [Add a Validator](#add-a-validator) with a new container name, volume, key directory and host port. If you adapt the [Compose example](https://github.com/asi-alliance/asi-chain-rust-node/blob/e76231e82a3ebdf198acd173d4c500a47cd3fc8a/docker/shard.yml), run `export F1R3FLY_RUST_IMAGE="$NODE_IMAGE"` first so the nodes and Deploy Queues use the same image. Set the native-token flags of every node to `ASI`, `ASI` and `18`.
 
 ::: details Keep the Genesis Validator Key Off the Command Line
 [Start a Single-Node Shard](#start-a-single-node-shard) passes the hex key with `--validator-private-key`, and `docker inspect` shows it. To avoid that, create an encrypted key with `keygen` before the first start and let the node read it from the volume. The `keygen` command asks twice for a password, so run it in a terminal. It writes `f1r3fly.key`, `f1r3fly.pub.pem` and `f1r3fly.pub.hex` into the volume. The public key in `f1r3fly.pub.hex` is upper-case hex, and `bonds.txt` accepts it as it is.
