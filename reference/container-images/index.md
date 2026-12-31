@@ -1,43 +1,54 @@
 # Container Images
 
-Look up the published ASI:Chain container images, the tag to pull for each, the source repository and the variables that the frontend and faucet images read at startup.
-
-The namespace is `public.ecr.aws/l2u2v4a8/asi-chain/`, and all listed images are `linux/amd64`. Repository paths below are relative to it.
+For a Testnet node, use the [node and client builds](#node-build-of-testnet) below. For an application, choose a [published build](#application-images) and [pull it by digest](#pull-and-inspect).
 
 ## Published Images
 
-| Component | Image | Tag | Source |
-|---|---|---|---|
-| Node and Deploy Queue | [`node-rust`](https://gallery.ecr.aws/l2u2v4a8/asi-chain/node-rust) | `0.4.46-pr11.20261230-e76231e82a3e` | [asi-chain-rust-node at `e76231e82a3e`](https://github.com/asi-alliance/asi-chain-rust-node/tree/e76231e82a3ebdf198acd173d4c500a47cd3fc8a) |
-| Indexer | `indexer` | `dev` | [asi-chain-indexer](https://github.com/asi-alliance/asi-chain-indexer/tree/dev) |
-| Explorer frontend | `explorer` | `dev` | [asi-chain-explorer](https://github.com/asi-alliance/asi-chain-explorer/tree/dev) |
-| Wallet frontend | `wallet` | `pre-dev` | [asi-chain-wallet](https://github.com/asi-alliance/asi-chain-wallet/tree/dev) |
-| Faucet frontend | `faucet` | `dev` | [asi-chain-faucet](https://github.com/asi-alliance/asi-chain-faucet/tree/dev) |
-| Faucet API | `faucet-api` | `dev` | [asi-chain-faucet](https://github.com/asi-alliance/asi-chain-faucet/tree/dev) |
-| Wallet CLI | `wallet-cli` | `dev` | [asi-chain-wallet-cli](https://github.com/asi-alliance/asi-chain-wallet-cli/tree/dev) |
-| ASI client | `client` | `dev` | [asi-chain-client](https://github.com/asi-alliance/asi-chain-client/tree/rust-dev) |
+On **December 31, 2026**, we checked each versioned tag against its manifest digest in [ECR Public](https://gallery.ecr.aws/l2u2v4a8) and matched the image revision to the linked source commit. All images below target `linux/amd64`. Prefix each repository name with `public.ecr.aws/l2u2v4a8/asi-chain/`.
 
-The `dev` and `pre-dev` tags move with every build. The node guides use the ASI client with the tag `0.3.2-rust-dev.20261210-e1c8c65c79f1`.
+### Testnet Node and Client {#node-build-of-testnet}
 
-The Source column shows where to find the code. The `org.opencontainers.image.source` and `org.opencontainers.image.revision` labels of an image give the exact repository and commit of that build.
+We recommend the [Public Testnet pre-release](https://github.com/asi-alliance/asi-chain-rust-node/releases/tag/v0.4.46-testnet.20261230-e76231e) for [external validators](/nodes/validator/) and [new observers](/nodes/observer/). The [node image](https://gallery.ecr.aws/l2u2v4a8/asi-chain/node-rust) includes Deploy Queue. The validator and private shard guides use the separate ASI client **0.3.2** for key operations.
 
-The ECR Public gallery at [gallery.ecr.aws/l2u2v4a8](https://gallery.ecr.aws/l2u2v4a8) shows all tags of every image.
+| Component | Tag and digest |
+|---|---|
+| Node and Deploy Queue<br>[`e76231e82a3e`](https://github.com/asi-alliance/asi-chain-rust-node/commit/e76231e82a3ebdf198acd173d4c500a47cd3fc8a) | `node-rust:0.4.46-pr11.20261230-e76231e82a3e`<br>`sha256:2a7b1ae29c8edf6fd90e41583a581fd95eee53d10da7827b83d238432365b11a` |
+| ASI client for node guides<br>[`e1c8c65c79f1`](https://github.com/asi-alliance/asi-chain-client/commit/e1c8c65c79f1489432b646557868b6aa4b4c0789) | `client:0.3.2-rust-dev.20261210-e1c8c65c79f1`<br>`sha256:db33157bb51f31835d9fc765782a5eac67001481759fdcbd68b4b6fe8e8a75e4` |
 
-## Node Build of Testnet
+[Select the Image](/nodes/image/#select-the-image) shows how to verify the node before starting it.
 
-We recommend the [Public Testnet pre-release](https://github.com/asi-alliance/asi-chain-rust-node/releases/tag/v0.4.46-testnet.20261230-e76231e) for [external Testnet validators](/nodes/validator/) and [new observers](/nodes/observer/). The image includes both the Rust node and the Deploy Queue. [Select the Image](/nodes/image/#select-the-image) gives the manifest digest, source revision and Docker commands to verify the build.
+### Application Images
+
+These builds are available for download. A public deployment may use a different build.
+
+| Component | Tag and digest |
+|---|---|
+| Rust Indexer<br>[`5ebc8b887d94`](https://github.com/asi-alliance/asi-chain-indexer/commit/5ebc8b887d947ad92e6443cb59cb2db361b1bd32) | `indexer:0.2.0-dev.20261230-5ebc8b887d94`<br>`sha256:3e30f7474ef9e251243bee92afe01715a7588964f71e1b2f379b08b616f5f5e2` |
+| Explorer frontend<br>[`eb825f11e60c`](https://github.com/asi-alliance/asi-chain-explorer/commit/eb825f11e60c88cd930b4bd0a2892fb2ddc3b1ce) | `explorer:0.1.0-dev.20261227-eb825f11e60c`<br>`sha256:60958c7c6cddd0091aa4eed601d7edc6d9719c475606d6a3a09b4688a1dc69f3` |
+| Wallet candidate<br>[`5e5752f47d96`](https://github.com/semyon-dev/asi-chain-wallet/commit/5e5752f47d96e527c221a251727a3d2d17348878) | `wallet:0.2.0-candidate-code-freeze.20261130-5e5752f47d96`<br>`sha256:aa3e41f57b0991edf2ca3818d4a0570f835684957be999f52bbce12a7e791ce0` |
+| Wallet development build<br>[`c30891703efa`](https://github.com/asi-alliance/asi-chain-wallet/commit/c30891703efa272fe50f6a40bed8d2c8d0b533e7) | `wallet:0.3.0-dev.20261227-c30891703efa`<br>`sha256:6bf106021a418c0380b0e994489ac0fda03b4a2bb1aff7bf51bf259f6875546c` |
+| Faucet frontend<br>[`8577faa682c1`](https://github.com/asi-alliance/asi-chain-faucet/commit/8577faa682c107ff6a9febf929044753e976270a) | `faucet:0.1.0-dev.20261215-8577faa682c1`<br>`sha256:da6a2e54a962ab48461007dcd3fd125575ce98101b9c886c1d779a26c4369d08` |
+| Faucet API<br>[`8577faa682c1`](https://github.com/asi-alliance/asi-chain-faucet/commit/8577faa682c107ff6a9febf929044753e976270a) | `faucet-api:0.1.0-dev.20261215-8577faa682c1`<br>`sha256:67b6c6d8f33bc7277091c2316eadc0027360cebda1013b3657ea99206ccee8d9` |
+| Wallet CLI<br>[`0758a0fa0d9c`](https://github.com/asi-alliance/asi-chain-wallet-cli/commit/0758a0fa0d9cf86e225fee8764c7487da8f4d330) | `wallet-cli:0.2.0-dev.20261210-0758a0fa0d9c`<br>`sha256:1fa54b06e5fd9098a05e5b33ee1377f24722a7f25b433eebd78e8c2ff54484ac` |
+| Standalone ASI client<br>[`0c90f0b06db0`](https://github.com/asi-alliance/asi-chain-client/commit/0c90f0b06db0c796c87e30a2cb7cfc2b4956e0aa) | `client:0.3.3-rust-dev.20261226-0c90f0b06db0`<br>`sha256:f2e309937153017926288cdfd3de9b282bf1f6a0d14d2a355a3d304ade1e9336` |
+
+### Moving Tags
+
+The `dev` tag matched the builds above for Indexer, Explorer, both Faucet images, Wallet CLI and the standalone ASI client **0.3.3** on the snapshot date. The Wallet tag `pre-dev` matched the candidate from the linked fork. The Wallet development build comes from the ASI Alliance repository.
+
+These tags can move. Use the digest to keep the same build across installations.
 
 ## Pull and Inspect
 
-For example, pull the indexer image:
+For example, pull the Rust Indexer by digest. Public pulls work without AWS credentials.
 
 ```bash
-IMAGE=public.ecr.aws/l2u2v4a8/asi-chain/indexer:dev
+IMAGE='public.ecr.aws/l2u2v4a8/asi-chain/indexer@sha256:3e30f7474ef9e251243bee92afe01715a7588964f71e1b2f379b08b616f5f5e2'
 docker pull --platform linux/amd64 "$IMAGE"
-docker image inspect "$IMAGE" --format '{{json .Config.Labels}}'
+docker image inspect "$IMAGE" --format '{{index .Config.Labels "org.opencontainers.image.revision"}}'
 ```
 
-Anonymous pulls do not require AWS credentials. The source and revision labels show which commit the image was built from. To pin a deployment to one build, read its digest from the `RepoDigests` field in the output of `docker image inspect` and use `image@sha256:...` in your own manifest.
+Compare the digest printed by Docker with the Indexer row. The revision label should match the [full source commit](https://github.com/asi-alliance/asi-chain-indexer/commit/5ebc8b887d947ad92e6443cb59cb2db361b1bd32).
 
 ## Runtime Configuration
 
